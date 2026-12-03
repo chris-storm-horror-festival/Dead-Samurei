@@ -1,0 +1,11 @@
+ALPHA 0.1
+- Pre-render Hintergrundbild laden (JPG / PNG / WEBP)
+- Raum-Metadaten und Abmessungen festlegen
+- Freiform-Markierungen per Mausziehen
+- Flächentypen: Boden, Wand, Objekt, Tür, Fenster, Hindernis, Licht, Decke, Treppe, Interaktionspunkt
+- Beschreibung, Begehbarkeit und Kollisionshöhe pro Fläche
+- Undo, auswählen und löschen
+- Kiko als GLB-Größenreferenz verschieben und skalieren
+- Kiko Preview GLB mit 66 Joints und Idle-Animation; Texturen auf 1024px optimiert
+- Lokale Bildhelligkeitsanalyse mit Licht-/Schattenhinweisen
+- ZIP-Export mit auswählbaren Dateien, level.json, SVG-Vorschau, README und Lichtanalyse

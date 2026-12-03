@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#101513" />
+<title>PSX Pre-Render Generator · Secret Tales</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="vendor/jszip.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-mark">ST</div>
+      <div><div class="eyebrow">SECRET TALES · DEVELOPMENT TOOL</div><h1>PSX PRE-RENDER GENERATOR</h1></div>
+    </div>
+    <div class="top-actions">
+      <span class="version-chip">ALPHA 0.1</span>
+      <button class="button ghost" id="loadSampleBtn">Beispiel laden</button>
+      <button class="button primary" id="exportTopBtn">ZIP exportieren ↗</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="side-tabs">
+        <button class="tab active" data-tab="scene">01 · SZENE</button>
+        <button class="tab" data-tab="marks">02 · MARKIEREN</button>
+        <button class="tab" data-tab="lighting">03 · LICHT</button>
+        <button class="tab" data-tab="export">04 · EXPORT</button>
+      </div>
+
+      <section class="tab-panel active" id="tab-scene">
+        <div class="panel-heading"><span class="step-no">01</span><div><h2>Raum laden</h2><p>Dein Foto wird zum festen Pre-Render-Hintergrund.</p></div></div>
+        <label class="upload-box" for="imageInput">
+          <span class="upload-symbol">＋</span><strong>Raumbild auswählen</strong><small>JPG · PNG · WEBP</small>
+          <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden />
+        </label>
+        <div class="file-info" id="imageInfo">Noch kein eigenes Bild geladen.</div>
+        <div class="divider"></div>
+        <div class="section-title">RAUMDATEN</div>
+        <label class="field-label">Levelname<input id="levelName" value="Green Room" maxlength="80" /></label>
+        <label class="field-label">Raum / Kapitel<input id="roomName" value="Geheimes Zimmer" maxlength="80" /></label>
+        <label class="field-label">Beschreibung<textarea id="levelDescription" rows="3" placeholder="Was ist wichtig an diesem Raum?">Fester Pre-Render-Raum für Secret Tales.</textarea></label>
+        <div class="field-grid">
+          <label class="field-label">Breite (m)<input id="roomWidth" type="number" min="1" max="100" step="0.1" value="4.0" /></label>
+          <label class="field-label">Tiefe (m)<input id="roomDepth" type="number" min="1" max="100" step="0.1" value="5.0" /></label>
+          <label class="field-label">Höhe (m)<input id="roomHeight" type="number" min="1" max="20" step="0.1" value="2.4" /></label>
+        </div>
+        <div class="divider"></div>
+        <div class="section-title">KIKO · GRÖSSENREFERENZ</div>
+        <div class="kiko-load-state" id="kikoLoadState"><span class="status-dot"></span><span>Kiko-Modell wird geladen …</span></div>
+        <label class="field-label">Körpergröße <strong class="value-label" id="kikoHeightLabel">1,80 m</strong><input id="kikoHeight" type="range" min="0.8" max="2.4" step="0.05" value="1.8" /></label>
+        <div class="field-grid">
+          <label class="field-label">Position X (%)<input id="kikoX" type="number" min="0" max="100" step="1" value="50" /></label>
+          <label class="field-label">Position Y (%)<input id="kikoY" type="number" min="0" max="100" step="1" value="66" /></label>
+        </div>
+        <label class="check-row"><input type="checkbox" id="showKiko" checked /> Kiko als Referenz anzeigen</label>
+        <p class="hint">Kiko lässt sich im Bild verschieben. Seine Größe dient nur zur Maßstabsprüfung. Das Modell wird beim Level-Export nicht mitgeliefert.</p>
+      </section>
+
+      <section class="tab-panel" id="tab-marks">
+        <div class="panel-heading"><span class="step-no">02</span><div><h2>Flächen markieren</h2><p>Freiform-Zonen auf dem Hintergrund zeichnen.</p></div></div>
+        <label class="field-label">Markierungstyp<select id="regionType">
+          <option value="floor">Bodenfläche · begehbar</option><option value="wall">Wand · blockiert</option><option value="object">Objekt / Möbel</option><option value="door">Tür / Übergang</option><option value="window">Fenster</option><option value="obstacle">Hindernis / Kollision</option><option value="light">Lichtquelle</option><option value="ceiling">Decke</option><option value="stairs">Treppe</option><option value="interactable">Interaktionspunkt</option>
+        </select></label>
+        <div class="type-hint" id="typeHint"><span class="swatch floor"></span><span><b>Bodenfläche</b><small>Grün = begehbare Zone. Figuren dürfen sich hier bewegen.</small></span></div>
+        <button class="button primary full" id="drawToggle">＋ Freiform zeichnen</button>
+        <div class="tool-row"><button class="button ghost" id="undoBtn">↶ Rückgängig</button><button class="button ghost danger-text" id="deleteSelectedBtn">Markierung löschen</button></div>
+        <div class="draw-instruction" id="drawInstruction">Zeichenmodus aus. Aktiviere ihn und ziehe mit gedrückter Maustaste eine Fläche auf.</div>
+        <div class="divider"></div>
+        <div class="section-title">AUSGEWÄHLTE MARKIERUNG</div>
+        <div id="emptySelection" class="empty-state">Noch keine Fläche ausgewählt.</div>
+        <div id="regionEditor" class="hidden">
+          <label class="field-label">Name<input id="regionName" maxlength="80" /></label>
+          <label class="field-label">Beschreibung / Hinweise<textarea id="regionDescription" rows="4" placeholder="z. B. Kiko darf hier laufen; vor dem Regal stoppen."></textarea></label>
+          <label class="field-label">Begehbarkeit<select id="regionWalkable"><option value="auto">Automatisch nach Typ</option><option value="yes">Begehbar</option><option value="no">Nicht begehbar</option></select></label>
+          <label class="field-label">Kollisionshöhe (m)<input id="regionHeight" type="number" min="0" max="10" step="0.1" value="1.8" /></label>
+          <div class="small-meta" id="regionMeta"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-title">ALLE ZONEN <span class="count-pill" id="regionCount">0</span></div>
+        <div class="region-list" id="regionList"><div class="empty-state compact">Noch keine Zonen.</div></div>
+      </section>
+
+      <section class="tab-panel" id="tab-lighting">
+        <div class="panel-heading"><span class="step-no">03</span><div><h2>Licht & Schatten</h2><p>Lokale Bildanalyse und Level-Lichtvorschläge.</p></div></div>
+        <div class="assistant-card">
+          <div class="assistant-head"><span class="ai-orb">✦</span><div><strong>SMART LIGHT ASSISTANT</strong><small>Offline-Analyse · Alpha</small></div></div>
+          <p>Analysiert helle Bildbereiche, markierte Lichtquellen und Raumzonen. Daraus entstehen Vorschläge für Lichtpositionen, Intensität und Schattenrichtung.</p>
+          <button class="button primary full" id="analyzeBtn">✦ Licht & Schatten analysieren</button>
+          <div id="analysisStatus" class="analysis-status">Noch keine Analyse durchgeführt.</div>
+        </div>
+        <div class="section-title">LICHTEINSTELLUNGEN</div>
+        <label class="field-label">Umgebungslicht <strong class="value-label" id="ambientLabel">35%</strong><input id="ambientLight" type="range" min="0" max="100" value="35" /></label>
+        <label class="field-label">Schattenstärke <strong class="value-label" id="shadowLabel">65%</strong><input id="shadowStrength" type="range" min="0" max="100" value="65" /></label>
+        <label class="field-label">Farbtemperatur<select id="lightTemp"><option value="warm">Warm / Glühlampe</option><option value="neutral">Neutral</option><option value="cold">Kalt / Mondlicht</option></select></label>
+        <div id="lightingResults" class="lighting-results"><div class="empty-state compact">Die Analyse erscheint hier.</div></div>
+        <p class="hint">Hinweis: Diese Version arbeitet lokal mit Helligkeitsmessung und Regeln. Sie ist kein verbundenes Cloud-KI-Modell und rekonstruiert keine verdeckten 3D-Geometrien automatisch.</p>
+      </section>
+
+      <section class="tab-panel" id="tab-export">
+        <div class="panel-heading"><span class="step-no">04</span><div><h2>Level exportieren</h2><p>Ein ZIP-Paket mit Hintergrund und ausgewählten Daten.</p></div></div>
+        <div class="section-title">DATEIEN IM ZIP</div>
+        <label class="export-check"><input type="checkbox" id="expImage" checked /><span><b>Original-Hintergrundbild</b><small>Das hochgeladene Pre-Render-Bild</small></span></label>
+        <label class="export-check"><input type="checkbox" id="expJson" checked /><span><b>Level-Daten (JSON)</b><small>Zonen, Polygone, Kollisions- und Raumdaten</small></span></label>
+        <label class="export-check"><input type="checkbox" id="expLighting" checked /><span><b>Lichtanalyse</b><small>Lichtvorschläge und Schattenparameter</small></span></label>
+        <label class="export-check"><input type="checkbox" id="expSvg" checked /><span><b>Markierungs-Vorschau (SVG)</b><small>Alle Flächen als transparente Vektorgrafik</small></span></label>
+        <label class="export-check"><input type="checkbox" id="expReadme" checked /><span><b>README.md</b><small>Deine Beschreibungen und Exporthinweise</small></span></label>
+        <label class="export-check"><input type="checkbox" id="expKiko" checked /><span><b>Kiko-Größenreferenz</b><small>Position und Körpergröße als Metadaten – ohne Modell</small></span></label>
+        <div class="divider"></div>
+        <div class="export-summary" id="exportSummary">0 Zonen · Hintergrund noch nicht geladen</div>
+        <button class="button primary full export-button" id="exportBtn">ZIP erstellen und herunterladen ↓</button>
+        <div class="export-status" id="exportStatus"></div>
+        <p class="hint">Kiko wird beim Level-Export absichtlich entfernt. Der Export enthält nur die Größenreferenz als Text/JSON, damit du das Modell später im Spiel sauber separat einsetzt.</p>
+      </section>
+    </aside>
+
+    <section class="editor-area">
+      <div class="editor-toolbar">
+        <div class="breadcrumb"><span>LEVEL EDITOR</span><i>/</i><b id="toolbarLevelName">GREEN ROOM</b></div>
+        <div class="toolbar-right"><span class="mode-label" id="modeLabel">AUSWAHL</span><button class="icon-button" id="zoomOut" title="Verkleinern">−</button><button class="icon-button" id="zoomIn" title="Vergrößern">＋</button><button class="icon-button" id="fitBtn" title="Ansicht einpassen">⌗</button></div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="empty-canvas" id="emptyCanvas"><div class="empty-canvas-icon">▧</div><h2>Dein Raum. Dein Level.</h2><p>Lade ein Foto hoch oder öffne das Green-Room-Beispiel, um zu beginnen.</p><button class="button primary" id="emptyUploadBtn">Bild laden</button></div>
+        <div class="stage hidden" id="stage">
+          <img id="backgroundImage" alt="Pre-Render Hintergrund" draggable="false" />
+          <svg id="annotationSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Flächenmarkierungen">
+            <g id="regionsLayer"></g><polyline id="draftLine" class="draft-line" points="" />
+          </svg>
+          <div class="kiko-marker" id="kikoMarker" title="Kiko verschieben"><div id="kiko3d" class="kiko-3d"></div><span class="kiko-tag">KIKO · REFERENZ</span></div>
+          <div class="stage-hud"><span id="stageDimensions">BILD · —</span><span id="stageRegionCount">0 ZONEN</span><span id="stageZoom">100%</span></div>
+        </div>
+      </div>
+      <footer class="statusbar"><span><i class="status-led"></i><span id="appStatus">Bereit · Beispiel oder eigenes Bild laden</span></span><span>KOORDINATEN: NORMALISIERT · 0–100%</span></footer>
+    </section>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
