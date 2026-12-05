@@ -117,8 +117,7 @@ input[type=range]{accent-color:#f3d34a}
    <div class="panel-body">
     <p class="hint" style="margin-top:0">Lade je ein Bild pro Seite hoch. Die Umrisse werden über den Bildhintergrund erkannt. Falls der Hintergrund nicht automatisch erkannt wird, tippe bei der betreffenden Seite auf „Hintergrund wählen“ und danach direkt auf den Hintergrund im Bild.</p>
     <div class="drop-hint">↳ <b>DRAG & DROP:</b> Ziehe ein Foto direkt auf die passende Ansicht (FRONT, RÜCKSEITE, LINKS, RECHTS, DACH oder BODEN). Die normale Foto-Auswahl funktioniert weiterhin.</div>
-    <p class="hint" style="margin-top:0">Die Umrisse werden über den Bildhintergrund erkannt. Falls der Hintergrund nicht automatisch erkannt wird, tippe bei der betreffenden Seite auf „Hintergrund wählen“ und danach direkt auf den Hintergrund im Bild.</p>
-    <div class="face-grid">
+        <div class="face-grid">
      <div class="face-card" data-face="front">
       <div class="face-top"><strong>FRONT</strong><small>Vorne · +Z</small></div>
       <div class="face-preview" id="previewBox-front"><img id="preview-front" alt="Fronttextur"><span id="empty-front">Frontfoto wählen</span><canvas id="mask-preview-front" aria-hidden="true"></canvas></div>
@@ -474,7 +473,7 @@ for(const name of faceNames){
  card.addEventListener('dragleave',event=>{event.preventDefault();event.stopPropagation();if(!card.contains(event.relatedTarget))card.classList.remove('drag-over');});
  card.addEventListener('drop',async event=>{
   event.preventDefault();event.stopPropagation();card.classList.remove('drag-over');
-  const files=Array.from(event.dataTransfer?.files||[]).filter(file=>file.type.startsWith('image/')||/\\.(png|jpe?g|webp|gif|bmp|heic|heif)$/i.test(file.name));
+  const files=Array.from(event.dataTransfer?.files||[]).filter(file=>file.type.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp|heic|heif)$/i.test(file.name));
   if(!files.length){say('Bitte eine Bilddatei auf die '+name.toUpperCase()+'-Ansicht ziehen.','warn');return;}
   if(files.length>1)say('Es wird das erste Bild für '+name.toUpperCase()+' geladen. Ziehe weitere Bilder auf ihre jeweilige Ansicht.','warn');
   await loadFace(name,files[0]);
