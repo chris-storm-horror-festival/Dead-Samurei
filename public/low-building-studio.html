@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101510">
+<title>PSX 1 Assets Generator · Low Building Studio</title>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0e140f;--panel:#172019;--line:#35443a;--muted:#9ba99f;--text:#e7eee8;--green:#a4d16e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,sans-serif}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);background:#121a15;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:32px;height:32px;background:var(--green);color:#152014;display:grid;place-items:center;font-weight:900;border-radius:4px}
+.brand small{display:block;color:#9eb36f;font-size:9px;letter-spacing:1.6px}.brand strong{font-size:11px;letter-spacing:.6px}
+a{color:var(--green);text-decoration:none}
+button,.upload-button{appearance:none;border:1px solid #53634f;background:#202d24;color:#e8f0e5;padding:10px 12px;border-radius:6px;font:700 10px/1.25 system-ui;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px}
+button.primary{background:var(--green);border-color:var(--green);color:#172014}
+button:hover,.upload-button:hover{border-color:var(--green);background:#2b3b2b}button.primary:hover{background:#b4df80}button:disabled{opacity:.42;cursor:not-allowed}
+main{width:min(1440px,100%);margin:0 auto;padding:15px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:6px 0 14px}
+h1{font-size:clamp(21px,3vw,30px);line-height:1.15;margin:0 0 5px}
+.intro p{color:var(--muted);max-width:780px;margin:0;font-size:11px}
+.pill{border:1px solid #53634f;color:#b9d994;padding:7px 9px;border-radius:4px;font-size:9px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(390px,1.1fr);gap:12px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+.panel-head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel-head strong{font-size:10px;letter-spacing:.9px}.panel-body{padding:12px}
+.hint{color:var(--muted);font-size:9px;line-height:1.55}
+.face-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.face-card{border:1px solid #3c4a3e;border-radius:6px;background:#111914;padding:7px;min-width:0}
+.face-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.face-top strong{font-size:10px}.face-top small{color:#91a18f;font-size:8px}
+.face-preview{position:relative;height:110px;background:repeating-conic-gradient(#1b251e 0% 25%,#131a15 0% 50%) 50%/14px 14px;border:1px dashed #475647;border-radius:4px;display:grid;place-items:center;overflow:hidden;cursor:crosshair}
+.face-preview img,.face-preview canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:100%;max-width:100%;object-fit:contain;display:none}.face-preview canvas{pointer-events:none}
+.face-preview span{color:#819187;font-size:9px;text-align:center;padding:8px}
+.face-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.face-actions input{display:none}
+.face-actions label,.face-actions button{width:100%;min-width:0;min-height:34px;padding:7px 4px;font-size:8px}.face-actions button[id^=mirror]{grid-column:1/-1;border-color:#617b4e;color:#c5e3a5}
+.face-state{margin-top:5px;color:#91a18f;font-size:8px;min-height:12px}
+.controls{margin-top:11px;padding:10px;background:#111914;border:1px solid #35443a;border-radius:5px}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#cbd5cc;font-size:10px;margin-bottom:4px}
+.field output{color:var(--green);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--green)}
+.action-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.action-row>*{flex:1}
+.status{background:#101812;border:1px solid #344237;color:#afbeb2;padding:9px 10px;margin-top:9px;border-radius:4px;font-size:10px;line-height:1.5;min-height:34px}
+.status.good{border-color:#5b784a;color:#c2dea7}.status.warn{border-color:#866c3f;color:#e2c78c}.status.error{border-color:#87564b;color:#e2a99d}
+#modelCanvas{width:100%;height:510px;display:block;background:radial-gradient(ellipse at center,#253027,#0b100d 72%);touch-action:none}
+.viewer-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--line);font-size:9px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.stat{background:#111914;border:1px solid #2c392f;padding:8px;border-radius:4px}.stat small{display:block;color:#91a096;font-size:8px;text-transform:uppercase;letter-spacing:.6px}.stat b{font-size:12px;color:#dce8dc}
+.note{padding:9px;background:#111914;border:1px solid #344237;border-radius:5px;font-size:9px;color:#aebbb2;line-height:1.6;margin-top:9px}
+.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}#modelCanvas{height:380px}}
+@media(max-width:540px){header{height:54px;padding:0 10px}.brand strong{font-size:10px}main{padding:9px}.panel-body{padding:9px}.face-grid{gap:6px}.face-card{padding:6px}.face-preview{height:88px}.face-actions label,.face-actions button{font-size:7px;padding:6px 2px}.controls{padding:8px}.stats{gap:5px}.stat{padding:6px}#modelCanvas{height:310px}.pill{white-space:normal}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style id="psx-assets-shared-theme">
+:root{color-scheme:dark;--bg:#030408;--panel:#0b1020;--line:#35496b;--muted:#a5b2ca;--text:#f2f5ff;--green:#f3d34a}
+html,body{background:#030408;color:var(--text);font-family:'VT323',monospace;font-size:20px;line-height:1.2}
+body{background-image:linear-gradient(rgba(40,70,110,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(40,70,110,.045) 1px,transparent 1px),radial-gradient(ellipse at 50% -10%,#1a2a4b 0%,#080d19 42%,#020306 78%);background-size:8px 8px,8px 8px,100% 100%}
+header{height:auto;min-height:62px;padding:10px 18px;background:rgba(3,4,8,.97);border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#ed3348 0 25%,#f3d34a 25% 50%,#45bd72 50% 75%,#3987e8 75%) 1;box-shadow:0 7px 25px #000;backdrop-filter:blur(8px)}
+.brand .logo{width:36px;height:36px;border-radius:2px;background:#f3d34a;color:#10131a;box-shadow:3px 3px 0 #000;font:9px 'Press Start 2P',monospace}
+.brand small{color:#92a6c8;font:6px/1.8 'Press Start 2P',monospace;letter-spacing:.3px}
+.brand strong{font:8px/1.8 'Press Start 2P',monospace;color:#fff;letter-spacing:-.3px}
+main{max-width:1480px;padding:17px}
+h1,h2,h3,.panel-head strong,.face-top strong,.dialog-title{font-family:'Press Start 2P',monospace;text-transform:uppercase;letter-spacing:-.5px}
+h1{font-size:clamp(12px,2.1vw,17px);line-height:1.8;color:#fff}
+h2{font-size:9px;line-height:1.9;color:#f3d34a}
+p,.hint,.field,.face-top small,.face-state,.status,.note,.viewer-foot,.stat,.pill{font-family:'VT323',monospace;font-size:18px;line-height:1.2}
+.intro p,.hint{color:#aebbd2}
+.pill{background:#192947;border:1px solid #405b83;border-radius:2px;color:#f3d34a}
+.panel,.face-card,.controls,.stat,.note,.status{background:linear-gradient(145deg,#101a2d,#070b14 72%);border:1px solid #3c5278;border-radius:2px;box-shadow:3px 3px 0 #000}
+.panel-head{border-color:#34496d}
+button,.upload-button{background:#17243d;color:#eef3ff;border:1px solid #526b94;border-radius:2px;font:7px/1.8 'Press Start 2P',monospace;text-transform:uppercase;box-shadow:3px 3px 0 #000;padding:10px}
+button.primary{background:#f3d34a;border-color:#ffe98b;color:#111}
+button:hover,.upload-button:hover{border-color:#f3d34a;background:#253d66}
+button.primary:hover{background:#ffe47a}
+input,select,textarea{background:#050914;color:#f2f5ff;border:1px solid #425a80;border-radius:2px;font:18px 'VT323',monospace}
+input[type=range]{accent-color:#f3d34a}
+.field output{color:#f3d34a}
+.face-preview{border-color:#526b94;background:repeating-conic-gradient(#17243a 0 25%,#0a111e 0 50%) 50%/14px 14px}
+#modelCanvas{background:radial-gradient(ellipse at 50% 30%,#1b2b45,#05080e 78%)}
+.viewer-foot{border-color:#34496d;color:#a5b2ca}
+.status.good{border-color:#45bd72;color:#c5f2d5}
+.status.warn{border-color:#f3d34a;color:#ffe7a0}
+.status.error{border-color:#ed3348;color:#ffc0c5}
+.fake-wall-toggle{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:calc(100% - 20px);margin:10px;padding:14px 16px;text-align:left;background:#070b14;color:#f3d34a;border:3px solid #f3d34a;box-shadow:5px 5px 0 #000;cursor:pointer;font:11px/1.35 'Press Start 2P',monospace}
+.fake-wall-toggle span{display:block;font:22px/1.1 'VT323',monospace;color:#d7e2f4;letter-spacing:0}
+.fake-wall-toggle.on{background:#f3d34a;color:#14110a;border-color:#fff6c4}
+.fake-wall-toggle.on span{color:#241c08}
+@media(max-width:540px){.fake-wall-toggle{width:calc(100% - 12px);margin:6px;font-size:9px;padding:10px}.fake-wall-toggle span{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">PSX</div><div><small>PSX 1 ASSETS · BY KRISTIJAN.S</small><strong>LOW BUILDING STUDIO</strong></div></div>
+ <div style="display:flex;gap:14px;align-items:center"><a href="./low-building-studio-1.1.html" style="font-size:9px">BACKUP 1.1</a><a href="./" style="font-size:9px">← ASSETS HUB</a></div>
+</header>
+<main>
+ <section class="intro">
+  <div><h1>Konturen erkennen → leichtes 3D-Flächenmodell</h1><p>Die Front bleibt eine flache Fotofläche. Der Generator erkennt die Außenkontur, Dachgiebel, schräge Kanten und Ecken und extrudiert nur diese Kontur zu einer dünnen Gebäudehülle. Seiten- und Dachfotos werden als eigene Flächen ergänzt. Treppen im Frontfoto werden erkannt, als echte 3D-Stufen vor die Fassade gesetzt und mit der Textur aus dem Bild belegt. Stufen in der Silhouette bleiben erhalten. Ohne Voxelwürfel – mit deutlich weniger Geometrie und Speicherbedarf.</p></div>
+  <div class="pill">KONTUR-SHELL · FLACHE TEXTUREN · KEIN VOXELRASTER</div>
+ </section>
+ <div class="layout">
+  <section class="panel">
+   <div class="panel-head"><strong>01 · SECHS ANSICHTEN & FORMEN</strong><span id="faceCount" class="hint">0 / 6 Texturen</span></div>
+   <div class="panel-body">
+    <p class="hint" style="margin-top:0">Lade je ein Bild pro Seite hoch. Die Umrisse werden über den Bildhintergrund erkannt. Falls der Hintergrund nicht automatisch erkannt wird, tippe bei der betreffenden Seite auf „Hintergrund wählen“ und danach direkt auf den Hintergrund im Bild.</p>
+    <div class="face-grid">
+     <div class="face-card" data-face="front">
+      <div class="face-top"><strong>FRONT</strong><small>Vorne · +Z</small></div>
+      <div class="face-preview" id="previewBox-front"><img id="preview-front" alt="Fronttextur"><span id="empty-front">Frontfoto wählen</span><canvas id="mask-preview-front" aria-hidden="true"></canvas></div>
+      <div class="face-actions"><label class="upload-button" for="file-front">＋ FOTO WÄHLEN</label><input id="file-front" type="file" accept="image/*,.heic,.heif"><button data-pick="front">HINTERGRUND</button><button type="button" id="mirrorFrontToBack">↔ FRONT → RÜCKSEITE SPIEGELN</button></div><div class="face-state" id="state-front">Noch kein Bild</div>
+     </div>
+     <div class="face-card" data-face="back">
+      <div class="face-top"><strong>RÜCKSEITE</strong><small>Hinten · −Z</small></div>
+      <div class="face-preview" id="previewBox-back"><img id="preview-back" alt="Rückseitentextur"><span id="empty-back">Rückfoto wählen</span><canvas id="mask-preview-back" aria-hidden="true"></canvas></div>
+      <div class="face-actions"><label class="upload-button" for="file-back">＋ FOTO WÄHLEN</label><input id="file-back" type="file" accept="image/*"><button data-pick="back">HINTERGRUND</button></div><div class="face-state" id="state-back">Noch kein Bild</div>
+     </div>
+     <div class="face-card" data-face="left">
+      <div class="face-top"><strong>LINKE SEITE</strong><small>Links · −X</small></div>
+      <div class="face-preview" id="previewBox-left"><img id="preview-left" alt="Linke Seitentextur"><span id="empty-left">Linkes Foto wählen</span><canvas id="mask-preview-left" aria-hidden="true"></canvas></div>
+      <div class="face-actions"><label class="upload-button" for="file-left">＋ FOTO WÄHLEN</label><input id="file-left" type="file" accept="image/*"><button data-pick="left">HINTERGRUND</button><button type="button" id="mirrorLeftToRight">↔ LINKS → RECHTS SPIEGELN</button></div><div class="face-state" id="state-left">Noch kein Bild</div>
+     </div>
+     <div class="face-card" data-face="right">
+      <div class="face-top"><strong>RECHTE SEITE</strong><small>Rechts · +X</small></div>
+      <div class="face-preview" id="previewBox-right"><img id="preview-right" alt="Rechte Seitentextur"><span id="empty-right">Rechtes Foto wählen</span><canvas id="mask-preview-right" aria-hidden="true"></canvas></div>
+      <div class="face-actions"><label class="upload-button" for="file-right">＋ FOTO WÄHLEN</label><input id="file-right" type="file" accept="image/*"><button data-pick="right">HINTERGRUND</button></div><div class="face-state" id="state-right">Noch kein Bild</div>
+     </div>
+     <div class="face-card" data-face="top">
+      <div class="face-top"><strong>DACH / OBEN</strong><small>Oben · +Y</small></div>
+      <div class="face-preview" id="previewBox-top"><img id="preview-top" alt="Dachtextur"><span id="empty-top">Dachfoto wählen</span><canvas id="mask-preview-top" aria-hidden="true"></canvas></div>
+      <div class="face-actions"><label class="upload-button" for="file-top">＋ FOTO WÄHLEN</label><input id="file-top" type="file" accept="image/*"><button data-pick="top">HINTERGRUND</button></div><div class="face-state" id="state-top">Noch kein Bild</div>
+     </div>
+     <div class="face-card" data-face="bottom">
+      <div class="face-top"><strong>BODEN / UNTEN</strong><small>Unten · −Y</small></div>
+      <div class="face-preview" id="previewBox-bottom"><img id="preview-bottom" alt="Bodentextur"><span id="empty-bottom">Bodenfoto wählen</span><canvas id="mask-preview-bottom" aria-hidden="true"></canvas></div>
+      <div class="face-actions"><label class="upload-button" for="file-bottom">＋ FOTO WÄHLEN</label><input id="file-bottom" type="file" accept="image/*"><button data-pick="bottom">HINTERGRUND</button></div><div class="face-state" id="state-bottom">Noch kein Bild</div>
+     </div>
+    </div>
+    <div class="controls">
+     <div class="field"><label for="qualityPreset">REKONSTRUKTIONS-QUALITÄT</label><output id="qualitySummary">Mittel · 256 px / max. 160 Konturpunkte</output></div>
+     <select id="qualityPreset" style="width:100%;min-height:42px;background:#172019;color:#e7eee8;border:1px solid #53634f;border-radius:6px;padding:8px;font:700 11px system-ui">
+      <option value="superSlow">Super Slow</option>
+      <option value="verySlow">Very Slow</option>
+      <option value="low">Low</option>
+      <option value="medium" selected>Mittel</option>
+      <option value="superMedium">Super Mittel</option>
+      <option value="high">High</option>
+      <option value="veryHigh">Very High</option>
+      <option value="ultraHigh">Ultra High</option>
+      <option value="extreme">Extrem</option>
+      <option value="superExtreme">Super Extrem</option>
+      <option value="max">Max</option>
+      <option value="realistic">Realistisch</option>
+      <option value="ultraRealistic">Ultra Realistisch</option>
+     </select>
+     <div class="hint" id="qualityHint" style="margin-top:6px">Mittel: ausgewogene Detailstufe für aktuelle Geräte.</div>
+    </div>
+    <div class="controls">
+     <div class="field"><label for="textureResolution">TEXTUR-AUFLÖSUNG</label><output id="textureSummary">528 × 528</output></div>
+     <select id="textureResolution" style="width:100%;min-height:42px;background:#172019;color:#e7eee8;border:1px solid #53634f;border-radius:6px;padding:8px;font:700 11px system-ui">
+      <option value="64">64 × 64</option><option value="128">128 × 128</option><option value="192">192 × 192</option><option value="256">256 × 256</option><option value="528" selected>528 × 528</option>
+     </select>
+    </div>
+    <div class="controls">
+     <div class="field"><label for="tolerance">Hintergrund-Toleranz für Formerkennung</label><output id="toleranceOut">48</output></div>
+     <input id="tolerance" type="range" min="12" max="120" step="2" value="48">
+     <label class="hint" style="display:flex;align-items:center;gap:8px;margin:8px 0 2px;color:#f3d34a"><input id="stairsToggle" type="checkbox" checked style="width:18px;height:18px;accent-color:#f3d34a">Treppen erkennen, als 3D-Stufen bauen und die Bildtextur darauf legen</label>
+     <div class="action-row"><button id="analyzeBtn" class="primary" disabled>✦ FORM ERKENNEN & 3D GENERIEREN</button></div>
+     <div class="action-row"><button id="webpZipBtn" disabled>↓ TEXTUREN ALS ZIP EXPORTIEREN</button><button id="resetBtn">ZURÜCKSETZEN</button></div>
+     <div class="hint" style="margin-top:7px">Die Kontur wird kantenbewusst vereinfacht. Transparente PNGs werden direkt an der Alpha-Kante ausgeschnitten, ohne den Toleranzregler. Fotos ohne Transparenz bekommen eine automatisch angepasste Hintergrund-Toleranz.</div>
+     <div class="hint" id="toleranceHint" style="margin-top:6px">Toleranz gilt nur für Fotos ohne Alpha. Ein transparentes PNG ignoriert den Regler.</div>
+    </div>
+    <div id="status" class="status">Bereit. Für die Formerkennung wird mindestens eine Frontansicht benötigt.</div>
+    <div class="stats">
+     <div class="stat"><small>Erkannte Seiten</small><b id="statFaces">0 / 6</b></div>
+     <div class="stat"><small>Front-Konturpunkte</small><b id="statVoxels">–</b></div>
+     <div class="stat"><small>Texturformat</small><b id="textureFormatLabel">528² WEBP / JPG</b></div>
+    </div>
+   </div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><strong>02 · ERZEUGTES LOW-POLY-MODELL</strong><span id="modelState" class="hint">Noch nicht generiert</span></div>
+   <button type="button" id="fakeWallBtn" class="fake-wall-toggle" data-on="0" aria-pressed="false">FAKE WALL<span>AUS · Gebäude sichtbar. Klick: Textur bleibt, Hülle wird unsichtbar.</span></button>
+   <canvas id="modelCanvas"></canvas>
+   <div class="viewer-foot"><span>Touch: drehen · zwei Finger: zoomen</span><span>PS1-Low-Poly · leichtes Kontur-Flächenmodell</span></div>
+   <div class="panel-body" style="padding-top:8px;padding-bottom:8px">
+    <div class="field"><label for="edgeRefinement">KANTENVERBESSERUNG & OBERFLÄCHEN-GLÄTTUNG</label><output id="edgeRefinementValue">55 %</output></div>
+    <input id="edgeRefinement" type="range" min="0" max="100" step="1" value="55" style="width:100%">
+    <div class="hint">0 %: flache PS1-Hülle, scharfe Ecken, wenige Dreiecke. Höher: lange Kanten werden leicht geglättet und die Fläche bekommt ein weiches, grobes Relief. Ecken bleiben fest.</div>
+   </div>
+   <div class="panel-body">
+    <strong style="font-size:10px;letter-spacing:.8px">FORM & GRÖSSE</strong>
+    <div class="stats" style="margin-top:8px">
+     <div class="stat"><small>Breite</small><b id="widthOut">8,0 m</b></div>
+     <div class="stat"><small>Höhe</small><b id="heightOut">6,0 m</b></div>
+     <div class="stat"><small>Tiefe</small><b id="depthOut">1,8 m</b></div>
+    </div>
+    <div class="controls">
+     <div class="field"><label for="width">Gebäudebreite</label><output id="widthVal">8,0 m</output></div><input id="width" type="range" min="2" max="30" step=".5" value="8">
+     <div class="field"><label for="height">Gebäudehöhe</label><output id="heightVal">6,0 m</output></div><input id="height" type="range" min="2" max="24" step=".5" value="6">
+     <div class="field"><label for="depth">Gebäudetiefe</label><output id="depthVal">1,8 m</output></div><input id="depth" type="range" min="0.05" max="12" step="0.05" value="1.8">
+     <div class="hint">Bis 0,05 m für flache Kulissen und Spezialfälle. Die Stufen werden mit der Tiefe kürzer, damit die Hülle nicht dicker als das Gebäude wird.</div>
+     <div class="action-row"><button id="rebuildBtn" disabled>FORM MIT NEUEN MASSEN BAUEN</button><button id="homeBtn">ANSICHT ZURÜCKSETZEN</button></div>
+    </div>
+    <div class="action-row"><button id="glbBtn" class="primary" disabled>↓ GLB EXPORTIEREN</button><button id="jsonBtn" disabled>JSON EXPORTIEREN</button></div>
+    <div id="exportStatus" class="hint" style="margin-top:8px">Der GLB enthält ein einziges trianguliertes Fro
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+
+const $=id=>document.getElementById(id);
+const faceNames=['front','back','left','right','top','bottom'];
+const faceData=Object.fromEntries(faceNames.map(name=>[name,null]));
+let ANALYSIS=256;
+let MAX_CONTOUR_POINTS=160;
+let EDGE_REFINEMENT=55;
+const reliefSamplerCache=new WeakMap();
+let TEXTURE_SIZE=528;
+let currentQuality='medium';
+let pickFace=null;
+let generated=false;
+let modelGroup=null;
+let stairReport={photoSteps:0,contourEdges:0,flights:[]};
+
+const renderer=new THREE.WebGLRenderer({canvas:$('modelCanvas'),antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.setClearColor(0x0b100d,1);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0b100d);
+scene.add(new THREE.HemisphereLight(0xdce9dc,0x293025,2.1));
+const sun=new THREE.DirectionalLight(0xffedcf,2.0);sun.position.set(-5,9,7);scene.add(sun);
+const camera=new THREE.PerspectiveCamera(42,1,.05,1000);camera.position.set(8,6,9);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,3,0);
+scene.add(new THREE.GridHelper(32,32,0x40513f,0x263328));
+function resize(){const w=renderer.domElement.clientWidth||800,h=renderer.domElement.clientHeight||500;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(renderer.domElement);resize();
+(function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)})();
+
+const QUALITY_PRESETS={
+ superSlow:{label:'Super Slow',analysis:96,segments:32,flat:true,hint:'Sehr grobe, besonders leichte Kontur und Flächengeometrie.'},
+ verySlow:{label:'Very Slow',analysis:128,segments:48,flat:true,hint:'Leichte Kontur und einfache extrudierte Außenflächen.'},
+ low:{label:'Low',analysis:160,segments:64,flat:true,hint:'Low-Poly-Kontur mit flachen Fassadentexturen.'},
+ medium:{label:'Mittel',analysis:256,segments:160,flat:true,hint:'Basisqualität: 256er Konturerkennung und bis zu 160 Außenkanten.'},
+ superMedium:{label:'Super Mittel',analysis:288,segments:176,flat:false,hint:'Mehr erkannte Ecken und weichere Flächennormalen.'},
+ high:{label:'High',analysis:320,segments:192,flat:false,hint:'Hohe Kontur- und Dachkantenauflösung.'},
+ veryHigh:{label:'Very High',analysis:352,segments:208,flat:false,hint:'Feinere Silhouette und präzisere Dachschrägen.'},
+ ultraHigh:{label:'Ultra High',analysis:384,segments:224,flat:false,hint:'Sehr hohe Konturauflösung und sauberere Kanten.'},
+ extreme:{label:'Extrem',analysis:416,segments:240,flat:false,hint:'Sehr detaillierte Außenkontur und Dachprofile.'},
+ superExtreme:{label:'Super Extrem',analysis:448,segments:256,flat:false,hint:'Hohe Detaildichte bei Giebeln, Ecken und Schrägen.'},
+ max:{label:'Max',analysis:480,segments:288,flat:false,hint:'Maximale Konturtreue und glattere Flächen.'},
+ realistic:{label:'Realistisch',analysis:512,segments:320,flat:false,hint:'Maximale Konturabtastung und präzise Dachlinien.'},
+ ultraRealistic:{label:'Ultra Realistisch',analysis:512,segments:384,flat:false,hint:'Höchste Kontur- und Flächenqualität; keine echte Photogrammetrie.'}
+};
+function applyQuality(key,notify=true){
+ const preset=QUALITY_PRESETS[key]||QUALITY_PRESETS.medium;
+ currentQuality=key;
+ ANALYSIS=preset.analysis;MAX_CONTOUR_POINTS=preset.segments;
+ $('qualitySummary').textContent=preset.label+' · '+ANALYSIS+' px / max. '+MAX_CONTOUR_POINTS+' Konturpunkte';
+ $('qualityHint').textContent=preset.hint;
+ for(const name of faceNames)if(faceData[name]){detectMask(name);setFacePreview(name);}
+ if(generated){
+  generated=false;
+  $('glbBtn').disabled=true;$('jsonBtn').disabled=true;$('rebuildBtn').disabled=true;
+  $('modelState').textContent='Qualität geändert – bitte neu generieren';
+ }
+ if(notify)say('Qualität auf '+preset.label+' gestellt. Bitte „Form erkennen & 3D generieren“ erneut ausführen.','warn');
+}
+$('qualityPreset').addEventListener('change',event=>applyQuality(event.target.value));
+async function applyTextureResolution(value,notify=true){
+ const next=Math.max(64,Math.min(528,Number(value)||528));
+ if(![64,128,192,256,528].includes(next))throw new Error('Nicht unterstützte Texturauflösung.');
+ TEXTURE_SIZE=next;
+ $('textureSummary').textContent=TEXTURE_SIZE+' × '+TEXTURE_SIZE;
+ // Re-decode the original upload files rather than upscaling an already
+ // reduced texture. This keeps quality changes reversible without retaining
+ // full-size decoded images permanently in memory.
+ try{
+  for(const name of faceNames){
+   const current=faceData[name];
+   if(!current||!current.sourceFile)continue;
+   const sourceFile=current.sourceFile,manualBackground=current.manualBackground;
+   const fresh=await makeSquareWebP(sourceFile);
+   fresh.fileName=sourceFile.name.replace(/\.[^.]+$/,'')+'-'+TEXTURE_SIZE+'x'+TEXTURE_SIZE+'.'+fresh.extension;
+   fresh.sourceFile=sourceFile;fresh.mirrorSourceName=null;fresh.manualBackground=manualBackground||null;
+   fresh.mask=null;fresh.maskValid=false;fresh.ratio=0;
+   faceData[name]=fresh;detectMask(name);setFacePreview(name);
+  }
+  for(const name of faceNames){
+   const current=faceData[name];
+   if(current&&current.mirrorSourceName&&faceData[current.mirrorSourceName]){
+    await mirrorFaceTo(current.mirrorSourceName,name,false);
+   }
+  }
+  countFaces();
+  if(generated){
+   generated=false;$('glbBtn').disabled=true;$('jsonBtn').disabled=true;$('rebuildBtn').disabled=true;
+   $('modelState').textContent='Texturauflösung geändert – bitte neu generieren';
+  }
+  if(notify)say('Texturauflösung auf '+TEXTURE_SIZE+' × '+TEXTURE_SIZE+' gesetzt.','good');
+ }catch(error){
+  if(notify)say('Texturauflösung konnte nicht vollständig geändert werden: '+error.message,'error');
+  throw error;
+ }
+}
+$('textureResolution').addEventListener('change',event=>{
+ applyTextureResolution(event.target.value,true).catch(error=>console.error(error));
+});
+function say(message,kind){$('status').textContent=message;$('status').className='status'+(kind?' '+kind:'');}
+function fmt(v){const n=Number(v);return n.toFixed(n<1?2:1).replace('.',',')+' m';}
+function countFaces(){const count=faceNames.filter(n=>!!faceData[n]).length;$('faceCount').textContent=count+' / 6 Texturen';$('statFaces').textContent=count+' / 6';$('analyzeBtn').disabled=!faceData.front||count===0;$('webpZipBtn').disabled=count===0;}
+async function decodeUploadedImage(file){
+ // MIME-Typen sind bei iPhone-/iCloud-Dateien gelegentlich leer. Deshalb
+ // nicht anhand von file.type abbrechen, sondern den Browser dekodieren lassen.
+ if(typeof createImageBitmap==='function'){
+  try{return await createImageBitmap(file,{imageOrientation:'from-image'});}catch(_){}
+ }
+ return await new Promise((resolve,reject)=>{
+  const src=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(src);resolve(img);};
+  img.onerror=()=>{URL.revokeObjectURL(src);reject(new Error('Dieses Bildformat kann der Browser nicht öffnen. Bitte das Foto als JPG oder PNG exportieren und erneut wählen.'));};
+  img.src=src;
+ });
+}
+async function sourceAlphaInfo(img){
+ const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;
+ const cw=Math.max(1,Math.min(256,w)),ch=Math.max(1,Math.min(256,h));
+ const canvas=document.createElement('canvas');canvas.width=cw;canvas.height=ch;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:true});
+ ctx.clearRect(0,0,cw,ch);ctx.drawImage(img,0,0,cw,ch);
+ const data=ctx.getImageData(0,0,cw,ch).data;
+ let clear=0,partial=0,n=cw*ch;
+ for(let i=3;i<data.length;i+=4){if(data[i]<12)clear++;else if(data[i]<245)partial++;}
+ return {hasAlpha:clear/n>0.012||(partial/n>0.035&&clear>8)};
+}
+async function makeSquareWebP(file){
+ const img=await decodeUploadedImage(file);
+ try{
+  const width=img.width||img.naturalWidth,height=img.height||img.naturalHeight;
+  if(!width||!height)throw new Error('Das ausgewählte Bild hat keine gültige Bildgröße.');
+  const alphaInfo=await sourceAlphaInfo(img);
+  const canvas=document.createElement('canvas');canvas.width=TEXTURE_SIZE;canvas.height=TEXTURE_SIZE;
+  const ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx)throw new Error('Der Browser konnte die Bildverarbeitung nicht starten.');
+  ctx.clearRect(0,0,TEXTURE_SIZE,TEXTURE_SIZE);
+  if(!alphaInfo.hasAlpha){ctx.fillStyle='#10140f';ctx.fillRect(0,0,TEXTURE_SIZE,TEXTURE_SIZE);}
+  const scale=Math.min((TEXTURE_SIZE*.94)/width,(TEXTURE_SIZE*.94)/height);
+  const w=width*scale,h=height*scale;
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(img,(TEXTURE_SIZE-w)/2,(TEXTURE_SIZE-h)/2,w,h);
+  let result,format,extension;
+  if(alphaInfo.hasAlpha){
+   result=canvas.toDataURL('image/png');format='image/png';extension='png';
+  }else{
+   result=canvas.toDataURL('image/webp',.9);format='image/webp';extension='webp';
+   if(!result.startsWith('data:image/webp')){result=canvas.toDataURL('image/jpeg',.92);format='image/jpeg';extension='jpg';}
+  }
+  if(!result.startsWith('data:image/'))throw new Error('Das Foto konnte nicht in eine verwendbare Textur umgewandelt werden.');
+  const squareImage=new Image();
+  await new Promise((resolve,reject)=>{
+   squareImage.onload=resolve;
+   squareImage.onerror=()=>reject(new Error('Die vorbereitete '+TEXTURE_SIZE+' × '+TEXTURE_SIZE+' Textur konnte nicht gelesen werden.'));
+   squareImage.src=result;
+  });
+  return {dataUrl:result,image:squareImage,width:TEXTURE_SIZE,height:TEXTURE_SIZE,format,extension,hasAlpha:alphaInfo.hasAlpha};
+ }finally{if(typeof img.close==='function')img.close();}
+}
+function setFacePreview(name){
+ const data=faceData[name],preview=$('preview-'+name),empty=$('empty-'+name),state=$('state-'+name),overlay=$('mask-preview-'+name);
+ if(data){
+  preview.src=data.dataUrl;preview.style.display='block';empty.style.display='none';
+  const kind=data.hasAlpha?'PNG-Alpha':(data.format==='image/webp'?'WebP':'JPG');
+  state.textContent=(data.hasAlpha?'PNG direkt ausgeschnitten':(data.maskValid?'Silhouette erkannt':'Form nicht sicher erkannt'))+' · '+TEXTURE_SIZE+' × '+TEXTURE_SIZE+' '+kind;
+  if(data.maskValid&&data.mask){
+   overlay.width=ANALYSIS;overlay.height=ANALYSIS;
+   const ctx=overlay.getContext('2d');
+   const pixels=ctx.createImageData(ANALYSIS,ANALYSIS);
+   for(let y=0;y<ANALYSIS;y++)for(let x=0;x<ANALYSIS;x++){
+    const i=y*ANALYSIS+x;if(!data.mask[i])continue;
+    const edge=x===0||y===0||x===ANALYSIS-1||y===ANALYSIS-1||
+      !data.mask[i-1]||!data.mask[i+1]||!data.mask[i-ANALYSIS]||!data.mask[i+ANALYSIS];
+    const p=i*4;
+    pixels.data[p]=edge?225:164;pixels.data[p+1]=edge?250:209;
+    pixels.data[p+2]=edge?190:110;pixels.data[p+3]=edge?235:48;
+   }
+   ctx.putImageData(pixels,0,0);overlay.style.display='block';
+  }else{overlay.style.display='none';}
+ }else{
+  preview.removeAttribute('src');preview.style.display='none';overlay.style.display='none';empty.style.display='block';state.textContent='Noch kein Bild';
+ }
+}
+async function mirrorFaceTo(sourceName,targetName,notify=true){
+ const source=faceData[sourceName];
+ if(!source){say('Bitte zuerst die Ansicht '+sourceName.toUpperCase()+' hochladen.','warn');return;}
+ try{
+  const canvas=document.createElement('canvas');canvas.width=TEXTURE_SIZE;canvas.height=TEXTURE_SIZE;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw new Error('Bildbearbeitung ist in diesem Browser nicht verfügbar.');
+  ctx.clearRect(0,0,TEXTURE_SIZE,TEXTURE_SIZE);
+  if(!source.hasAlpha){ctx.fillStyle='#10140f';ctx.fillRect(0,0,TEXTURE_SIZE,TEXTURE_SIZE);}
+  ctx.translate(TEXTURE_SIZE,0);ctx.scale(-1,1);ctx.drawImage(source.image,0,0,TEXTURE_SIZE,TEXTURE_SIZE);
+  let format=source.hasAlpha?'image/png':(source.format||'image/jpeg'),extension=source.hasAlpha?'png':(source.extension||'jpg');
+  let dataUrl=canvas.toDataURL(format,.92);
+  if(!source.hasAlpha&&!dataUrl.startsWith('data:'+format)){
+   format='image/jpeg';extension='jpg';dataUrl=canvas.toDataURL('image/jpeg',.92);
+  }
+  const image=new Image();
+  await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('Gespiegeltes Bild konnte nicht geladen werden.'));image.src=dataUrl;});
+  let mask=null,maskBounds=null;
+  if(source.mask){
+   mask=new Uint8Array(source.mask.length);
+   for(let y=0;y<ANALYSIS;y++)for(let x=0;x<ANALYSIS;x++)mask[y*ANALYSIS+x]=source.mask[y*ANALYSIS+(ANALYSIS-1-x)];
+   const b=source.maskBounds||{minX:0,minY:0,maxX:ANALYSIS-1,maxY:ANALYSIS-1};
+   maskBounds={minX:ANALYSIS-1-b.maxX,minY:b.minY,maxX:ANALYSIS-1-b.minX,maxY:b.maxY};
+  }
+  faceData[targetName]={
+   ...source,
+   dataUrl,image,format,extension,
+   fileName:(source.fileName||sourceName)+'-mirrored.'+extension,
+   sourceFile:null,mirrorSourceName:sourceName,
+   mask,maskBounds,
+   manualBackground:source.manualBackground?{...source.manualBackground}:null
+  };
+  setFacePreview(targetName);countFaces();
+  generated=false;$('modelState').textContent='Ansicht gespiegelt – bitte 3D-Modell neu generieren';
+  $('glbBtn').disabled=true;$('jsonBtn').disabled=true;$('rebuildBtn').disabled=true;
+  if(notify)say(sourceName.toUpperCase()+' wurde horizontal gespiegelt und als '+targetName.toUpperCase()+' übernommen. Du kannst die Rückseite jederzeit durch ein eigenes Foto ersetzen.','good');
+ }catch(error){console.error('Spiegeln fehlgeschlagen:',error);say('Spiegeln fehlgeschlagen: '+(error?.message||'Unbekannter Fehler'),'error');}
+}
+$('mirrorFrontToBack').addEventListener('click',()=>mirrorFaceTo('front','back'));
+$('mirrorLeftToRight').addEventListener('click',()=>mirrorFaceTo('left','right'));
+async function loadFace(name,file){
+ if(!file)return;
+ say(name.toUpperCase()+': Foto wird geladen und verarbeitet …','warn');
+ try{
+  const data=await makeSquareWebP(file);
+  data.fileName=file.name.replace(/\.[^.]+$/,'')+'-'+TEXTURE_SIZE+'x'+TEXTURE_SIZE+'.'+data.extension;
+  data.sourceFile=file;data.mirrorSourceName=null;
+  data.manualBackground=null;data.mask=null;data.maskValid=false;data.ratio=0;
+  faceData[name]=data;
+  detectMask(name);
+  setFacePreview(name);countFaces();
+  generated=false;$('modelState').textContent='Bilder aktualisiert – neu generieren';
+  $('glbBtn').disabled=true;$('jsonBtn').disabled=true;$('rebuildBtn').disabled=true;
+  say(name.toUpperCase()+': '+(data.hasAlpha?'transparentes PNG erkannt, Form kommt direkt aus der Alpha-Maske.':'Bild geladen')+' · '+TEXTURE_SIZE+' × '+TEXTURE_SIZE+' '+(data.hasAlpha?'PNG':data.format==='image/webp'?'WebP':'JPG')+'.','good');
+ }catch(error){console.error('Bild-Upload fehlgeschlagen:',error);say(name.toUpperCase()+': '+(error?.message||'Bild konnte nicht verarbeitet werden.'),'error');}
+}
+for(const name of faceNames){
+ $('file-'+name).addEventListener('change',async event=>{
+  const file=event.target.files&&event.target.files[0];if(file)await loadFace(name,file);event.target.value='';
+ });
+}
+function colorDistance(r,g,b,bg){return Math.sqrt((r-bg.r)*(r-bg.r)+(g-bg.g)*(g-bg.g)+(b-bg.b)*(b-bg.b));}
+function borderColor(data){
+ const canvas=document.createElement('canvas');canvas.width=ANALYSIS;canvas.height=ANALYSIS;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(data.image,0,0,ANALYSIS,ANALYSIS);
+ const pixels=ctx.getImageData(0,0,ANALYSIS,ANALYSIS).data,hist=new Map();
+ const add=(x,y)=>{const i=(y*ANALYSIS+x)*4;const r=Math.round(pixels[i]/24)*24,g=Math.round(pixels[i+1]/24)*24,b=Math.round(pixels[i+2]/24)*24;const k=r+','+g+','+b;const entry=hist.get(k)||{r:0,g:0,b:0,n:0};entry.r+=pixels[i];entry.g+=pixels[i+1];entry.b+=pixels[i+2];entry.n++;hist.set(k,entry);};
+ const step=2;
+ for(let x=0;x<ANALYSIS;x+=step){add(x,0);add(x,ANALYSIS-1);}
+ for(let y=0;y<ANALYSIS;y+=step){add(0,y);add(ANALYSIS-1,y);}
+ let best=null;for(const entry of hist.values())if(!best||entry.n>best.n)best=entry;
+ return {canvas,pixels,bg:best?{r:best.r/best.n,g:best.g/best.n,b:best.b/best.n}:{r:255,g:255,b:255}};
+}
+function largestComponent(mask){
+ const seen=new Uint8Array(mask.length),queue=new Int32Array(mask.length);
+ let largest=null,best=0;
+ for(let i=0;i<mask.length;i++){
+  if(!mask[i]||seen[i])continue;
+  let head=0,tail=0;queue[tail++]=i;seen[i]=1;
+  while(head<tail){
+   const p=queue[head++],x=p%ANALYSIS,y=(p/ANALYSIS)|0;
+   const test=q=>{if(mask[q]&&!seen[q]){seen[q]=1;queue[tail++]=q;}};
+   if(x>0)test(p-1);if(x<ANALYSIS-1)test(p+1);if(y>0)test(p-ANALYSIS);if(y<ANALYSIS-1)test(p+ANALYSIS);
+  }
+  if(tail>best){best=tail;largest=queue.slice(0,tail);}
+ }
+ const output=new Uint8Array(mask.length);if(largest)for(const p of largest)output[p]=1;
+ return output;
+}
+function dilateMask(mask,radius){
+ const output=new Uint8Array(mask.length);
+ for(let y=0;y<ANALYSIS;y++)for(let x=0;x<ANALYSIS;x++){
+  const i=y*ANALYSIS+x;if(!mask[i])continue;
+  for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+   if(dx*dx+dy*dy>radius*radius)continue;
+   const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<ANALYSIS&&yy<ANALYSIS)output[yy*ANALYSIS+xx]=1;
+  }
+ }
+ return output;
+}
+function fillEnclosedHoles(mask){
+ const seen=new Uint8Array(mask.length),queue=new Int32Array(mask.length);
+ let tail=0;
+ const push=i=>{if(i<0||i>=mask.length||mask[i]||seen[i])return;seen[i]=1;queue[tail++]=i;};
+ for(let x=0;x<ANALYSIS;x++){push(x);push((ANALYSIS-1)*ANALYSIS+x);}
+ for(let y=0;y<ANALYSIS;y++){push(y*ANALYSIS);push(y*ANALYSIS+ANALYSIS-1);}
+ let head=0;
+ while(head<tail){
+  const i=queue[head++],x=i%ANALYSIS,y=(i/ANALYSIS)|0;
+  if(x>0)push(i-1);if(x<ANALYSIS-1)push(i+1);if(y>0)push(i-ANALYSIS);if(y<ANALYSIS-1)push(i+ANALYSIS);
+ }
+ const out=mask.slice();
+ for(let i=0;i<out.length;i++)if(!out[i]&&!seen[i])out[i]=1;
+ return out;
+}
+function erodeMask(mask,radius){
+ const output=new Uint8Array(mask.length);
+ for(let y=0;y<ANALYSIS;y++)for(let x=0;x<ANALYSIS;x++){
+  const i=y*ANALYSIS+x;if(!mask[i])continue;
+  let ok=true;
+  for(let dy=-radius;dy<=radius&&ok;dy++)for(let dx=-radius;dx<=radius;dx++){
+   if(dx*dx+dy*dy>radius*radius)continue;
+   const xx=x+dx,yy=y+dy;
+   if(xx<0||yy<0||xx>=ANALYSIS||yy>=ANALYSIS||!mask[yy*ANALYSIS+xx]){ok=false;break;}
+  }
+  if(ok)output[i]=1;
+ }
+ return output;
+}
+function cleanupMask(foreground){
+ let mask=largestComponent(foreground);
+ mask=fillEnclosedHoles(mask);
+ const closed=erodeMask(dilateMask(mask,1),1);
+ return fillEnclosedHoles(largestComponent(closed));
+}
+function borderPalette(pixels){
+ const hist=new Map(),step=Math.max(1,ANALYSIS/80|0);
+ const add=(x,y)=>{
+  const i=(y*ANALYSIS+x)*4;
+  if(pixels[i+3]<20)return;
+  const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+  const k=((r>>4)<<8)|((g>>4)<<4)|(b>>4);
+  const entry=hist.get(k)||{r:0,g:0,b:0,n:0};
+  entry.r+=r;entry.g+=g;entry.b+=b;entry.n++;hist.set(k,entry);
+ };
+ for(let x=0;x<ANALYSIS;x+=step){add(x,0);add(x,1);add(x,ANALYSIS-1);add(x,ANALYSIS-2);}
+ for(let y=0;y<ANALYSIS;y+=step){add(0,y);add(1,y);add(ANALYSIS-1,y);add(ANALYSIS-2,y);}
+ const list=[...hist.values()].sort((a,b)=>b.n-a.n);
+ const total=list.reduce((sum,entry)=>sum+entry.n,0)||1;
+ const colors=[];
+ for(const entry of list){
+  if(colors.length>=3)break;
+  if(colors.length&&entry.n/total<0.07)break;
+  colors.push({r:entry.r/entry.n,g:entry.g/entry.n,b:entry.b/entry.n});
+ }
+ return colors.length?colors:[{r:16,g:20,b:15}];
+}
+function nearestBackgroundDistance(r,g,b,colors){
+ let best=1e9;
+ for(const color of colors)best=Math.min(best,colorDistance(r,g,b,color));
+ return best;
+}
+function adaptiveTolerance(pixels,colors,userTol){
+ const dists=[],step=Math.max(1,ANALYSIS/70|0);
+ const take=(x,y)=>{
+  const i=(y*ANALYSIS+x)*4;
+  if(pixels[i+3]<20)return;
+  dists.push(nearestBackgroundDistance(pixels[i],pixels[i+1],pixels[i+2],colors));
+ };
+ for(let x=0;x<ANALYSIS;x+=step){take(x,0);take(x,ANALYSIS-1);}
+ for(let y=0;y<ANALYSIS;y+=step){take(0,y);take(ANALYSIS-1,y);}
+ if(!dists.length)return userTol;
+ dists.sort((a,b)=>a-b);
+ const med=dists[dists.length>>1];
+ const devs=dists.map(d=>Math.abs(d-med)).sort((a,b)=>a-b);
+ const mad=devs[devs.length>>1]||6;
+ const auto=Math.max(12,Math.min(96,med+mad*2.5+8));
+ return Math.max(8,Math.min(150,auto*(userTol/48)));
+}
+function maskFromAlpha(pixels){
+ const foreground=new Uint8Array(ANALYSIS*ANALYSIS);
+ for(let i=0;i<foreground.length;i++)if(pixels[i*4+3]>=40)foreground[i]=1;
+ return cleanupMask(foreground);
+}
+function maskFromColor(pixels,colors,tol){
+ const visited=new Uint8Array(ANALYSIS*ANALYSIS),queue=new Int32Array(ANALYSIS*ANALYSIS);
+ let head=0,tail=0;
+ const push=(x,y)=>{
+  const i=y*ANALYSIS+x;if(visited[i])return;
+  const p=i*4;
+  if(pixels[p+3]<20){visited[i]=1;queue[tail++]=i;return;}
+  if(nearestBackgroundDistance(pixels[p],pixels[p+1],pixels[p+2],colors)>tol)return;
+  visited[i]=1;queue[tail++]=i;
+ };
+ for(let x=0;x<ANALYSIS;x++){push(x,0);push(x,ANALYSIS-1);}
+ for(let y=0;y<ANALYSIS;y++){push(0,y);push(ANALYSIS-1,y);}
+ while(head<tail){
+  const i=queue[head++],x=i%ANALYSIS,y=(i/ANALYSIS)|0;
+  if(x>0)push(x-1,y);if(x<ANALYSIS-1)push(x+1,y);if(y>0)push(x,y-1);if(y<ANALYSIS-1)push(x,y+1);
+ }
+ const foreground=new Uint8Array(visited.length);
+ for(let i=0;i<visited.length;i++)if(!visited[i])foreground[i]=1;
+ return cleanupMask(foreground);
+}
+function detectMask(name){
+ const data=faceData[name];if(!data)return;
+ const info=borderColor(data),userTol=Number($('tolerance').value)||48;
+ data.analysisPixels=info.pixels;
+ const alphaCutout=!!data.hasAlpha||pixelLooksTransparent(info.pixels);
+ let largest;
+ if(alphaCutout){
+  data.cutout='png-alpha';
+  largest=maskFromAlpha(info.pixels);
+ }else{
+  data.cutout='color';
+  const colors=data.manualBackground?[data.manualBackground]:borderPalette(info.pixels);
+  const tol=data.manualBackground?userTol:adaptiveTolerance(info.pixels,colors,userTol);
+  data.usedTolerance=Math.round(tol);
+  largest=maskFromColor(info.pixels,colors,tol);
+ }
+ let area=0,minX=ANALYSIS,minY=ANALYSIS,maxX=-1,maxY=-1;
+ for(let y=0;y<ANALYSIS;y++)for(let x=0;x<ANALYSIS;x++){
+  const i=y*ANALYSIS+x;
+  if(!largest[i])continue;
+  area++;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+ }
+ data.ratio=area/largest.length;
+ data.maskValid=data.ratio>.012&&data.ratio<.97&&maxX-minX>2&&maxY-minY>2;
+ data.maskBounds=data.maskValid?{minX,minY,maxX,maxY}:{minX:0,minY:0,maxX:ANALYSIS-1,maxY:ANALYSIS-1};
+ data.mask=data.maskValid?largest:new Uint8Array(largest.length).fill(1);
+}
+function pixelLooksTransparent(pixels){
+ let clear=0,n=pixels.length/4;
+ for(let i=3;i<pixels.length;i+=4)if(pixels[i]<12)clear++;
+ return clear/n>0.012;
+}
+$('tolerance').addEventListener('input',()=>{
+ $('toleranceOut').textContent=$('tolerance').value;
+ for(const name of faceNames)if(faceData[name]){detectMask(name);setFacePreview(name);}
+ if(generated)say('Toleranz geändert. Bitte „Form erkennen & 3D generieren“ erneut ausführen.','warn');
+});
+document.querySelectorAll('[data-pick]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const name=button.dataset.pick;
+  if(!faceData[name]){say('Lade zuerst ein Bild für '+name.toUpperCase()+' hoch.','warn');return;}
+  pickFace=name;
+  say('Hintergrund-Auswahl für '+name.toUpperCase()+': Tippe jetzt im Bild direkt auf den Hintergrund.','warn');
+ });
+});
+for(const name of faceNames){
+ $('previewBox-'+name).addEventListener('click',event=>{
+  if(pickFace!==name||!faceData[name])return;
+  const rect=event.currentTarget.getBoundingClientRect();
+  const imageScale=Math.min(rect.width/TEXTURE_SIZE,rect.height/TEXTURE_SIZE);
+  const drawnWidth=TEXTURE_SIZE*imageScale,drawnHeight=TEXTURE_SIZE*imageScale;
+  const offsetX=(rect.width-drawnWidth)/2,offsetY=(rect.height-drawnHeight)/2;
+  const localX=event.clientX-rect.left-offsetX,localY=event.clientY-rect.top-offsetY;
+  if(localX<0||localY<0||localX>drawnWidth||localY>drawnHeight)return;
+  const x=Math.max(0,Math.min(TEXTURE_SIZE-1,Math.floor(localX/drawnWidth*TEXTURE_SIZE)));
+  const y=Math.max(0,Math.min(TEXTURE_SIZE-1,Math.floor(localY/drawnHeight*TEXTURE_SIZE)));
+  const canvas=document.createElement('canvas');canvas.width=TEXTURE_SIZE;canvas.height=TEXTURE_SIZE;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(faceData[name].image,0,0,TEXTURE_SIZE,TEXTURE_SIZE);
+  const p=ctx.getImageData(x,y,1,1).data;
+  faceData[name].manualBackground={r:p[0],g:p[1],b:p[2]};
+  pickFace=null;detectMask(name);setFacePreview(name);
+  say('Hintergrundfarbe für '+name.toUpperCase()+' übernommen. Erkannte Fläche: '+Math.round(faceData[name].ratio*100)+'%.','good');
+ });
+}
+function maskAt(name,u,v){
+ const data=faceData[name];if(!data||!data.mask)return true;
+ const b=data.maskBounds||{minX:0,minY:0,maxX:ANALYSIS-1,maxY:ANALYSIS-1};
+ const uu=Math.max(0,Math.min(1,u)),vv=Math.max(0,Math.min(1,v));
+ const x=Math.max(0,Math.min(ANALYSIS-1,Math.round(b.minX+uu*(b.maxX-b.minX))));
+ const y=Math.max(0,Math.min(ANALYSIS-1,Math.round(b.minY+vv*(b.maxY-b.minY))));
+ return !!data.mask[y*ANALYSIS+x];
+}
+function occupiedAt(px,py,pz){
+ const constraints=[];
+ if(faceData.front)constraints.push(maskAt('front',px,1-py));
+ if(faceData.back)constraints.push(maskAt('back',1-px,1-py));
+ if(faceData.left)constraints.push(maskAt('left',pz,1-py));
+ if(faceData.right)constraints.push(maskAt('right',1-pz,1-py));
+ if(faceData.top)constraints.push(maskAt('top',px,pz));
+ if(faceData.bottom)constraints.push(maskAt('bottom',px,1-pz));
+ return constraints.every(Boolean);
+}
+function traceMaskContour(name){
+ const data=faceData[name];if(!data||!data.mask)return [];
+ const mask=data.mask,edges=[],starts=new Map();
+ const key=(x,y)=>x+','+y;
+ const add=(ax,ay,bx,by)=>{
+  const edge={ax,ay,bx,by,used:false};
+  const index=edges.length;edges.push(edge);
+  const k=key(ax,ay),list=starts.get(k)||[];list.push(index);starts.set(k,list);
+ };
+ const filled=(x,y)=>x>=0&&y>=0&&x<ANALYSIS&&y<ANALYSIS&&mask[y*ANALYSIS+x]===1;
+ // Emit only the exposed boundary edges of foreground pixels. No 3D grid or
+ // The boundary edge list scales with the silhouette perimeter, not the building volume.
+ for(let y=0;y<ANALYSIS;y++)for(let x=0;x<ANALYSIS;x++){
+  if(!filled(x,y))continue;
+  if(!filled(x,y-1))add(x,y,x+1,y);
+  if(!filled(x+1,y))add(x+1,y,x+1,y+1);
+  if(!filled(x,y+1))add(x+1,y+1,x,y+1);
+  if(!filled(x-1,y))add(x,y+1,x,y);
+ }
+ const direction=e=>{
+  const dx=e.bx-e.ax,dy=e.by-e.ay;
+  if(dx>0)return 0;if(dy>0)return 1;if(dx<0)return 2;return 3;
+ };
+ const loops=[];
+ for(let seed=0;seed<edges.length;seed++){
+  if(edges[seed].used)continue;
+  const first=edges[seed],loop=[[first.ax,first.ay]];
+  let current=seed,closed=false;
+  for(let guard=0;guard<edges.length+2;guard++){
+   const edge=edges[current];if(edge.used)break;
+   edge.used=true;loop.push([edge.bx,edge.by]);
+   if(edge.bx===first.ax&&edge.by===first.ay){closed=true;break;}
+   const candidates=(starts.get(key(edge.bx,edge.by))||[]).filter(i=>!edges[i].used);
+   if(!candidates.length)break;
+   const dir=direction(edge),turnOrder=[1,0,3,2];
+   candidates.sort((ia,ib)=>{
+    const da=(direction(edges[ia])-dir+4)%4,db=(direction(edges[ib])-dir+4)%4;
+    return turnOrder.indexOf(da)-turnOrder.indexOf(db);
+   });
+   current=candidates[0];
+  }
+  if(closed&&loop.length>=4){
+   loop.pop();
+   let area=0;
+   for(let i=0;i<loop.length;i++){const p=loop[i],q=loop[(i+1)%loop.length];area+=p[0]*q[1]-q[0]*p[1];}
+   loops.push({points:loop,area:Math.abs(area)/2});
+  }
+ }
+ if(!loops.length)return [];
+ loops.sort((a,b)=>b.area-a.area);
+ return loops[0].points;
+}
+function simplifyOpenContour(points,tolerance){
+ if(points.length<=2)return points.slice();
+ const keep=new Uint8Array(points.length);keep[0]=1;keep[points.length-1]=1;
+ const stack=[[0,points.length-1]],tol2=tolerance*tolerance;
+ while(stack.length){
+  const [first,last]=stack.pop(),a=points[first],b=points[last];
+  const dx=b[0]-a[0],dy=b[1]-a[1],den=dx*dx+dy*dy;
+  let best=tol2,index=-1;
+  for(let i=first+1;i<last;i++){
+   const p=points[i],t=den?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/den)):0;
+   const ex=p[0]-(a[0]+t*dx),ey=p[1]-(a[1]+t*dy),d=ex*ex+ey*ey;
+   if(d>best){best=d;index=i;}
+  }
+  if(index>=0){keep[index]=1;stack.push([first,index],[index,last]);}
+ }
+ return points.filter((p,i)=>keep[i]);
+}
+function simplifyClosedContour(points,maxPoints,pinIndices){
+ if(pinIndices&&pinIndices.length>=2)return simplifyPinnedContour(points,maxPoints,pinIndices);
+ if(points.length<=maxPoints)return points;
+ // Split the loop at the point farthest from the first point, simplify both
+ // open halves, then progressively increase tolerance only when needed.
+ let split=1,best=-1;
+ for(let i=1;i<points.length;i++){
+  const dx=points[i][0]-points[0][0],dy=points[i][1]-points[0][1],d=dx*dx+dy*dy;
+  if(d>best){best=d;split=i;}
+ }
+ const halfA=points.slice(0,split+1);
+ const halfB=points.slice(split).concat([points[0]]);
+ // Remove pixel-level contour chatter before enforcing the selected
+ // point budget. Higher source resolutions get a proportionally larger
+ // sub-pixel tolerance, while strong roof peaks and building corners remain
+ // because Ramer-Douglas-Peucker retains points far from the local chord.
+ let tolerance=Math.max(.85,ANALYSIS/400),result=points;
+ for(let pass=0;pass<18;pass++){
+  const a=simplifyOpenContour(halfA,tolerance);
+  const b=simplifyOpenContour(halfB,tolerance);
+  result=a.slice(0,-1).concat(b.slice(0,-1));
+  if(result.length<=maxPoints)break;
+  tolerance*=1.25;
+ }
+ // Drop duplicate and near-duplicate vertices, but never collapse a contour
+ // below three corners. This prevents tiny sliver faces along roof edges.
+ const cleaned=[];
+ for(const point of result){
+  const last=cleaned[cleaned.length-1];
+  if(!last||Math.hypot(point[0]-last[0],point[1]-last[1])>=.45)cleaned.push(point);
+ }
+ if(cleaned.length>2&&Math.hypot(cleaned[0][0]-cleaned[cleaned.length-1][0],cleaned[0][1]-cleaned[cleaned.length-1][1])<.45)cleaned.pop();
+ return cleaned.length>=3?cleaned:(result.length>=3?result:points.slice(0,Math.max(3,Math.min(points.length,maxPoints))));
+}
+function stairsEnabled(){const box=$('stairsToggle');return !box||box.checked;}
+function median(values){
+  if(!values.length)return 0;
+  const s=values.slice().sort((a,b)=>a-b);
+  const m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;
+}
+
+function detectPhotoStairFlights(pixels, mask, size, bounds){
+  const W=size,H=size;
+  if(!pixels||!mask||!bounds)return [];
+  const x0=bounds.minX,x1=bounds.maxX,y0=bounds.minY,y1=bounds.maxY;
+  const bw=x1-x0+1,bh=y1-y0+1;
+  if(bw<20||bh<20)return [];
+  const gray=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++){
+    const p=i*4;
+    gray[i]=pixels[p]*.2126+pixels[p+1]*.7152+pixels[p+2]*.0722;
+  }
+  const edge=new Float32Array(W*H);
+  for(let y=y0+1;y<=y1;y++){
+    for(let x=x0+1;x<x1;x++){
+      const i=y*W+x;
+      if(!mask[i]||!mask[i-W])continue;
+      const gx=Math.abs(gray[i]-gray[i-W]);
+      edge[i]=(edge[i-1]||0)*.35+gx*.65;
+    }
+  }
+  const lowerY=y0+Math.floor(bh*.38);
+  const samples=[];
+  for(let y=lowerY;y<=y1;y++){
+    for(let x=x0;x<=x1;x++){
+      const e=edge[y*W+x];
+      if(e>6)samples.push(e);
+    }
+  }
+  if(samples.length<30)return [];
+  samples.sort((a,b)=>a-b);
+  const thresh=Math.max(14,samples[Math.min(samples.length-1,Math.floor(samples.length*.78))]);
+  const minLen=Math.max(6,Math.round(bw*.07));
+  const maxLen=Math.round(bw*.96);
+  const segments=[];
+  for(let y=lowerY;y<=y1-1;y++){
+    let runX=-1,sum=0,n=0,peak=0;
+    const flush=end=>{
+      const len=end-runX;
+      if(len>=minLen&&len<=maxLen&&n&&sum/n>=thresh*.62){
+        segments.push({y,x0:runX,x1:end-1,len,strength:sum/n,peak});
+      }
+    };
+    for(let x=x0;x<=x1;x++){
+      const hot=edge[y*W+x]>=thresh;
+      if(hot){
+        if(runX<0)runX=x;
+        const e=edge[y*W+x];sum+=e;n++;if(e>peak)peak=e;
+      }else if(runX>=0){
+        const bridge=x+2<=x1&&edge[y*W+x+1]>=thresh*.8&&edge[y*W+x+2]>=thresh;
+        if(bridge){n++;continue;}
+        flush(x);runX=-1;sum=0;n=0;peak=0;
+      }
+    }
+    if(runX>=0)flush(x1+1);
+  }
+  const peaks=[];
+  for(const s of segments){
+    const hit=peaks.find(p=>Math.abs(p.y-s.y)<=2&&(Math.min(p.x1,s.x1)-Math.max(p.x0,s.x0))>Math.min(p.len,s.len)*.5);
+    if(!hit)peaks.push({...s});
+    else if(s.strength>hit.strength)Object.assign(hit,s);
+  }
+  peaks.sort((a,b)=>a.y-b.y);
+  const minGap=Math.max(2,Math.round(bh*.016));
+  const maxGap=Math.max(minGap+2,Math.round(bh*.11));
+  const used=new Uint8Array(peaks.length);
+  const flights=[];
+  for(let i=0;i<peaks.length;i++){
+    if(used[i])continue;
+    const chain=[peaks[i]];
+    used[i]=1;
+    let grew=true;
+    while(grew){
+      grew=false;
+      let best=-1,bestScore=1e9;
+      const first=chain[0],last=chain[chain.length-1];
+      for(let j=0;j<peaks.length;j++){
+        if(used[j])continue;
+        const p=peaks[j];
+        const above=p.y<first.y,below=p.y>last.y;
+        if(!above&&!below)continue;
+        const neighbor=above?first:last;
+        const gap=Math.abs(p.y-neighbor.y);
+        if(gap<minGap||gap>maxGap)continue;
+        const overlap=Math.min(p.x1,neighbor.x1)-Math.max(p.x0,neighbor.x0);
+        const minW=Math.min(p.len,neighbor.len);
+        if(overlap<minW*.42)continue;
+        const lenRatio=Math.min(p.len,neighbor.len)/Math.max(p.len,neighbor.len);
+        if(lenRatio<.42)continue;
+        if(chain.length>=2){
+          const gaps=[];
+          for(let k=1;k<chain.length;k++)gaps.push(Math.abs(chain[k].y-chain[k-1].y));
+          const avg=gaps.reduce((a,b)=>a+b,0)/gaps.length;
+          if(Math.abs(gap-avg)>Math.max(2,avg*.42))continue;
+        }
+        const score=Math.abs(gap-(chain.length>=2?median(chain.slice(1).map((c,idx)=>Math.abs(c.y-chain[idx].y))):gap))+(1-lenRatio)*12;
+        if(score<bestScore){bestScore=score;best=j;}
+      }
+      if(best>=0){
+        if(peaks[best].y<chain[0].y)chain.unshift(peaks[best]);
+        else chain.push(peaks[best]);
+        used[best]=1;grew=true;
+      }
+    }
+    if(chain.length<3||chain.length>16)continue;
+    chain.sort((a,b)=>a.y-b.y);
+    const top=chain[0],bottom=chain[chain.length-1];
+    const span=bottom.y-top.y;
+    if(bottom.y<y0+bh*.58)continue;
+    if(span<bh*.045||span>bh*.58)continue;
+    const gaps=[];
+    for(let k=1;k<chain.length;k++)gaps.push(chain[k].y-chain[k-1].y);
+    const avgGap=gaps.reduce((a,b)=>a+b,0)/gaps.length;
+    if(avgGap<minGap||avgGap>maxGap)continue;
+    const variance=gaps.reduce((s,g)=>s+(g-avgGap)*(g-avgGap),0)/gaps.length;
+    const cv=Math.sqrt(variance)/avgGap;
+    if(cv>.4)continue;
+    const avgLen=chain.reduce((s,p)=>s+p.len,0)/chain.length;
+    if(avgLen>bw*.84&&top.y<y0+bh*.5)continue;
+    const cx=chain.reduce((s,p)=>s+(p.x0+p.x1)/2,0)/chain.length;
+    flights.push({steps:chain.map(s=>({y:s.y,x0:s.x0,x1:s.x1})),cx,count:chain.length,cv});
+  }
+  flights.sort((a,b)=>b.count-a.count||a.cv-b.cv);
+  const kept=[];
+  for(const flight of flights){
+    const overlaps=kept.some(other=>{
+      const yOverlap=Math.min(flight.steps[flight.steps.length-1].y,other.steps[other.steps.length-1].y)-Math.max(flight.steps[0].y,other.steps[0].y);
+      return Math.abs(flight.cx-other.cx)<bw*.22&&yOverlap>0;
+    });
+    if(!overlaps)kept.push(flight);
+    if(kept.length>=2)break;
+  }
+  return kept;
+}
+
+function findContourStairPins(points, analysis){
+  if(!points||points.length<12)return {indices:[],segments:[]};
+  const runs=axisRuns(points);
+  if(runs.length<5)return {indices:[],segments:[]};
+  const minTread=Math.max(5,analysis*.02);
+  const minRiser=Math.max(3,analysis*.01);
+  const candidates=[];
+  const n=runs.length;
+  for(let start=0;start<n;start++){
+    const chain=[];
+    for(let k=0;k<n;k++){
+      const run=runs[(start+k)%n];
+      if(run.axis==='d'||run.len<1.5)break;
+      if(chain.length){
+        const prev=chain[chain.length-1];
+        if(run.axis===prev.axis)break;
+      }
+      const limit=run.axis==='h'?minTread:minRiser;
+      if(run.len<limit)break;
+      const same=chain.filter(r=>r.axis===run.axis);
+      if(same.length){
+        const avg=same.reduce((s,r)=>s+r.len,0)/same.length;
+        if(run.len<avg*.5||run.len>avg*2.05)break;
+        if(run.axis==='h'){
+          const dir=Math.sign(run.x1-run.x0)||1;
+          const pdir=Math.sign(same[0].x1-same[0].x0)||1;
+          if(dir!==pdir)break;
+        }else{
+          const dir=Math.sign(run.y1-run.y0)||1;
+          const pdir=Math.sign(same[0].y1-same[0].y0)||1;
+          if(dir!==pdir)break;
+        }
+      }
+      chain.push(run);
+      if(chain.length>22)break;
+    }
+    const treads=chain.filter(r=>r.axis==='h');
+    const risers=chain.filter(r=>r.axis==='v');
+    if(treads.length<3||risers.length<2)continue;
+    let minY=Infinity,maxY=-Infinity,minX=Infinity,maxX=-Infinity;
+    for(const run of chain){
+      minY=Math.min(minY,run.y0,run.y1);maxY=Math.max(maxY,run.y0,run.y1);
+      minX=Math.min(minX,run.x0,run.x1);maxX=Math.max(maxX,run.x0,run.x1);
+    }
+    let cMinY=Infinity,cMaxY=-Infinity;
+    for(const p of points){cMinY=Math.min(cMinY,p[1]);cMaxY=Math.max(cMaxY,p[1]);}
+    if((maxY-minY)<Math.max(8,(cMaxY-cMinY)*.08))continue;
+    if((maxX-minX)<minTread*2)continue;
+    candidates.push(chain);
+  }
+  candidates.sort((a,b)=>b.filter(r=>r.axis==='h').length-a.filter(r=>r.axis==='h').length);
+  const used=new Set();
+  const indices=[];
+  const segments=[];
+  for(const chain of candidates){
+    if(chain.some(r=>used.has(r)))continue;
+    chain.forEach(r=>used.add(r));
+    for(const run of chain){
+      indices.push(run.i0,run.i1);
+      segments.push({x0:run.x0,y0:run.y0,x1:run.x1,y1:run.y1,axis:run.axis});
+    }
+  }
+  return {indices:[...new Set(indices)],segments};
+}
+
+function axisRuns(points){
+  const n=points.length;
+  if(n<2)return [];
+  const runs=[];
+  let i=0,guard=0;
+  while(i<n&&guard<n+2){
+    guard++;
+    const x0=points[i][0],y0=points[i][1];
+    let j=i,axis=null,dirX=0,dirY=0;
+    while(guard<n*3){
+      const k=(j+1)%n;
+      if(k===i)break;
+      const nx=points[k][0],ny=points[k][1];
+      const sx=Math.sign(nx-points[j][0]),sy=Math.sign(ny-points[j][1]);
+      if(sx===0&&sy===0){j=k;if(j===i)break;continue;}
+      const adx=Math.abs(nx-x0),ady=Math.abs(ny-y0);
+      if(!axis){
+        if(adx<=1&&ady<=1){j=k;continue;}
+        axis=adx>=ady?'h':'v';
+        dirX=Math.sign(nx-x0);dirY=Math.sign(ny-y0);
+      }
+      if(axis==='h'){
+        if(Math.abs(ny-y0)>1.4)break;
+        if(sx&&dirX&&sx!==dirX)break;
+      }else{
+        if(Math.abs(nx-x0)>1.4)break;
+        if(sy&&dirY&&sy!==dirY)break;
+      }
+      j=k;
+      if(j===i)break;
+    }
+    const end=j%n;
+    if(end===i)break;
+    const x1=points[end][0],y1=points[end][1];
+    const adx=Math.abs(x1-x0),ady=Math.abs(y1-y0);
+    const kind=adx>=ady?'h':'v';
+    const len=kind==='h'?adx:ady;
+    const clean=kind==='h'?ady<=1.4:adx<=1.4;
+    const wrapped=end<=i;
+    runs.push({i0:i,i1:end,x0,y0,x1,y1,len,axis:clean&&len>=1?kind:'d'});
+    if(wrapped)break;
+    i=end;
+  }
+  if(runs.length>=2){
+    const a=runs[0],b=runs[runs.length-1];
+    if(a.axis!=='d'&&a.axis===b.axis){
+      const connect=Math.hypot(b.x1-a.x0,b.y1-a.y0)<1.5||(b.i1+1)%n===a.i0||b.i1===a.i0;
+      const sameDir=a.axis==='h'?Math.sign(a.x1-a.x0)===Math.sign(b.x1-b.x0):Math.sign(a.y1-a.y0)===Math.sign(b.y1-b.y0);
+      if(connect&&sameDir){
+        a.i0=b.i0;a.x0=b.x0;a.y0=b.y0;
+        a.len=a.axis==='h'?Math.abs(a.x1-a.x0):Math.abs(a.y1-a.y0);
+        runs.pop();
+      }
+    }
+  }
+  return runs;
+}
+
+function simplifyPinnedContour(points,maxPoints,pinIndices){
+  const pins=[...new Set(pinIndices)].filter(i=>i>=0&&i<points.length).sort((a,b)=>a-b);
+  if(pins.length<2)return points.slice();
+  const segments=[];
+  for(let k=0;k<pins.length;k++){
+    const a=pins[k],b=pins[(k+1)%pins.length];
+    const chain=b>a?points.slice(a,b+1):points.slice(a).concat(points.slice(0,b+1));
+    segments.push(chain);
+  }
+  let tolerance=Math.max(.85,ANALYSIS/400),result=points;
+  const budget=Math.max(maxPoints,pins.length+6);
+  for(let pass=0;pass<18;pass++){
+    result=[];
+    for(const chain of segments){
+      const simplified=simplifyOpenContour(chain,tolerance);
+      if(result.length)result.pop();
+      result.push(...simplified);
+    }
+    if(result.length<=budget)break;
+    tolerance*=1.25;
+  }
+  return result;
+}
+
+function buildPhotoStairQuads(flights, width, height, depth, bounds){
+  const spanX=Math.max(1,bounds.maxX-bounds.minX);
+  const spanY=Math.max(1,bounds.maxY-bounds.minY);
+  const quads=[];
+  const toWorld=(px,py)=>({
+    x:((px-bounds.minX)/spanX-.5)*width,
+    y:Math.max(0,Math.min(height,((bounds.maxY-py)/spanY)*height))
+  });
+  for(const flight of flights){
+    const steps=flight.steps.slice().sort((a,b)=>b.y-a.y);
+    if(steps.length<2)continue;
+    const gaps=[];
+    for(let i=1;i<steps.length;i++)gaps.push(steps[i-1].y-steps[i].y);
+    const gap=median(gaps.filter(g=>g>0))||4;
+    const xs0=median(steps.map(s=>s.x0));
+    const xs1=median(steps.map(s=>s.x1));
+    const n=steps.length;
+    const maxOut=Math.max(depth*.12,Math.min(depth*.85,1.45,.22*n+.15));
+    const tread=maxOut/n;
+    let prevTop=null;
+    for(let i=0;i<n;i++){
+      const s=steps[i];
+      const x0=s.x0*.3+xs0*.7, x1=s.x1*.3+xs1*.7;
+      const top=toWorld((x0+x1)/2,s.y);
+      const left=toWorld(x0,s.y), right=toWorld(x1,s.y);
+      const bottomImageY=i===0?s.y+gap:steps[i-1].y;
+      let yBottom=toWorld((x0+x1)/2,bottomImageY).y;
+      if(i===0){
+        yBottom=Math.max(0,Math.min(top.y-.03,yBottom));
+        if(yBottom<Math.min(.22,top.y*.45))yBottom=0;
+      }else yBottom=prevTop;
+      const yTop=Math.max(yBottom+.02,top.y);
+      const zBack=depth/2+(n-i-1)*tread+.012;
+      const zFront=depth/2+(n-i)*tread+.012;
+      const lip=s.y;
+      const band=Math.max(1,Math.min(gap*.34,Math.max(1.25,gap*.18)));
+      const treadBack=lip-band;
+      const inset=.45;
+      const riserTopPy=lip+inset;
+      const riserBotPy=Math.max(riserTopPy+1,bottomImageY-inset);
+      const strip=Math.max(1.5,Math.min(8,(x1-x0)*.1));
+      const q=(verts,role,side)=>quads.push({verts,step:i,yTop,yBottom,zFront,zBack,role,side:side||''});
+      q([
+        {x:left.x,y:yBottom,z:zFront,px:x0,py:riserBotPy},
+        {x:right.x,y:yBottom,z:zFront,px:x1,py:riserBotPy},
+        {x:right.x,y:yTop,z:zFront,px:x1,py:riserTopPy},
+        {x:left.x,y:yTop,z:zFront,px:x0,py:riserTopPy}
+      ],'riser');
+      q([
+        {x:left.x,y:yTop,z:zBack,px:x0,py:treadBack},
+        {x:right.x,y:yTop,z:zBack,px:x1,py:treadBack},
+        {x:right.x,y:yTop,z:zFront,px:x1,py:lip},
+        {x:left.x,y:yTop,z:zFront,px:x0,py:lip}
+      ],'tread');
+      q([
+        {x:left.x,y:yBottom,z:zBack,px:x0+strip,py:riserBotPy},
+        {x:left.x,y:yBottom,z:zFront,px:x0,py:riserBotPy},
+        {x:left.x,y:yTop,z:zFront,px:x0,py:lip},
+        {x:left.x,y:yTop,z:zBack,px:x0+strip,py:treadBack}
+      ],'side','left');
+      q([
+        {x:right.x,y:yBottom,z:zFront,px:x1,py:riserBotPy},
+        {x:right.x,y:yBottom,z:zBack,px:x1-strip,py:riserBotPy},
+        {x:right.x,y:yTop,z:zBack,px:x1-strip,py:treadBack},
+        {x:right.x,y:yTop,z:zFront,px:x1,py:lip}
+      ],'side','right');
+      q([
+        {x:left.x,y:yBottom,z:zFront,px:x0,py:riserBotPy},
+        {x:left.x,y:yBottom,z:zBack,px:x0,py:treadBack},
+        {x:right.x,y:yBottom,z:zBack,px:x1,py:treadBack},
+        {x:right.x,y:yBottom,z:zFront,px:x1,py:riserBotPy}
+      ],'bottom');
+      prevTop=yTop;
+    }
+  }
+  return quads;
+}
+
+function markStairEdges(points, segments){
+  const near=(p,seg)=>{
+    const dx=seg.x1-seg.x0, dy=seg.y1-seg.y0, den=dx*dx+dy*dy;
+    const t=den?Math.max(0,Math.min(1,((p[0]-seg.x0)*dx+(p[1]-seg.y0)*dy)/den)):0;
+    const ex=p[0]-(seg.x0+t*dx), ey=p[1]-(seg.y0+t*dy);
+    return ex*ex+ey*ey<=4.84;
+  };
+  return points.map((p,i)=>{
+    const q=points[(i+1)%points.length];
+    return segments.some(seg=>near(p,seg)&&near(q,seg));
+  });
+}
+
+function findCornerPins(points){
+ const n=points.length;
+ if(n<4)return [];
+ const dirOf=i=>{
+  const a=points[i],b=points[(i+1)%n];
+  const dx=b[0]-a[0],dy=b[1]-a[1];
+  if(dx*dx+dy*dy<.04)return -1;
+  return (Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;
+ };
+ const dirs=Array.from({length:n},(_,i)=>dirOf(i));
+ const runs=[];
+ let i=0,guard=0;
+ while(i<n&&guard<n+2){
+  const d=dirs[i];
+  if(d<0){i++;guard++;continue;}
+  let j=i,len=0,steps=0;
+  while(dirs[j]===d&&steps<n){
+   const a=points[j],b=points[(j+1)%n];
+   len+=Math.hypot(b[0]-a[0],b[1]-a[1]);
+   j=(j+1)%n;steps++;
+   if(j===i)break;
+  }
+  runs.push({end:j%n,dir:d,len});
+  if(j<=i)break;
+  i=j;guard++;
+ }
+ const pins=[];
+ for(let r=0;r<runs.length;r++){
+  const cur=runs[r],nxt=runs[(r+1)%runs.length];
+  if(cur.len<3.2||nxt.len<3.2)continue;
+  let delta=Math.abs(nxt.dir-cur.dir);
+  delta=Math.min(delta,8-delta);
+  if(delta<1)continue;
+  pins.push(cur.end);
+ }
+ return [...new Set(pins)];
+}
+function lineIntersect(a,b,c,d){
+ const rx=b[0]-a[0],ry=b[1]-a[1],sx=d[0]-c[0],sy=d[1]-c[1];
+ const den=rx*sy-ry*sx;
+ if(Math.abs(den)<1e-6)return null;
+ const t=((c[0]-a[0])*sy-(c[1]-a[1])*sx)/den;
+ return [a[0]+t*rx,a[1]+t*ry];
+}
+function turnAt(points,index){
+ const n=points.length,a=points[(index-1+n)%n],b=points[index],c=points[(index+1)%n];
+ const ax=b[0]-a[0],ay=b[1]-a[1],bx=c[0]-b[0],by=c[1]-b[1];
+ return Math.atan2(ax*by-ay*bx,ax*bx+ay*by);
+}
+function sharpenCorners(points){
+ let pts=points.map(p=>p.slice());
+ for(let pass=0;pass<3;pass++){
+  const n=pts.length;
+  if(n<4)break;
+  const skip=new Uint8Array(n),replace=new Array(n);
+  let changed=false;
+  for(let i=0;i<n;i++){
+   if(skip[i])continue;
+   const j=(i+1)%n;
+   if(j===0||skip[j])continue;
+   const ti=turnAt(pts,i),tj=turnAt(pts,j);
+   if(Math.sign(ti)!==Math.sign(tj)||Math.sign(ti)===0)continue;
+   const ai=Math.abs(ti),aj=Math.abs(tj);
+   if(ai<.28||aj<.28||ai>1.2||aj>1.2)continue;
+   const a=pts[(i-1+n)%n],b=pts[i],c=pts[j],d=pts[(j+1)%n];
+   const lab=Math.hypot(b[0]-a[0],b[1]-a[1]);
+   const lbc=Math.hypot(c[0]-b[0],c[1]-b[1]);
+   const lcd=Math.hypot(d[0]-c[0],d[1]-c[1]);
+   if(lab<2.2||lcd<2.2||lbc>Math.max(3.4,Math.min(lab,lcd)*.5))continue;
+   const hit=lineIntersect(a,b,c,d);
+   if(!hit)continue;
+   if(Math.hypot(hit[0]-b[0],hit[1]-b[1])>lbc+2.5)continue;
+   replace[i]=hit;skip[j]=1;changed=true;
+  }
+  if(!changed)break;
+  const next=[];
+  for(let k=0;k<n;k++)if(!skip[k])next.push(replace[k]||pts[k]);
+  pts=next.length>=3?next:pts;
+ }
+ const cleaned=[];
+ for(const point of pts){
+  const last=cleaned[cleaned.length-1];
+  if(!last||Math.hypot(point[0]-last[0],point[1]-last[1])>=.35)cleaned.push(point);
+ }
+ if(cleaned.length>3&&Math.hypot(cleaned[0][0]-cleaned[cleaned.length-1][0],cleaned[0][1]-cleaned[cleaned.length-1][1])<.35)cleaned.pop();
+ return cleaned.length>=3?cleaned:points;
+}
+function smoothContour(points,pinSet){
+ const amount=Math.max(0,Math.min(1,(typeof EDGE_REFINEMENT==='number'?EDGE_REFINEMENT:0)/100));
+ if(amount<.08||points.length<5)return points.map(p=>p.slice());
+ let pts=points.map(p=>p.slice());
+ const passes=amount>.72?2:1;
+ const blend=.28*amount;
+ for(let pass=0;pass<passes;pass++){
+  pts=pts.map((q,i)=>{
+   if(pinSet&&pinSet.has(i))return q.slice();
+   const a=pts[(i-1+pts.length)%pts.length],b=pts[(i+1)%pts.length];
+   const ax=q[0]-a[0],ay=q[1]-a[1],bx=b[0]-q[0],by=b[1]-q[1];
+   const turn=Math.abs(Math.atan2(ax*by-ay*bx,ax*bx+ay*by));
+   if(turn>.5)return q.slice();
+   const avgx=(a[0]+q[0]*2+b[0])/4,avgy=(a[1]+q[1]*2+b[1])/4;
+   return [q[0]+(avgx-q[0])*blend,q[1]+(avgy-q[1])*blend];
+  });
+ }
+ return pts;
+}
+function createMaskShapeInfo(name,planeWidth,planeHeight){
+ const data=faceData[name];if(!data||!data.maskValid)return null;
+ const raw=traceMaskContour(name);
+ if(raw.length<3)return null;
+ let stairSegments=[];
+ const cornerPins=findCornerPins(raw);
+ let pinIndices=cornerPins.slice();
+ if(name==='front'&&stairsEnabled()){
+  const found=findContourStairPins(raw,ANALYSIS);
+  if(found.indices.length>=2){stairSegments=found.segments;pinIndices=pinIndices.concat(found.indices);}
+ }
+ pinIndices=[...new Set(pinIndices)].filter(i=>i>=0&&i<raw.length).sort((a,b)=>a-b);
+ const contour=smoothContour(raw,new Set(pinIndices));
+ const budget=Math.round(MAX_CONTOUR_POINTS*1.35);
+ const simplified=pinIndices.length>=2
+  ?simplifyPinnedContour(contour,budget,pinIndices)
+  :simplifyClosedContour(contour,budget,null);
+ const points=sharpenCorners(simplified);
+ const stairEdges=markStairEdges(points,stairSegments);
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ for(const p of points){minX=Math.min(minX,p[0]);minY=Math.min(minY,p[1]);maxX=Math.max(maxX,p[0]);maxY=Math.max(maxY,p[1]);}
+ const spanX=Math.max(1,maxX-minX),spanY=Math.max(1,maxY-minY);
+ const world=points.map(p=>[
+  ((p[0]-minX)/spanX-.5)*planeWidth,
+  (1-(p[1]-minY)/spanY)*planeHeight
+ ]);
+ const shape=new THREE.Shape();
+ shape.moveTo(world[0][0],world[0][1]);
+ for(let i=1;i<world.length;i++)shape.lineTo(world[i][0],world[i][1]);
+ shape.closePath();
+ return {shape,points,world,bounds:{minX,minY,maxX,maxY},planeWidth,planeHeight,name,stairEdges,stairSegments};
+}
+function textureFor(name){
+ const data=faceData[name];if(!data)return null;
+ const texture=new THREE.Texture(data.image);
+ texture.colorSpace=THREE.SRGBColorSpace;
+ texture.magFilter=THREE.LinearFilter;
+ texture.minFilter=THREE.LinearMipmapLinearFilter;
+ texture.generateMipmaps=true;
+ texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ if(data.hasAlpha){texture.format=THREE.RGBAFormat;texture.premultiplyAlpha=true;}
+ texture.needsUpdate=true;
+ return texture;
+}
+function faceTexture(name){
+ const source=faceData[name]?name:(name==='left'&&faceData.right?'right':name==='right'&&faceData.left?'left':null);
+ return source?textureFor(source):null;
+}
+function analysisPixelUv(px,py){
+ const x=Math.max(0,Math.min(ANALYSIS-1,px));
+ const y=Math.max(0,Math.min(ANALYSIS-1,py));
+ return [x/(ANALYSIS-1),1-y/(ANALYSIS-1)];
+}
+function contourStairUv(ex,ey,col,horizontal,riserWorld,width,height){
+ const depthT=col;
+ let ny=ey/height,nx=ex/width+.5;
+ if(horizontal){
+  const band=Math.min(.03,Math.max(.0035,(riserWorld/Math.max(.001,height))*.2));
+  ny=Math.min(.992,ny+band*depthT);
+ }else{
+  const spread=.012*depthT;
+  nx=Math.max(0,Math.min(1,nx+(ex>=0?spread:-spread)));
+ }
+ return textureUvForFace('front',nx,ny);
+}
+function sharpPhotoTexture(map){
+ if(!map)return null;
+ map.minFilter=THREE.LinearFilter;
+ map.magFilter=THREE.LinearFilter;
+ map.generateMipmaps=false;
+ map.wrapS=THREE.ClampToEdgeWrapping;
+ map.wrapT=THREE.ClampToEdgeWrapping;
+ map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()||1);
+ map.needsUpdate=true;
+ return map;
+}
+function textureUvForFace(name,nx,ny,mirror=false){
+ const data=faceData[name];
+ if(!data)return [nx,ny];
+ const bounds=data.maskBounds||{minX:0,minY:0,maxX:ANALYSIS-1,maxY:ANALYSIS-1};
+ const px=bounds.minX+Math.max(0,Math.min(1,nx))*(bounds.maxX-bounds.minX);
+ const py=bounds.maxY-Math.max(0,Math.min(1,ny))*(bounds.maxY-bounds.minY);
+ let u=px/(ANALYSIS-1),v=1-py/(ANALYSIS-1);
+ if(mirror)u=1-u;
+ return [u,v];
+}
+function getReliefSampler(name){
+ const data=faceData[name];if(!data||!data.image)return null;
+ if(reliefSamplerCache.has(data))return reliefSamplerCache.get(data);
+ try{
+  const size=64;
+  const canvas=document.createElement('canvas');
+  canvas.width=size;canvas.height=size;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(data.image,0,0,size,size);
+  const pixels=ctx.getImageData(0,0,size,size).data;
+  let src=new Float32Array(size*size);
+  for(let i=0;i<src.length;i++){
+   const p=i*4;
+   src[i]=(pixels[p]*.2126+pixels[p+1]*.7152+pixels[p+2]*.0722)/255;
+  }
+  const blur=input=>{
+   const out=new Float32Array(input.length);
+   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    let sum=0,count=0;
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+     const xx=x+dx,yy=y+dy;
+     if(xx<0||yy<0||xx>=size||yy>=size)continue;
+     sum+=input[yy*size+xx];count++;
+    }
+    out[y*size+x]=sum/count;
+   }
+   return out;
+  };
+  const lum=blur(blur(src));
+  const sampler=(u,v)=>{
+   const ax=Math.max(0,Math.min(ANALYSIS-1,Math.round(u*(ANALYSIS-1))));
+   const ay=Math.max(0,Math.min(ANALYSIS-1,Math.round((1-v)*(ANALYSIS-1))));
+   if(data.mask&&!data.mask[ay*ANALYSIS+ax])return .5;
+   const x=Math.max(0,Math.min(size-1.001,u*(size-1)));
+   const y=Math.max(0,Math.min(size-1.001,(1-v)*(size-1)));
+   const x0=x|0,y0=y|0,x1=Math.min(size-1,x0+1),y1=Math.min(size-1,y0+1);
+   const tx=x-x0,ty=y-y0;
+   const a=lum[y0*size+x0],b=lum[y0*size+x1],c=lum[y1*size+x0],d=lum[y1*size+x1];
+   return a*(1-tx)*(1-ty)+b*tx*(1-ty)+c*(1-tx)*ty+d*tx*ty;
+  };
+  reliefSamplerCache.set(data,sampler);return sampler;
+ }catch(error){console.warn('Relief-Abtastung nicht verfügbar:',error);return null;}
+}
+function createPhotoStairMesh(flights,width,height,depth){
+ const bounds=faceData.front&&faceData.front.maskBounds;
+ if(!bounds||!flights||!flights.length)return null;
+ const quads=buildPhotoStairQuads(flights,width,height,depth,bounds);
+ if(!quads.length)return null;
+ const materials=[new THREE.MeshBasicMaterial({map:sharpPhotoTexture(textureFor('front')),side:THREE.DoubleSide,transparent:!!(faceData.front&&faceData.front.hasAlpha),alphaTest:(faceData.front&&faceData.front.hasAlpha)?0.12:0})];
+ let leftMaterial=-1,rightMaterial=-1;
+ if(faceData.left){materials.push(new THREE.MeshBasicMaterial({map:sharpPhotoTexture(textureFor('left')),side:THREE.DoubleSide}));leftMaterial=materials.length-1;}
+ if(faceData.right){materials.push(new THREE.MeshBasicMaterial({map:sharpPhotoTexture(textureFor('right')),side:THREE.DoubleSide}));rightMaterial=materials.length-1;}
+ const positions=[],uvs=[],indices=[],ranges=[];
+ const pushQuad=(verts,uvList,materialIndex)=>{
+  const base=positions.length/3,start=indices.length;
+  verts.forEach((v,i)=>{positions.push(v.x,v.y,v.z);uvs.push(uvList[i][0],uvList[i][1]);});
+  indices.push(base,base+1,base+2,base,base+2,base+3);
+  const last=ranges[ranges.length-1];
+  if(last&&last.materialIndex===materialIndex)last.count+=6;
+  else ranges.push({start,count:6,materialIndex});
+ };
+ for(const quad of quads){
+  const useLeft=quad.side==='left'&&leftMaterial>=0;
+  const useRight=quad.side==='right'&&rightMaterial>=0;
+  const uvList=quad.verts.map(v=>{
+   if(useLeft||useRight){
+    const t=(v.z-quad.zBack)/Math.max(1e-4,quad.zFront-quad.zBack);
+    return textureUvForFace(useLeft?'left':'right',useLeft?t:1-t,v.y/height);
+   }
+   return analysisPixelUv(v.px,v.py);
+  });
+  pushQuad(quad.verts,uvList,useLeft?leftMaterial:useRight?rightMaterial:0);
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+ geometry.setIndex(indices);
+ for(const range of ranges)geometry.addGroup(range.start,range.count,range.materialIndex);
+ geometry.computeVertexNormals();
+ const mesh=new THREE.Mesh(geometry,materials.length===1?materials[0]:materials);
+ mesh.name='Secret_Tales_Photo_Stairs';
+ mesh.userData.role='stairs';
+ mesh.userData.stepCount=flights.reduce((sum,flight)=>sum+flight.steps.length,0);
+ mesh.userData.textureSource='front-pixel-exact';
+ return mesh;
+}
+function paintStairOverlay(contourSegments){
+ const data=faceData.front;
+ const overlay=$('mask-preview-front');
+ if(!data||!overlay)return;
+ setFacePreview('front');
+ if(!data.maskValid)return;
+ const ctx=overlay.getContext('2d');
+ if(!ctx)return;
+ ctx.save();
+ ctx.lineWidth=Math.max(2,ANALYSIS/90);
+ ctx.strokeStyle='#f3d34a';
+ for(const flight of data.stairFlights||[]){
+  for(const step of flight.steps||[]){
+   ctx.beginPath();ctx.moveTo(step.x0,step.y+.5);ctx.lineTo(step.x1,step.y+.5);ctx.stroke();
+  }
+ }
+ if(contourSegments&&contourSegments.length){
+  ctx.strokeStyle='#7fd0ff';
+  ctx.lineWidth=Math.max(1,ANALYSIS/140);
+  for(const seg of contourSegments){
+   ctx.beginPath();ctx.moveTo(seg.x0,seg.y0);ctx.lineTo(seg.x1,seg.y1);ctx.stroke();
+  }
+ }
+ ctx.restore();
+}
+function createUnifiedBuildingMesh(frontInfo,width,height,depth){
+ const materialNames=['front','back','left','right','roof','bottom','wall'];
+ const buckets=Object.fromEntries(materialNames.map(name=>[name,{positions:[],uvs:[],indices:[],vertexMap:new Map()}]));
+ const getVertex=(bucket,p,uv)=>{
+  const key=[p[0],p[1],p[2],uv[0],uv[1]].map(v=>Number(v).toFixed(6)).join('|');
+  let index=bucket.vertexMap.get(key);
+  if(index!==undefined)return index;
+  index=bucket.positions.length/3;
+  bucket.positions.push(p[0],p[1],p[2]);bucket.uvs.push(uv[0],uv[1]);
+  bucket.vertexMap.set(key,index);
+  return index;
+ };
+ const addTriangle=(vertices,uv,material)=>{
+  const bucket=buckets[material];
+  bucket.indices.push(
+   getVertex(bucket,vertices[0],uv[0]),
+   getVertex(bucket,vertices[1],uv[1]),
+   getVertex(bucket,vertices[2],uv[2])
+  );
+ };
+ const addQuad=(v,u,mat)=>{
+  // Two triangles share their diagonal vertices, preserving a continuous edge.
+  addTriangle([v[0],v[1],v[2]],[u[0],u[1],u[2]],mat);
+  addTriangle([v[0],v[2],v[3]],[u[0],u[2],u[3]],mat);
+ };
+ const shapeGeometry=new THREE.ShapeGeometry(frontInfo.shape);
+ const shapePositions=shapeGeometry.getAttribute('position');
+ const shapeIndex=shapeGeometry.index?shapeGeometry.index.array:Array.from({length:shapePositions.count},(_,i)=>i);
+ const backName=faceData.back?'back':'front';
+ for(let i=0;i<shapeIndex.length;i+=3){
+  const tri=[];
+  for(let k=0;k<3;k++){
+   const idx=shapeIndex[i+k],x=shapePositions.getX(idx),y=shapePositions.getY(idx);
+   tri.push([x,y,depth/2+.0005]);
+  }
+  const frontUv=tri.map(p=>textureUvForFace('front',p[0]/width+.5,p[1]/height));
+  addTriangle(tri,frontUv,'front');
+  const backTri=[tri[0],tri[2],tri[1]].map(p=>[p[0],p[1],-depth/2-.0005]);
+  const backUv=backTri.map(p=>textureUvForFace(backName,p[0]/width+.5,p[1]/height,backName==='front'));
+  addTriangle(backTri,backUv,'back');
+ }
+ shapeGeometry.dispose();
+
+ const points=frontInfo.world;
+ let contourArea=0;
+ for(let i=0;i<points.length;i++){const p=points[i],q=points[(i+1)%points.length];contourArea+=p[0]*q[1]-q[0]*p[1];}
+ const orientation=contourArea>=0?1:-1;
+ const minX=Math.min(...points.map(p=>p[0])),maxX=Math.max(...points.map(p=>p[0]));
+ const edgeTolerance=Math.max(.10,width*.12);
+ const refine=Math.max(0,Math.min(1,EDGE_REFINEMENT/100));
+ const divisionsAlong=refine<.08?1:Math.min(5,Math.round(1+refine*4));
+ const divisionsDepth=refine<.2?1:Math.min(3,Math.round(1+refine*2));
+ const reliefStrength=refine<.08?0:Math.min(refine*refine*.03,Math.max(.002,depth*.055));
+ for(let i=0;i<points.length;i++){
+  const p=points[i],q=points[(i+1)%points.length];
+  const photoStair=!!(frontInfo.stairEdges&&frontInfo.stairEdges[i]);
+  const dx=q[0]-p[0],dy=q[1]-p[1],midX=(p[0]+q[0])/2,midY=(p[1]+q[1])/2;
+  const edgeLen=Math.hypot(dx,dy);
+  const shortEdge=edgeLen<Math.max(.12,Math.min(width,height)*.035);
+  const leftDistance=Math.abs(midX-minX),rightDistance=Math.abs(midX-maxX);
+  const isBottom=Math.max(p[1],q[1])<=Math.max(.04,height*.018);
+  const roofSlope=Math.abs(dy)>.045&&Math.abs(dx)>.04&&midY>height*.55;
+  // Calculate the actual outward direction of each front-contour edge.
+  // This is more reliable than comparing its midpoint to a global X bound:
+  // stepped upper floors and roof setbacks can move side edges inward.
+  const nx=orientation>0?dy:-dy,ny=orientation>0?-dx:dx;
+  const norm=Math.hypot(nx,ny)||1;
+  const normal=[nx/norm,ny/norm,0];
+  const sideFacing=Math.abs(normal[0])>=.45;
+  const hasSidePhoto=!!(faceData.left||faceData.right);
+  let mat='wall';
+  // Side photos skin every side-facing wall contour segment, including
+  // setbacks, upper side walls and the plinth. Roof/floor stay neutral unless
+  // the user explicitly uploads their own roof/floor image.
+  // Contour stairs keep the front photo on treads and risers.
+  if(photoStair)mat='front';
+  else if(isBottom&&faceData.bottom)mat='bottom';
+  else if(isBottom)mat='wall';
+  else if(roofSlope&&faceData.top)mat='roof';
+  else if(roofSlope)mat='wall';
+  else if(hasSidePhoto&&sideFacing)mat=normal[0]<0?'left':'right';
+
+  const textureFace=mat==='roof'?'top':(mat==='bottom'?'bottom':mat);
+  const fallbackFace=mat==='left'
+   ?(faceData.left?'left':'right')
+   :mat==='right'
+    ?(faceData.right?'right':'left')
+    :textureFace;
+  const mirror=(mat==='right'&&!faceData.right&&!!faceData.left)||(mat==='left'&&!faceData.left&&!!faceData.right);
+  const isSideMaterial=mat==='left'||mat==='right';
+  const pUv=isSideMaterial
+   ?textureUvForFace(fallbackFace,0,p[1]/height,mirror)
+   :textureFace&&faceData[textureFace]
+    ?textureUvForFace(fallbackFace,p[0]/width+.5,(depth/2)/depth)
+    :[p[0]/width+.5,p[1]/height];
+  const qUv=isSideMaterial
+   ?textureUvForFace(fallbackFace,0,q[1]/height,mirror)
+   :textureFace&&faceData[textureFace]
+    ?textureUvForFace(fallbackFace,q[0]/width+.5,(depth/2)/depth)
+    :[q[0]/width+.5,q[1]/height];
+  const sampler=fallbackFace&&faceData[fallbackFace]?getReliefSampler(fallbackFace):null;
+  const horizontalEdge=Math.abs(dx)>=Math.abs(dy);
+  const prevPt=points[(i+points.length-1)%points.length];
+  const nextPt=points[(i+2)%points.length];
+  const riserWorld=Math.max(height*.015,Math.abs(p[1]-prevPt[1]),Math.abs(q[1]-nextPt[1]));
+  const rows=photoStair||shortEdge?1:divisionsAlong;
+  const cols=photoStair||shortEdge?1:divisionsDepth;
+  const grid=[];
+  for(let row=0;row<=rows;row++){
+   const t=row/rows,ex=p[0]+dx*t,ey=p[1]+dy*t;
+   const eu=pUv[0]+(qUv[0]-pUv[0])*t,ev=pUv[1]+(qUv[1]-pUv[1])*t;
+   const line=[];
+   for(let col=0;col<=cols;col++){
+    const z=depth/2-depth*col/cols;
+    const sideT=col/cols;
+    const u=isSideMaterial?(mirror?1-sideT:sideT):(ex/width+.5);
+    const v=isSideMaterial?ey/height:(mat==='roof'||mat==='bottom'?1-col/cols:ey/height);
+    const sampleUv=isSideMaterial
+      ?[u,v]
+      :(mat==='roof'||mat==='bottom'?[ex/width+.5,1-col/cols]:[u,v]);
+    const atCorner=t===0||t===1;
+    const alongFade=Math.sin(Math.PI*t);
+    const depthFade=cols<=1?1:Math.sin(Math.PI*col/cols);
+    let relief=0;
+    if(sampler&&reliefStrength>0&&mat!=='bottom'&&!photoStair&&!atCorner){
+     const luminance=sampler(sampleUv[0],sampleUv[1]);
+     relief=(luminance-.5)*2*reliefStrength*alongFade*depthFade;
+    }
+    const px=ex+normal[0]*relief,py=ey+normal[1]*relief;
+    const stairUv=photoStair?contourStairUv(ex,ey,col,horizontalEdge,riserWorld,width,height):null;
+    line.push({p:[px,py,z],uv:stairUv||(isSideMaterial
+      ?textureUvForFace(fallbackFace,u,ey/height,false)
+      :(textureFace&&faceData[textureFace]
+        ?textureUvForFace(fallbackFace,ex/width+.5,1-col/cols)
+        :[ex/width+.5,ey/height]))});
+   }
+   grid.push(line);
+  }
+  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+   const a=grid[row][col],b=grid[row+1][col],cc=grid[row+1][col+1],d=grid[row][col+1];
+   addQuad([a.p,b.p,cc.p,d.p],[a.uv,b.uv,cc.uv,d.uv],mat);
+  }
+ }
+ const positions=[],uvs=[],indices=[],groups=[];
+ let vertexOffset=0,indexOffset=0;
+ const indexByMaterial={front:0,back:1,left:2,right:3,roof:4,bottom:5,wall:6};
+ for(const name of materialNames){
+  const bucket=buckets[name];if(!bucket.indices.length)continue;
+  positions.push(...bucket.positions);uvs.push(...bucket.uvs);
+  for(const index of bucket.indices)indices.push(index+vertexOffset);
+  groups.push({start:indexOffset,count:bucket.indices.length,materialIndex:indexByMaterial[name]});
+  vertexOffset+=bucket.positions.length/3;indexOffset+=bucket.indices.length;
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+ geometry.setIndex(indices);
+ for(const group of groups)geometry.addGroup(group.start,group.count,group.materialIndex);
+ geometry.computeVertexNormals();
+ const frontTexture=faceTexture('front');
+ const backTexture=faceTexture(backName);
+ const leftTexture=faceTexture('left')||faceTexture('right');
+ const rightTexture=faceTexture('right')||faceTexture('left');
+ // No roof or floor image means no generated roof/floor texture.
+ // Those existing shell faces remain plain neutral geometry.
+ const roofTexture=faceTexture('top');
+ const bottomTexture=faceTexture('bottom');
+ const neutralMaterial=new THREE.MeshBasicMaterial({color:0x777d76,side:THREE.DoubleSide});
+ const faceMaterial=(map,faceName,fallback)=>{
+  const alpha=!!(map&&faceData[faceName]&&faceData[faceName].hasAlpha);
+  return new THREE.MeshBasicMaterial({map:map||null,color:map?0xffffff:fallback,side:THREE.DoubleSide,transparent:alpha,alphaTest:alpha?0.12:0,depthWrite:true});
+ };
+ const materials=[
+  faceMaterial(frontTexture,'front',0xffffff),
+  faceMaterial(backTexture,backName,0xffffff),
+  faceMaterial(leftTexture,faceData.left?'left':'right',0x777d76),
+  faceMaterial(rightTexture,faceData.right?'right':'left',0x777d76),
+  faceMaterial(roofTexture,'top',0x454943),
+  faceMaterial(bottomTexture,'bottom',0x55584f),
+  neutralMaterial
+ ];
+ const mesh=new THREE.Mesh(geometry,materials);
+ mesh.name='Secret_Tales_Single_Front_Master_Triangulated_Mesh';
+ mesh.userData.geometrySource='front-contour-only';
+ mesh.userData.neutralWallFallback=false;
+ mesh.userData.textureSources={front:'front',back:backName,left:faceData.left?'left':(faceData.right?'mirrored-right':'neutral'),right:faceData.right?'right':(faceData.left?'mirrored-left':'neutral'),roof:faceData.top?'top':'neutral',bottom:faceData.bottom?'bottom':'neutral'};
+ mesh.userData.role='shell';
+ return mesh;
+}
+function createCheckerBackdrop(width,height){
+ const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
+ const ctx=canvas.getContext('2d');
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+  ctx.fillStyle=(x+y)%2?'#243044':'#0c121c';
+  ctx.fillRect(x*8,y*8,8,8);
+ }
+ const tex=new THREE.CanvasTexture(canvas);
+ tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(10,8);tex.colorSpace=THREE.SRGBColorSpace;tex.needsUpdate=true;
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(Math.max(width*2.4,18),Math.max(height*2.2,14)),new THREE.MeshBasicMaterial({map:tex,depthWrite:false}));
+ mesh.position.set(0,height/2,-.45);
+ mesh.userData.role='checker';
+ mesh.renderOrder=0;
+ return mesh;
+}
+function createFakeWall(frontInfo,width,height){
+ const geometry=new THREE.ShapeGeometry(frontInfo.shape);
+ const position=geometry.getAttribute('position'),uv=geometry.getAttribute('uv');
+ for(let i=0;i<position.count;i++){
+  const mapped=textureUvForFace('front',position.getX(i)/width+.5,position.getY(i)/height);
+  uv.setXY(i,mapped[0],mapped[1]);
+ }
+ uv.needsUpdate=true;
+ const map=textureFor('front');
+ const material=new THREE.MeshBasicMaterial({map,transparent:true,opacity:1,alphaTest:0.02,depthWrite:false,side:THREE.DoubleSide});
+ const mesh=new THREE.Mesh(geometry,material);
+ mesh.position.z=.02;
+ mesh.renderOrder=2;
+ mesh.name='Fake_Wall';
+ mesh.userData.role='fake-wall';
+ return mesh;
+}
+function fakeWallEnabled(){return $('fakeWallBtn')&&$('fakeWallBtn').dataset.on==='1';}
+function syncFakeWallButton(){
+ const button=$('fakeWallBtn');if(!button)return;
+ const on=fakeWallEnabled();
+ button.classList.toggle('on',on);
+ button.setAttribute('aria-pressed',on?'true':'false');
+ const label=button.querySelector('span');
+ if(label)label.textContent=on?'AN · Hülle unsichtbar, Fronttextur bleibt als transparente Fläche':'AUS · Gebäude sichtbar. Klick: Textur bleibt, Hülle wird unsichtbar.';
+}
+function applyPresentation(){
+ if(!modelGroup)return;
+ const on=fakeWallEnabled();
+ modelGroup.traverse(object=>{
+  if(!object.isMesh)return;
+  if(object.userData.role==='fake-wall'||object.userData.role==='checker')object.visible=on;
+  else object.visible=!on;
+ });
+ syncFakeWallButton();
+ renderer.render(scene,camera);
+}
+function disposeCurrentModel(){
+ if(!modelGroup)return;
+ scene.remove(modelGroup);
+ modelGroup.traverse(o=>{
+  if(!o.isMesh)return;
+  o.geometry?.dispose();
+  const materials=Array.isArray(o.material)?o.material:[o.material];
+  materials.forEach(m=>{if(m.map)m.map.dispose();if(m.bumpMap)m.bumpMap.dispose();m.dispose();});
+ });
+ modelGroup=null;
+}
+function createFacadeShellModel(){
+ disposeCurrentModel();
+ const width=Number($('width').value),height=Number($('height').value),depth=Number($('depth').value);
+ const frontInfo=createMaskShapeInfo('front',width,height);
+ if(!frontInfo)throw new Error('Die Frontkontur konnte nicht als geschlossene Gebäudefläche aufgebaut werden. Bitte Hintergrund prüfen.');
+ const group=new THREE.Group();group.name='Secret_Tales_Front_Master_Geometry';
+ const mesh=createUnifiedBuildingMesh(frontInfo,width,height,depth);
+ group.add(mesh);
+ let photoFlights=[];
+ if(stairsEnabled()&&faceData.front&&faceData.front.analysisPixels&&faceData.front.mask){
+  photoFlights=detectPhotoStairFlights(faceData.front.analysisPixels,faceData.front.mask,ANALYSIS,faceData.front.maskBounds);
+ }
+ faceData.front.stairFlights=photoFlights;
+ const stairMesh=photoFlights.length?createPhotoStairMesh(photoFlights,width,height,depth):null;
+ if(stairMesh)group.add(stairMesh);
+ group.add(createCheckerBackdrop(width,height));
+ group.add(createFakeWall(frontInfo,width,height));
+ const photoSteps=photoFlights.reduce((sum,flight)=>sum+flight.steps.length,0);
+ const contourEdges=(frontInfo.stairEdges||[]).filter(Boolean).length;
+ stairReport={photoSteps,contourEdges,flights:photoFlights.map(flight=>({steps:flight.steps.length,rows:flight.steps}))};
+ mesh.userData.stairs={photoSteps,contourEdges,texture:'front'};
+ paintStairOverlay(frontInfo.stairSegments||[]);
+ modelGroup=group;scene.add(group);
+ const max=Math.max(width,height,depth);
+ controls.target.set(0,height/2,0);
+ camera.position.set(width*.85,height*.7,Math.max(depth*1.7,max*1.7));
+ if(fakeWallEnabled())camera.position.set(0,height*.55,Math.max(width,height)*1.2);
+ camera.near=.01;camera.far=max*40;camera.updateProjectionMatrix();controls.update();
+ let triangles=0;
+ group.traverse(o=>{if(o.isMesh&&o.geometry)triangles+=o.geometry.index?o.geometry.index.count/3:o.geometry.attributes.position.count/3;});
+ $('statVoxels').textContent=String(frontInfo.points.length);
+ $('widthOut').textContent=fmt(width);$('heightOut').textContent=fmt(height);$('depthOut').textContent=fmt(depth);
+ const stairLabel=stairReport.photoSteps?(stairReport.photoSteps+' Treppenstufen · '):'';
+ const modeLabel=fakeWallEnabled()?'Fake Wall · transparente Front · ':'';
+ $('modelState').textContent=modeLabel+stairLabel+'Ein Mesh · '+Math.round(triangles)+' Dreiecke';
+ generated=true;$('glbBtn').disabled=false;$('jsonBtn').disabled=false;$('rebuildBtn').disabled=false;
+ applyPresentation();
+}
+async function recognizeAndBuild(){
+ if(!faceData.front){say('Bitte zuerst die Frontansicht hochladen.','warn');return;}
+ $('analyzeBtn').disabled=true;$('analyzeBtn').textContent='KONTUREN WERDEN ERKANNT …';
+ try{
+  for(const name of faceNames)if(faceData[name]){detectMask(name);setFacePreview(name);}
+  if(!faceData.front.maskValid){
+   say('Die Front-Silhouette konnte nicht sicher erkannt werden. Bitte bei FRONT auf HINTERGRUND tippen und anschließend den Hintergrund im Foto auswählen.','error');
+   return;
+  }
+  const projections=faceNames.filter(name=>faceData[name]&&faceData[name].maskValid);
+  createFacadeShellModel();
+  const skipped=faceNames.filter(name=>faceData[name]&&!faceData[name].maskValid);
+  const note=skipped.length?' Nicht sicher erkannte Ansichten wurden nicht als Geometrie verwendet: '+skipped.join(', '):'';
+  const stairBits=[];
+  if(stairReport.photoSteps)stairBits.push(stairReport.photoSteps+' Foto-Stufen mit Fronttextur');
+  if(stairReport.contourEdges)stairBits.push(stairReport.contourEdges+' Silhouetten-Stufen behalten und texturiert');
+  const stairNote=stairBits.length?' Treppen erkannt: '+stairBits.join(', ')+'.':'';
+  const message='Frontkontur erkannt: '+projections.length+' Texturansichten verarbeitet. Ein gemeinsames Front-Master-Mesh mit '+Math.round(facePolygonsFallback())+' Dreiecken und '+$('statVoxels').textContent+' Front-Konturpunkten erstellt. Dachschrägen und Gebäudeecken folgen der erkannten Außenkontur.'+stairNote+note;
+  say(message,'good');
+ }catch(error){console.error(error);say('Flächenrekonstruktion fehlgeschlagen: '+error.message,'error');}
+ finally{$('analyzeBtn').disabled=!faceData.front;$('analyzeBtn').textContent='✦ FORM ERKENNEN & 3D GENERIEREN';}
+}
+function facePolygonsFallback(){if(!modelGroup)return 0;let tris=0;modelGroup.traverse(o=>{if(o.isMesh)tris+=o.geometry.index?o.geometry.index.count/3:o.geometry.attributes.position.count/3;});return tris;}
+$('analyzeBtn').addEventListener('click',recognizeAndBuild);
+$('stairsToggle').addEventListener('change',()=>{
+ if(!generated||!faceData.front||!faceData.front.maskValid)return;
+ try{createFacadeShellModel();say($('stairsToggle').checked?'Treppen-Erkennung ist an. Stufen werden aus dem Frontfoto gebaut.':'Treppen-Erkennung ist aus. Das Modell bleibt eine reine Kontur-Hülle.','good');}
+ catch(error){say('Neuaufbau fehlgeschlagen: '+error.message,'error');}
+});
+$('fakeWallBtn').addEventListener('click',()=>{
+ const button=$('fakeWallBtn');
+ button.dataset.on=button.dataset.on==='1'?'0':'1';
+ syncFakeWallButton();
+ if(!modelGroup){say(fakeWallEnabled()?'Fake Wall ist an. Beim Generieren bleibt nur die transparente Fronttextur, die Hülle wird unsichtbar.':'Fake Wall ist aus.','warn');return;}
+ applyPresentation();
+ if(fakeWallEnabled()){
+  const height=Number($('height').value),width=Number($('width').value);
+  camera.position.set(0,height*.55,Math.max(width,height)*1.2);
+  controls.target.set(0,height/2,0);controls.update();renderer.render(scene,camera);
+  say('Fake Wall an: generierte Hülle unsichtbar, Fronttextur bleibt als transparente Fläche.','good');
+ }else say('Fake Wall aus: die Gebäudehülle ist wieder sichtbar.','good');
+});
+$('rebuildBtn').addEventListener('click',()=>{if(!faceData.front||!faceData.front.maskValid)return;try{createFacadeShellModel();say('Leichtes Flächenmodell mit den neuen Maßen neu aufgebaut.','good');}catch(error){say('Neuaufbau fehlgeschlagen: '+error.message,'error');}});
+let refineTimer=0;
+$('edgeRefinement').addEventListener('input',event=>{
+ EDGE_REFINEMENT=Number(event.target.value)||0;
+ $('edgeRefinementValue').textContent=EDGE_REFINEMENT+' %';
+ if(!generated||!faceData.front||!faceData.front.maskValid)return;
+ clearTimeout(refineTimer);
+ refineTimer=setTimeout(()=>{
+  const savedPosition=camera.position.clone(),savedTarget=controls.target.clone();
+  try{
+   createFacadeShellModel();
+   camera.position.copy(savedPosition);controls.target.copy(savedTarget);controls.update();
+   $('modelState').textContent='Kantenverbesserung '+EDGE_REFINEMENT+' % · '+Math.round(facePolygonsFallback())+' Dreiecke';
+   renderer.render(scene,camera);
+  }catch(error){console.error(error);say('Kantenanpassung fehlgeschlagen: '+error.message,'error');}
+ },70);
+});
+['width','height','depth'].forEach(id=>$(id).addEventListener('input',()=>{$(id+'Val').textContent=fmt($(id).value);}));
+$('homeBtn').addEventListener('click',()=>{camera.position.set(8,6,9);controls.target.set(0,3,0);controls.update();});
+$('resetBtn').addEventListener('click',()=>{
+ for(const name of faceNames){faceData[name]=null;setFacePreview(name);}
+ generated=false;pickFace=null;stairReport={photoSteps:0,contourEdges:0,flights:[]};
+ if(modelGroup){scene.remove(modelGroup);modelGroup.traverse(o=>{if(o.isMesh){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{m.map&&m.map.dispose();m.dispose();});}});modelGroup=null;}
+ $('glbBtn').disabled=true;$('jsonBtn').disabled=true;$('rebuildBtn').disabled=true;$('statVoxels').textContent='–';$('modelState').textContent='Noch nicht generiert';
+ countFaces();say('Zurückgesetzt. Du kannst neue Gebäudefotos hochladen.','good');
+});
+$('webpZipBtn').addEventListener('click',async()=>{
+ if(!window.JSZip){say('ZIP-Bibliothek ist nicht verfügbar.','error');return;}
+ const zip=new JSZip();
+ let webpCount=0,jpgCount=0;
+ for(const name of faceNames)if(faceData[name]){
+  const data=faceData[name],raw=data.dataUrl.split(',')[1];
+  const extension=data.extension||((data.format||'').includes('webp')?'webp':'jpg');
+  zip.file(name+'-'+TEXTURE_SIZE+'x'+TEXTURE_SIZE+'.'+extension,raw,{base64:true});
+  if(extension==='webp')webpCount++;else jpgCount++;
+ }
+ try{
+  const blob=await zip.generateAsync({type:'blob'});const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='secret-tales-building-textures-'+TEXTURE_SIZE+'x'+TEXTURE_SIZE+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  say('Texturen exportiert · '+webpCount+' WebP · '+jpgCount+' JPG (Fallback).','good');
+ }catch(error){say('Textur-ZIP-Export fehlgeschlagen: '+error.message,'error');}
+});
+$('glbBtn').addEventListener('click',()=>{
+ if(!modelGroup)return;
+ $('exportStatus').textContent='Erstelle GLB mit eingebetteten Texturen …';$('glbBtn').disabled=true;
+ new GLTFExporter().parse(modelGroup,result=>{
+  try{
+   const blob=new Blob([result],{type:'model/gltf-binary'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='secret-tales-recognized-lowpoly-building.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+   $('exportStatus').textContent='GLB exportiert. Die verwendeten Seiten-Texturen sind im Modell eingebettet.';
+  }catch(error){$('exportStatus').textContent='GLB-Export fehlgeschlagen: '+error.message;}
+  $('glbBtn').disabled=false;
+ },error=>{$('exportStatus').textContent='GLB-Export fehlgeschlagen: '+(error&&error.message?error.message:'Unbekannter Fehler');$('glbBtn').disabled=false;},{binary:true,onlyVisible:true});
+});
+$('jsonBtn').addEventListener('click',()=>{
+ if(!generated)return;
+ const payload={
+  generator:'Secret Tales Lightweight Facade Shell',version:6,quality:currentQuality,qualitySettings:{analysisResolution:ANALYSIS,maxContourPoints:MAX_CONTOUR_POINTS,textureResolution:TEXTURE_SIZE},
+  dimensions:{width:Number($('width').value),height:Number($('height').value),depth:Number($('depth').value)},
+  fakeWall:fakeWallEnabled(),
+  geometryMethod:'contour-extruded facade shell; photo stair treads textured from the front image; preserved silhouette stairs; no voxel grid',
+  stairs:{enabled:stairsEnabled(),photoSteps:stairReport.photoSteps,contourStairEdges:stairReport.contourEdges,flights:stairReport.flights},
+  imageFormat:'mixed (WebP when available, otherwise JPEG)',textureSize:{width:TEXTURE_SIZE,height:TEXTURE_SIZE},
+  faces:Object.fromEntries(faceNames.filter(n=>faceData[n]).map(n=>[n,{fileName:faceData[n].fileName,dataUrl:faceData[n].dataUrl,maskValid:faceData[n].maskValid,foregroundRatio:faceData[n].ratio}]))
+ };
+ const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='secret-tales-lowpoly-building.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ $('exportStatus').textContent='JSON mit Gebäude-Konturen, Maßen und Seiten-Texturen exportiert.';
+});
+countFaces();$('toleranceOut').textContent=$('tolerance').value;applyQuality('medium',false);$('textureResolution').value='528';$('textureSummary').textContent='528 × 528';
+</script>
+</body>
+</html>
