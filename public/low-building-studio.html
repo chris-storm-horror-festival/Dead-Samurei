@@ -31,6 +31,11 @@ h1{font-size:clamp(21px,3vw,30px);line-height:1.15;margin:0 0 5px}
 .hint{color:var(--muted);font-size:9px;line-height:1.55}
 .face-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .face-card{border:1px solid #3c4a3e;border-radius:6px;background:#111914;padding:7px;min-width:0}
+.face-card{position:relative;transition:border-color .15s,background .15s,transform .15s}
+.face-card.drag-over{border:2px dashed #f3d34a;background:#1a2a45;transform:translateY(-2px);box-shadow:0 0 0 3px #f3d34a33,5px 5px 0 #000}
+.face-card.drag-over::after{content:'＋ BILD HIER ABLEGEN';position:absolute;inset:7px;z-index:8;display:grid;place-items:center;padding:12px;background:#07101deF;border:2px dashed #f3d34a;color:#ffe47a;text-align:center;font:9px/1.8 'Press Start 2P',monospace;pointer-events:none}
+.drop-hint{margin:8px 0 10px;padding:9px 11px;border:1px dashed #526b94;background:#0a1220;color:#d4e0f5;font:17px/1.25 'VT323',monospace}
+.drop-hint b{color:#f3d34a;font:7px/1.8 'Press Start 2P',monospace}
 .face-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
 .face-top strong{font-size:10px}.face-top small{color:#91a18f;font-size:8px}
 .face-preview{position:relative;height:110px;background:repeating-conic-gradient(#1b251e 0% 25%,#131a15 0% 50%) 50%/14px 14px;border:1px dashed #475647;border-radius:4px;display:grid;place-items:center;overflow:hidden;cursor:crosshair}
@@ -111,6 +116,8 @@ input[type=range]{accent-color:#f3d34a}
    <div class="panel-head"><strong>01 · SECHS ANSICHTEN & FORMEN</strong><span id="faceCount" class="hint">0 / 6 Texturen</span></div>
    <div class="panel-body">
     <p class="hint" style="margin-top:0">Lade je ein Bild pro Seite hoch. Die Umrisse werden über den Bildhintergrund erkannt. Falls der Hintergrund nicht automatisch erkannt wird, tippe bei der betreffenden Seite auf „Hintergrund wählen“ und danach direkt auf den Hintergrund im Bild.</p>
+    <div class="drop-hint">↳ <b>DRAG & DROP:</b> Ziehe ein Foto direkt auf die passende Ansicht (FRONT, RÜCKSEITE, LINKS, RECHTS, DACH oder BODEN). Die normale Foto-Auswahl funktioniert weiterhin.</div>
+    <p class="hint" style="margin-top:0">Die Umrisse werden über den Bildhintergrund erkannt. Falls der Hintergrund nicht automatisch erkannt wird, tippe bei der betreffenden Seite auf „Hintergrund wählen“ und danach direkt auf den Hintergrund im Bild.</p>
     <div class="face-grid">
      <div class="face-card" data-face="front">
       <div class="face-top"><strong>FRONT</strong><small>Vorne · +Z</small></div>
@@ -456,6 +463,21 @@ async function loadFace(name,file){
 for(const name of faceNames){
  $('file-'+name).addEventListener('change',async event=>{
   const file=event.target.files&&event.target.files[0];if(file)await loadFace(name,file);event.target.value='';
+ });
+}
+// Drag & Drop: Jede Ansichts-Karte ist ein eigenes Upload-Ziel.
+for(const name of faceNames){
+ const card=document.querySelector('.face-card[data-face="'+name+'"]');
+ if(!card)continue;
+ card.addEventListener('dragenter',event=>{event.preventDefault();event.stopPropagation();card.classList.add('drag-over');});
+ card.addEventListener('dragover',event=>{event.preventDefault();event.stopPropagation();if(event.dataTransfer)event.dataTransfer.dropEffect='copy';card.classList.add('drag-over');});
+ card.addEventListener('dragleave',event=>{event.preventDefault();event.stopPropagation();if(!card.contains(event.relatedTarget))card.classList.remove('drag-over');});
+ card.addEventListener('drop',async event=>{
+  event.preventDefault();event.stopPropagation();card.classList.remove('drag-over');
+  const files=Array.from(event.dataTransfer?.files||[]).filter(file=>file.type.startsWith('image/')||/\\.(png|jpe?g|webp|gif|bmp|heic|heif)$/i.test(file.name));
+  if(!files.length){say('Bitte eine Bilddatei auf die '+name.toUpperCase()+'-Ansicht ziehen.','warn');return;}
+  if(files.length>1)say('Es wird das erste Bild für '+name.toUpperCase()+' geladen. Ziehe weitere Bilder auf ihre jeweilige Ansicht.','warn');
+  await loadFace(name,files[0]);
  });
 }
 function colorDistance(r,g,b,bg){return Math.sqrt((r-bg.r)*(r-bg.r)+(g-bg.g)*(g-bg.g)+(b-bg.b)*(b-bg.b));}
