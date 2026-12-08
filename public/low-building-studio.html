@@ -2138,7 +2138,7 @@ function createCarLoft(){
    const rim=t>.89&&van?Math.sign(x)*Math.min(1,Math.abs(x)*1.12):x;
    const endRound=Number($('carEndRound').value)/100;
    const endDistance=Math.min(z,1-z)*d,roundLength=Math.min(w*.23,d*.12),falloff=1-clamp(endDistance/Math.max(.001,roundLength),0,1);
-   const retreat=roundLength*.60*endRound*falloff*falloff*Math.pow(Math.abs(rim),2.6);
+   const retreat=roundLength*.45*endRound*falloff*falloff*Math.pow(Math.abs(rim),2.6);
    return [rim*w/2*widthFactor,y*h,(z-.5)*d-Math.sign(z-.5)*retreat];
   }));
  }
