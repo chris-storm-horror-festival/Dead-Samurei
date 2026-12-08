@@ -2716,7 +2716,9 @@ function editorSnapshot(){
 }
 function editorCommit(){
  editorRefresh();const snapshot=editorSnapshot();ed.history.splice(ed.cursor+1);ed.history.push(snapshot);
- if(ed.history.length>36)ed.history.shift();ed.cursor=ed.history.length-1;editorSyncFields();
+ let stored=ed.history.reduce((sum,state)=>sum+state.reduce((n,e)=>n+Object.keys(e.sculpt||{}).length,0),0);
+ while(ed.history.length>2&&(ed.history.length>36||stored>180000)){const removed=ed.history.shift();stored-=removed.reduce((n,e)=>n+Object.keys(e.sculpt||{}).length,0);}
+ ed.cursor=ed.history.length-1;editorSyncFields();
 }
 function editorRestore(index){
  if(index<0||index>=ed.history.length)return;ed.cursor=index;const snap=ed.history[index];
@@ -2879,21 +2881,23 @@ function sculptDab(entry,center,normal,radius,strength,mode,symmetry,ground){
  }
  return changes.length;
 }
-function sculptSample(x,y){
+function sculptSample(x,y,deferNormals=false){
  const stroke=sculptStroke;if(!stroke)return;
  const hit=sculptHit(x,y);if(!hit){sculptHideRing();return;}
  const entry=stroke.entry;if(hit.object!==entry.mesh)return;
  const p=hit.object.worldToLocal(hit.point.clone()),n=hit.face.normal.clone().normalize();
  const changed=sculptDab(entry,[p.x,p.y,p.z],[n.x,n.y,n.z],sculptRadius(entry),Number($('sculptStrength').value)/100,$('sculptTool').value,$('sculptSymmetry').checked,$('sculptGround').checked);
- if(changed){stroke.changed=true;editorUpdateNormals(entry);}
+ if(changed){stroke.changed=true;stroke.dirty=true;if(!deferNormals){editorUpdateNormals(entry);stroke.dirty=false;}}
  sculptCursor(hit,entry);
 }
 function sculptFlush(){
  sculptFrame=0;const st=sculptStroke;if(!st||!st.pending)return;
  const next=st.pending;st.pending=null;
  const dx=next.x-st.last.x,dy=next.y-st.last.y,dist=Math.hypot(dx,dy);
+ if(dist<1.5)return;
  const steps=Math.max(1,Math.min(6,Math.ceil(dist/Math.max(5,Number($('sculptRadius').value)*.8))));
- for(let i=1;i<=steps;i++)sculptSample(st.last.x+dx*i/steps,st.last.y+dy*i/steps);
+ for(let i=1;i<=steps;i++)sculptSample(st.last.x+dx*i/steps,st.last.y+dy*i/steps,true);
+ if(st.dirty){editorUpdateNormals(st.entry);st.dirty=false;}
  st.last=next;
 }
 function sculptStop(commit){
@@ -2936,7 +2940,7 @@ sc.addEventListener('pointermove',e=>{
  }
 },true);
 for(const type of ['pointerup','pointercancel','lostpointercapture'])sc.addEventListener(type,e=>{
- if(!sculptMode)return;e.stopImmediatePropagation();if(sculptStroke?.id===e.pointerId)sculptStop(true);
+ if(!sculptMode)return;e.stopImmediatePropagation();if(sculptStroke?.id===e.pointerId){if(type==='pointerup')sculptStroke.pending={x:e.clientX,y:e.clientY};sculptStop(true);}
 },true);
 sc.addEventListener('pointerleave',()=>{if(!sculptStroke)sculptHideRing();});
 
