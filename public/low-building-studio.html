@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101510">
-<title>PSX 1 Assets Generator · Universal Asset Studio V25</title>
+<title>PSX 1 Assets Generator · Universal Asset Studio V26</title>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
 </script>
@@ -103,15 +103,15 @@ input[type=range]{accent-color:#f3d34a}
 <style>[hidden]{display:none!important}.face-actions button{overflow-wrap:anywhere}#assetMode,#hullQuality,#hullFilter{padding:8px}#wheelSettings{margin-top:12px}@media(min-width:901px){.layout>section:nth-child(2){position:sticky;top:76px}}@media(max-width:540px){#assetMode,#hullQuality,#hullFilter{font-size:20px}}</style></head>
 <body>
 <header>
- <div class="brand"><div class="logo">PSX</div><div><small>PSX 1 ASSETS · BY KRISTIJAN.S</small><strong>UNIVERSAL ASSET STUDIO · V25</strong></div></div>
+ <div class="brand"><div class="logo">PSX</div><div><small>PSX 1 ASSETS · BY KRISTIJAN.S</small><strong>UNIVERSAL ASSET STUDIO · V26</strong></div></div>
  <div style="display:flex;gap:14px;align-items:center"><a href="./low-building-studio-1.1.html" style="font-size:9px">BACKUP 1.1</a><a href="./" style="font-size:9px">← ASSETS HUB</a></div>
 </header>
 <main>
  <section class="intro">
   <div><h1>Konturen erkennen → leichtes 3D-Flächenmodell</h1><p>Die Front bleibt eine flache Fotofläche. Der Generator erkennt die Außenkontur, Dachgiebel, schräge Kanten und Ecken und extrudiert nur diese Kontur zu einer dünnen Gebäudehülle. Seiten- und Dachfotos werden als eigene Flächen ergänzt. Treppen im Frontfoto werden erkannt, als echte 3D-Stufen vor die Fassade gesetzt und mit der Textur aus dem Bild belegt. Stufen in der Silhouette bleiben erhalten. Ohne Voxelwürfel – mit deutlich weniger Geometrie und Speicherbedarf.</p></div>
-  <div class="pill">V25 · GEBÄUDE / FAHRZEUGE / OBJEKTE</div>
+  <div class="pill">V26 · GEBÄUDE / FAHRZEUGE / OBJEKTE</div>
  </section>
- <section class="panel" style="margin-bottom:14px"><div class="panel-head"><strong>00 · ASSET-TYP & 3D-METHODE</strong></div><div class="panel-body"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"><label>Asset-Typ<select id="assetMode" style="display:block;width:100%;min-height:44px"><option value="building">Gebäude · Original</option><option value="car">Auto / Fahrzeug</option><option value="prop">3D-Objekt / Requisite</option></select></label><label>3D-Auflösung<select id="hullQuality" style="display:block;width:100%;min-height:44px"><option value="16">PS1 · sehr leicht</option><option value="24" selected>PS1 · Standard</option><option value="36">PS1 · Detail</option><option value="48">High · fein</option></select></label><label>Texturfilter<select id="hullFilter" style="display:block;width:100%;min-height:44px"><option value="pixel">PS1 · Pixel</option><option value="linear">Weich</option></select></label></div><p id="modeHelp" class="hint">Originale Gebäudehülle mit Fassaden, Treppen und Fake Wall. Wähle Auto oder Objekt für räumliche Silhouetten-Rekonstruktion.</p><div id="wheelSettings" hidden><div class="field"><label for="carSmooth">Karosserie-Glättung</label><output id="carSmoothOut">65 %</output></div><input id="carSmooth" type="range" min="0" max="100" value="65" step="5"><p class="hint">Höhere Werte glätten die Längskontur. Die Form bleibt fotoabhängig.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px"><label>Karosserieform<select id="carShape" style="width:100%;min-height:44px"><option value="auto">Automatisch · Foto-Profil</option><option value="sedan">Limousine / Coupé</option><option value="van">Van / Lieferwagen</option></select></label><label>Fehlende Dachtextur<select id="carPaintMode" style="width:100%;min-height:44px"><option value="auto">Autofarbe aus Foto</option><option value="manual">Eigene Farbe</option></select></label><label>Eigene Autofarbe<input id="carPaint" type="color" value="#24262a" style="display:block;width:100%;height:44px"></label></div><p class="hint">V25: durchgehende Karosserie aus Seitenprofilen. Ohne Dachfoto werden Motorhaube und Dach mit der erkannten Lackfarbe ergänzt. Front- und Heckscheiben werden angenähert.</p><label><input id="separateWheels" type="checkbox"> Vier separate Low-Poly-Räder (optional)</label><div class="field"><label for="wheelRadius">Radradius</label><output id="wheelRadiusOut">0,32 m</output></div><input id="wheelRadius" type="range" min=".15" max=".7" step=".01" value=".32"><div class="field"><label for="wheelbase">Radstand (% Fahrzeuglänge)</label><output id="wheelbaseOut">60 %</output></div><input id="wheelbase" type="range" min="35" max="80" step="1" value="60"><p class="hint">Räder werden als separate Knoten mit eigenem Ursprung exportiert. Radpositionen an das Foto anpassen. Radkästen und verdeckte Bereiche werden angenähert.</p></div></div></section><div class="layout">
+ <section class="panel" style="margin-bottom:14px"><div class="panel-head"><strong>00 · ASSET-TYP & 3D-METHODE</strong></div><div class="panel-body"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"><label>Asset-Typ<select id="assetMode" style="display:block;width:100%;min-height:44px"><option value="building">Gebäude · Original</option><option value="car">Auto / Fahrzeug</option><option value="prop">3D-Objekt / Requisite</option></select></label><label>3D-Auflösung<select id="hullQuality" style="display:block;width:100%;min-height:44px"><option value="16">PS1 · sehr leicht</option><option value="24" selected>PS1 · Standard</option><option value="36">PS1 · Detail</option><option value="48">High · fein</option></select></label><label>Texturfilter<select id="hullFilter" style="display:block;width:100%;min-height:44px"><option value="pixel">PS1 · Pixel</option><option value="linear">Weich</option></select></label></div><p id="modeHelp" class="hint">Originale Gebäudehülle mit Fassaden, Treppen und Fake Wall. Wähle Auto oder Objekt für räumliche Silhouetten-Rekonstruktion.</p><div id="wheelSettings" hidden><div class="controls"><div class="field"><label for="carGlassMode">Windschutz- und Heckscheibe</label></div><select id="carGlassMode" style="width:100%;min-height:44px"><option value="photo">Foto · durchgehende Scheibenfläche</option><option value="solid">Dunkles Glas · ohne Fotomuster</option></select><div class="field"><label for="carGlassCoverage">Scheibengröße</label><output id="carGlassCoverageOut">65 %</output></div><input id="carGlassCoverage" type="range" min="0" max="100" step="5" value="65"><details><summary>Fotoausschnitt der Scheiben einstellen</summary><div class="field"><label for="frontGlassOffset">Front: obere Bildposition</label><output id="frontGlassOffsetOut">12 %</output></div><input id="frontGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="rearGlassOffset">Heck: obere Bildposition</label><output id="rearGlassOffsetOut">12 %</output></div><input id="rearGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="glassCropHeight">Höhe Fotoausschnitt</label><output id="glassCropHeightOut">30 %</output></div><input id="glassCropHeight" type="range" min="10" max="45" value="30"></details><p class="hint">Durchgehende Scheiben ohne wechselnde Lackstreifen. Bei Dachfoto wird dessen Textur genutzt. Ohne passendes Foto dunkles Glas wählen.</p></div><div class="field"><label for="carSmooth">Karosserie-Glättung</label><output id="carSmoothOut">65 %</output></div><input id="carSmooth" type="range" min="0" max="100" value="65" step="5"><p class="hint">Höhere Werte glätten die Längskontur. Die Form bleibt fotoabhängig.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px"><label>Karosserieform<select id="carShape" style="width:100%;min-height:44px"><option value="auto">Automatisch · Foto-Profil</option><option value="sedan">Limousine / Coupé</option><option value="van">Van / Lieferwagen</option></select></label><label>Fehlende Dachtextur<select id="carPaintMode" style="width:100%;min-height:44px"><option value="auto">Autofarbe aus Foto</option><option value="manual">Eigene Farbe</option></select></label><label>Eigene Autofarbe<input id="carPaint" type="color" value="#24262a" style="display:block;width:100%;height:44px"></label></div><p class="hint">V26: durchgehende Karosserie aus Seitenprofilen. Ohne Dachfoto werden Motorhaube und Dach mit der erkannten Lackfarbe ergänzt. Front- und Heckscheiben werden angenähert.</p><label><input id="separateWheels" type="checkbox"> Vier separate Low-Poly-Räder (optional)</label><div class="field"><label for="wheelRadius">Radradius</label><output id="wheelRadiusOut">0,32 m</output></div><input id="wheelRadius" type="range" min=".15" max=".7" step=".01" value=".32"><div class="field"><label for="wheelbase">Radstand (% Fahrzeuglänge)</label><output id="wheelbaseOut">60 %</output></div><input id="wheelbase" type="range" min="35" max="80" step="1" value="60"><p class="hint">Räder werden als separate Knoten mit eigenem Ursprung exportiert. Radpositionen an das Foto anpassen. Radkästen und verdeckte Bereiche werden angenähert.</p></div></div></section><div class="layout">
   <section class="panel">
    <div class="panel-head"><strong>01 · SECHS ANSICHTEN & FORMEN</strong><span id="faceCount" class="hint">0 / 6 Texturen</span></div>
    <div class="panel-body">
@@ -1874,7 +1874,7 @@ $('glbBtn').addEventListener('click',()=>{
  new GLTFExporter().parse(modelGroup,result=>{
   try{
    const blob=new Blob([result],{type:'model/gltf-binary'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-   a.href=url;a.download='psx-'+assetMode()+'-v25.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+   a.href=url;a.download='psx-'+assetMode()+'-v26.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
    $('exportStatus').textContent='GLB exportiert. Die verwendeten Seiten-Texturen sind im Modell eingebettet.';
   }catch(error){$('exportStatus').textContent='GLB-Export fehlgeschlagen: '+error.message;}
   $('glbBtn').disabled=false;
@@ -1883,16 +1883,16 @@ $('glbBtn').addEventListener('click',()=>{
 $('jsonBtn').addEventListener('click',()=>{
  if(!generated)return;
  const payload={
-  generator:'PSX Universal Asset Studio',version:25,assetMode:assetMode(),hullResolution:Number($('hullQuality').value),separateWheels:$('separateWheels').checked,wheelRadius:Number($('wheelRadius').value),wheelbase:Number($('wheelbase').value),quality:currentQuality,qualitySettings:{analysisResolution:ANALYSIS,maxContourPoints:MAX_CONTOUR_POINTS,textureResolution:TEXTURE_SIZE},
+  generator:'PSX Universal Asset Studio',version:26,assetMode:assetMode(),hullResolution:Number($('hullQuality').value),separateWheels:$('separateWheels').checked,wheelRadius:Number($('wheelRadius').value),wheelbase:Number($('wheelbase').value),quality:currentQuality,qualitySettings:{analysisResolution:ANALYSIS,maxContourPoints:MAX_CONTOUR_POINTS,textureResolution:TEXTURE_SIZE},
   dimensions:{width:Number($('width').value),height:Number($('height').value),depth:Number($('depth').value)},
   fakeWall:fakeWallEnabled(),
-  geometryMethod:assetMode()==='building'?'contour-extruded facade shell':assetMode()==='car'?'profile loft with tapered cross sections and projected textures':'multi-view silhouette intersection, triangulated isosurface',carShape:$('carShape').value,carSmoothing:Number($('carSmooth').value),carPaintMode:$('carPaintMode').value,carPaint:$('carPaint').value,
+  geometryMethod:assetMode()==='building'?'contour-extruded facade shell':assetMode()==='car'?'profile loft with tapered cross sections and projected textures':'multi-view silhouette intersection, triangulated isosurface',carShape:$('carShape').value,carSmoothing:Number($('carSmooth').value),glassMode:$('carGlassMode').value,glassCoverage:Number($('carGlassCoverage').value),frontGlassOffset:Number($('frontGlassOffset').value),rearGlassOffset:Number($('rearGlassOffset').value),glassCropHeight:Number($('glassCropHeight').value),carPaintMode:$('carPaintMode').value,carPaint:$('carPaint').value,
   stairs:{enabled:stairsEnabled(),photoSteps:stairReport.photoSteps,contourStairEdges:stairReport.contourEdges,flights:stairReport.flights},
   imageFormat:'mixed (WebP when available, otherwise JPEG)',textureSize:{width:TEXTURE_SIZE,height:TEXTURE_SIZE},
   faces:Object.fromEntries(faceNames.filter(n=>faceData[n]).map(n=>[n,{fileName:faceData[n].fileName,dataUrl:faceData[n].dataUrl,maskValid:faceData[n].maskValid,foregroundRatio:faceData[n].ratio}]))
  };
  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='psx-'+assetMode()+'-v25.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ a.href=url;a.download='psx-'+assetMode()+'-v26.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
  $('exportStatus').textContent='JSON mit Asset-Typ, Maßen und Seiten-Texturen exportiert.';
 });
 
@@ -1907,7 +1907,7 @@ function invalidateAsset(){disposeCurrentModel();generated=false;for(const id of
 function updateAssetMode(){
  const mode=assetMode(),building=mode==='building';
  $('wheelSettings').hidden=mode!=='car';$('geometryStatLabel').textContent=building?'Front-Konturpunkte':'Oberflächen-Dreiecke';
- $('fakeWallBtn').hidden=!building;$('stairsToggle').disabled=!building;$('edgeRefinement').disabled=!building;
+ $('fakeWallBtn').hidden=!building;$('stairsToggle').disabled=!building;$('stairsToggle').closest('label').hidden=!building;$('edgeRefinement').disabled=!building;$('edgeRefinement').closest('.panel-body').hidden=!building;
  $('hullQuality').disabled=building;$('hullFilter').disabled=building;
  $('fakeWallBtn').dataset.on='0';syncFakeWallButton();
  const dims=mode==='car'?[1.85,1.5,4.5]:mode==='prop'?[1,1,1]:[8,6,1.8];
@@ -1918,9 +1918,10 @@ function updateAssetMode(){
  invalidateAsset();frameAsset();say('Modus geändert. Bilder können weiterverwendet werden.','good');
 }
 $('assetMode').addEventListener('change',updateAssetMode);
-for(const id of ['hullQuality','hullFilter','separateWheels','wheelRadius','wheelbase','carShape','carPaintMode','carPaint','carSmooth']){
+for(const id of ['hullQuality','hullFilter','separateWheels','wheelRadius','wheelbase','carShape','carPaintMode','carPaint','carSmooth','carGlassMode','carGlassCoverage','frontGlassOffset','rearGlassOffset','glassCropHeight']){
  $(id).addEventListener('change',()=>{if(assetMode()!=='building'&&generated)invalidateAsset();});
 }
+for(const id of ['carGlassCoverage','frontGlassOffset','rearGlassOffset','glassCropHeight'])$(id).addEventListener('input',()=>{$(id+'Out').textContent=$(id).value+' %';});
 $('carSmooth').addEventListener('input',()=>{$('carSmoothOut').textContent=$('carSmooth').value+' %';});
 $('wheelRadius').addEventListener('input',()=>{$('wheelRadiusOut').textContent=fmt($('wheelRadius').value);});
 $('wheelbase').addEventListener('input',()=>{$('wheelbaseOut').textContent=$('wheelbase').value+' %';});
@@ -1993,8 +1994,8 @@ function createCarLoft(){
  const smoothing=Number($('carSmooth').value)/100;
  const smooth=(i,component)=>{let sum=0,weight=0;const radius=Math.max(1,Math.round(steps*(.018+.065*smoothing)));for(let j=-radius;j<=radius;j++){const weightJ=Math.exp(-.5*Math.pow(j/Math.max(1,radius*.55),2));sum+=profiles[clamp(i+j,0,steps)][component]*weightJ;weight+=weightJ;}return sum/weight;};
  const paint=$('carPaintMode').value==='manual'?new THREE.Color($('carPaint').value):inferredCarPaint(sides);
- const glass=paint.clone().lerp(new THREE.Color('#1b242c'),.75);
- const sourceFor=name=>name==='glassFront'?(valid.includes('front')?'front':null):name==='glassBack'?(valid.includes('back')?'back':null):valid.includes(name)?name:({front:axial[0],back:axial[0],left:sides[0],right:sides[0]}[name]||null);
+ const glass=new THREE.Color('#242b32');const glassPhoto=$('carGlassMode').value==='photo';
+ const sourceFor=name=>name==='glassFront'?(glassPhoto&&valid.includes('front')?'front':null):name==='glassBack'?(glassPhoto&&valid.includes('back')?'back':null):valid.includes(name)?name:({front:axial[0],back:axial[0],left:sides[0],right:sides[0]}[name]||null);
  const rings=[],tops=[],bottoms=[];
  // Cross section: bottom, sill, shoulder, window/roof edge, crown. The taper is stronger on passenger cars than vans.
  const van=style==='van'||(style==='auto'&&profiles.filter(p=>p[1]>.8).length/profiles.length>.68);
@@ -2023,6 +2024,28 @@ function createCarLoft(){
    return [rim*w/2*widthFactor,y*h,(z-.5)*d];
   }));
  }
+ // Locate exactly one continuous windshield interval on each side of the cabin.
+ const peak=Math.max(...tops),peakIndex=tops.indexOf(peak);
+ const plateau=tops.map((v,i)=>v>=peak-.035?i:-1).filter(i=>i>=0);
+ const roofL=Math.max(1,plateau[0]??peakIndex),roofR=Math.min(steps-1,plateau[plateau.length-1]??peakIndex);
+ const coverage=Number($('carGlassCoverage').value)/100;
+ function windowSpan(front){
+  const edge=front?steps:0,roof=front?roofR:roofL;
+  const edgeN=Math.max(2,Math.round(steps*.10));
+  const tail=front?tops.slice(-edgeN):tops.slice(0,edgeN);
+  const base=tail.reduce((a,b)=>a+b,0)/tail.length;
+  const rise=peak-base;
+  if(rise<.12||Math.abs(roof-edge)<2)return null;
+  const low=base+rise*(.42-.30*coverage),upper=base+rise*(.76+.18*coverage);
+  const direction=front?-1:1;
+  let a=edge,b=roof;
+  while(a!==roof&&tops[a]<low)a+=direction;
+  b=a;
+  while(b!==roof&&tops[b]<upper)b+=direction;
+  if(Math.abs(b-a)<2)b=clamp(a+direction*2,Math.min(edge,roof),Math.max(edge,roof));
+  return Math.abs(a-b)>=2?{lo:Math.min(a,b),hi:Math.max(a,b),front}:null;
+ }
+ const rearWindow=windowSpan(false),frontWindow=windowSpan(true);
  const buckets=new Map();
  function add(name,a,b,c,desired){
   const ab=b.map((v,i)=>v-a[i]),ac=c.map((v,i)=>v-a[i]),n=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
@@ -2034,13 +2057,24 @@ function createCarLoft(){
    const source=sourceFor(name);
    if(source){
     const projection=name==='glassFront'?'front':name==='glassBack'?'back':name;
-    const [u,v]=hullProjection(projection,p[0]/w+.5,p[1]/h,p[2]/d+.5);
+    let [u,v]=hullProjection(projection,p[0]/w+.5,p[1]/h,p[2]/d+.5);
+    if(name.startsWith('glass')){
+     const span=name==='glassFront'?frontWindow:rearWindow;
+     const t=clamp(((p[2]/d+.5)*steps-span.lo)/Math.max(1,span.hi-span.lo),0,1);
+     // Sample only the upper central portion of the axial photo, not trunk or bumper.
+     const yOffset=Number($(span.front?'frontGlassOffset':'rearGlassOffset').value)/100;
+     const photoHeight=Number($('glassCropHeight').value)/100;
+     v=clamp(yOffset+photoHeight*(span.front?t:1-t),.01,.98);
+     const projectedWidth=Math.max(.15,Math.abs(rings[clamp(Math.round((p[2]/d+.5)*steps),0,steps)][7][0])*2);
+     const x=clamp(p[0]/projectedWidth,-.5,.5);
+     u=.5+(span.front?x:-x)*.72;
+    }
     bucket.uv.push(...textureUvForFace(source,clamp(u,.005,.995),1-clamp(v,.005,.995)));
    }else bucket.uv.push(p[0]/w+.5,p[2]/d+.5);
   }
  }
  const len=section.length;
- const peak=Math.max(...tops),base=Math.min(...tops),cabinThreshold=base+(peak-base)*.35;
+ 
  for(let i=0;i<steps;i++){
   const slope=(tops[i+1]-tops[i])*h/(d/steps),high=Math.max(tops[i],tops[i+1]);
   for(let j=0;j<len;j++){
@@ -2050,8 +2084,8 @@ function createCarLoft(){
    let name,dir;
    if(t<.10){name='bottom';dir=[0,-1,0];}
    else if(t>.90){
-    const windshield=high>cabinThreshold&&Math.abs(slope)>.26&&peak-base>.12;
-    name=valid.includes('top')?'top':windshield?(slope<0?'glassFront':'glassBack'):'paint';
+    const inSpan=span=>span&&i>=span.lo&&i<span.hi;
+    name=valid.includes('top')?'top':inSpan(frontWindow)?'glassFront':inSpan(rearWindow)?'glassBack':'paint';
     dir=[sx*.3,1,-slope];
    }else {name=sx>0?'right':'left';dir=[Math.sign(sx),t>.8?.35:0,0];}
    add(name,a,b,c,dir);add(name,a,c,e,dir);
@@ -2065,8 +2099,8 @@ function createCarLoft(){
  for(const [name,b] of buckets){
   const source=sourceFor(name),map=source?textureFor(source):null;
   if(map){map.premultiplyAlpha=false;map.magFilter=$('hullFilter').value==='pixel'?THREE.NearestFilter:THREE.LinearFilter;map.minFilter=$('hullFilter').value==='pixel'?THREE.NearestMipmapNearestFilter:THREE.LinearMipmapLinearFilter;map.needsUpdate=true;}
-  const isGlass=name.startsWith('glass');const color=map?0xffffff:isGlass?glass:name==='bottom'?0x202126:paint;
-  const mat=new THREE.MeshStandardMaterial({map,color,roughness:isGlass?.45:.76,metalness:0,side:THREE.FrontSide});
+  const isGlass=name.startsWith('glass');const color=map?(isGlass?0xc7cbd0:0xffffff):isGlass?glass:name==='bottom'?0x202126:paint;
+  const mat=new THREE.MeshStandardMaterial({map,color,roughness:isGlass?.72:.90,metalness:0,side:THREE.FrontSide});
   g.addGroup(positions.length/3,b.p.length/3,materials.length);materials.push(mat);
   for(const v of b.p)positions.push(v);for(const v of b.uv)uv.push(v);
  }
@@ -2086,7 +2120,7 @@ function createCarLoft(){
   norm.setXYZ(i,a[0]/len,a[1]/len,a[2]/len);
  }
  norm.needsUpdate=true;
- const group=new THREE.Group();group.name='PSX_Car_Profile_Loft_V25';const body=new THREE.Mesh(g,materials);body.name='Car_Body';group.add(body);
+ const group=new THREE.Group();group.name='PSX_Car_Profile_Loft_V26';const body=new THREE.Mesh(g,materials);body.name='Car_Body';group.add(body);
  if(wheels){
   for(const side of [-1,1])for(const end of [-1,1]){
    const pivot=new THREE.Group();pivot.name='Wheel_'+(side<0?'L':'R')+'_'+(end>0?'Front':'Rear');pivot.position.set(side*(w/2-tireWidth*.5),radius,end*half);
@@ -2160,7 +2194,7 @@ function createVisualHull(){
    else{const a=cut(ins[0],outs[0]),b=cut(ins[0],outs[1]),c=cut(ins[1],outs[1]),e=cut(ins[1],outs[0]);tri(a,b,c,out);tri(a,c,e,out);}
   }
  }
- const group=new THREE.Group();group.name='PSX_'+assetMode()+'_V25';
+ const group=new THREE.Group();group.name='PSX_'+assetMode()+'_V26';
  let count=0;const g=new THREE.BufferGeometry(),positions=[],uvs=[],materials=[];
  for(const name of faceNames){
   const b=buckets[name];if(!b.p.length)continue;
