@@ -186,7 +186,7 @@ input[type=range]{accent-color:#f3d34a}
     <div id="status" class="status">Bereit. Für die Formerkennung wird mindestens eine Frontansicht benötigt.</div>
     <div class="stats">
      <div class="stat"><small>Erkannte Seiten</small><b id="statFaces">0 / 6</b></div>
-     <div class="stat"><small>Front-Konturpunkte</small><b id="statVoxels">–</b></div>
+     <div class="stat"><small id="geometryStatLabel">Front-Konturpunkte</small><b id="statVoxels">–</b></div>
      <div class="stat"><small>Texturformat</small><b id="textureFormatLabel">528² WEBP / JPG</b></div>
     </div>
    </div>
@@ -1787,7 +1787,7 @@ async function recognizeAndBuild(){
  $('analyzeBtn').disabled=true;$('analyzeBtn').textContent='KONTUREN WERDEN ERKANNT …';
  try{
   for(const name of faceNames)if(faceData[name]){detectMask(name);setFacePreview(name);}
-  if(!faceData.front.maskValid&&assetMode()==='building'){
+  if(assetMode()==='building'&&!faceData.front?.maskValid){
    say('Die Front-Silhouette konnte nicht sicher erkannt werden. Bitte bei FRONT auf HINTERGRUND tippen und anschließend den Hintergrund im Foto auswählen.','error');
    return;
   }
@@ -1863,7 +1863,7 @@ $('webpZipBtn').addEventListener('click',async()=>{
  }
  try{
   const blob=await zip.generateAsync({type:'blob'});const url=URL.createObjectURL(blob);const a=document.createElement('a');
-  a.href=url;a.download='secret-tales-building-textures-'+TEXTURE_SIZE+'x'+TEXTURE_SIZE+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  a.href=url;a.download='psx-'+assetMode()+'-textures-'+TEXTURE_SIZE+'x'+TEXTURE_SIZE+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
   say('Texturen exportiert · '+webpCount+' WebP · '+pngCount+' PNG · '+jpgCount+' JPG (Fallback).','good');
  }catch(error){say('Textur-ZIP-Export fehlgeschlagen: '+error.message,'error');}
 });
@@ -1892,7 +1892,7 @@ $('jsonBtn').addEventListener('click',()=>{
  };
  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='psx-'+assetMode()+'-v23.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
- $('exportStatus').textContent='JSON mit Gebäude-Konturen, Maßen und Seiten-Texturen exportiert.';
+ $('exportStatus').textContent='JSON mit Asset-Typ, Maßen und Seiten-Texturen exportiert.';
 });
 
 function assetMode(){return $('assetMode').value;}
@@ -1905,7 +1905,7 @@ function frameAsset(){
 function invalidateAsset(){disposeCurrentModel();generated=false;for(const id of ['glbBtn','jsonBtn','rebuildBtn'])$(id).disabled=true;$('modelState').textContent='Bitte neu generieren';$('statVoxels').textContent='–';countFaces();}
 function updateAssetMode(){
  const mode=assetMode(),building=mode==='building';
- $('wheelSettings').hidden=mode!=='car';
+ $('wheelSettings').hidden=mode!=='car';$('geometryStatLabel').textContent=building?'Front-Konturpunkte':'Oberflächen-Dreiecke';
  $('fakeWallBtn').hidden=!building;$('stairsToggle').disabled=!building;$('edgeRefinement').disabled=!building;
  $('hullQuality').disabled=building;$('hullFilter').disabled=building;
  $('fakeWallBtn').dataset.on='0';syncFakeWallButton();
@@ -1983,7 +1983,7 @@ function createVisualHull(){
   const f=offsets.map(o=>field[index(i+o[0],j+o[1],k+o[2])]);
   if(f.every(v=>v>0)||f.every(v=>v<=0))continue;
   const p=offsets.map(o=>[((i+o[0]-1)/nx-.5)*w,(j+o[1]-1)/ny*h,((k+o[2]-1)/nz-.5)*d]);
-  const cut=(a,b)=>{const t=f[a]/(f[a]-f[b]);return p[a].map((v,l)=>v+(p[b][l]-v)*t);};
+  const cut=(a,b)=>{const t=f[a]/(f[a]-f[b]);return p[a].map((v,l)=>Math.max([-w/2,0,-d/2][l],Math.min([w/2,h,d/2][l],v+(p[b][l]-v)*t)));};
   for(const t of tetra){
    const ins=t.filter(a=>f[a]>0),outs=t.filter(a=>f[a]<=0);
    if(!ins.length||!outs.length)continue;
