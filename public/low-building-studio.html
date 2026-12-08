@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101510">
-<title>PSX 1 Assets Generator · Universal Asset Studio V29</title>
+<title>PSX 1 Assets Generator · Universal Asset Studio V31</title>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
 </script>
@@ -103,15 +103,15 @@ input[type=range]{accent-color:#f3d34a}
 <style>[hidden]{display:none!important}.face-actions button{overflow-wrap:anywhere}#assetMode,#hullQuality,#hullFilter{padding:8px}#wheelSettings{margin-top:12px}@media(min-width:901px){.layout>section:nth-child(2){position:sticky;top:76px}}@media(max-width:540px){#assetMode,#hullQuality,#hullFilter{font-size:20px}}</style><style>#editPanel .field{margin-top:9px}#editPanel select{padding:7px}#editPanel input[type=range]{min-height:24px}#editPanel .controls{margin-top:12px}#editToggle[aria-pressed=true]{background:#45bd72;border-color:#45bd72}#editPanel button{min-height:44px}#editPanel[hidden]{display:none!important}</style></head>
 <body>
 <header>
- <div class="brand"><div class="logo">PSX</div><div><small>PSX 1 ASSETS · BY KRISTIJAN.S</small><strong>UNIVERSAL ASSET STUDIO · V29</strong></div></div>
+ <div class="brand"><div class="logo">PSX</div><div><small>PSX 1 ASSETS · BY KRISTIJAN.S</small><strong>UNIVERSAL ASSET STUDIO · V31</strong></div></div>
  <div style="display:flex;gap:14px;align-items:center"><a href="./low-building-studio-1.1.html" style="font-size:9px">BACKUP 1.1</a><a href="./" style="font-size:9px">← ASSETS HUB</a></div>
 </header>
 <main>
  <section class="intro">
   <div><h1>Konturen erkennen → leichtes 3D-Flächenmodell</h1><p>Die Front bleibt eine flache Fotofläche. Der Generator erkennt die Außenkontur, Dachgiebel, schräge Kanten und Ecken und extrudiert nur diese Kontur zu einer dünnen Gebäudehülle. Seiten- und Dachfotos werden als eigene Flächen ergänzt. Treppen im Frontfoto werden erkannt, als echte 3D-Stufen vor die Fassade gesetzt und mit der Textur aus dem Bild belegt. Stufen in der Silhouette bleiben erhalten. Ohne Voxelwürfel – mit deutlich weniger Geometrie und Speicherbedarf.</p></div>
-  <div class="pill">V29 · GEBÄUDE / FAHRZEUGE / OBJEKTE</div>
+  <div class="pill">V31 · GEBÄUDE / FAHRZEUGE / OBJEKTE</div>
  </section>
- <section class="panel" style="margin-bottom:14px"><div class="panel-head"><strong>00 · ASSET-TYP & 3D-METHODE</strong></div><div class="panel-body"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"><label>Asset-Typ<select id="assetMode" style="display:block;width:100%;min-height:44px"><option value="building">Gebäude · Original</option><option value="car">Auto / Fahrzeug</option><option value="prop">3D-Objekt / Requisite</option></select></label><label>3D-Auflösung<select id="hullQuality" style="display:block;width:100%;min-height:44px"><option value="16">PS1 · sehr leicht</option><option value="24" selected>PS1 · Standard</option><option value="36">PS1 · Detail</option><option value="48">High · fein</option></select></label><label>Texturfilter<select id="hullFilter" style="display:block;width:100%;min-height:44px"><option value="pixel">PS1 · Pixel</option><option value="linear">Weich</option></select></label></div><p id="modeHelp" class="hint">Originale Gebäudehülle mit Fassaden, Treppen und Fake Wall. Wähle Auto oder Objekt für räumliche Silhouetten-Rekonstruktion.</p><div id="buildingOptions" class="controls"><div class="field"><label for="buildingSurface">Gebäude-Oberfläche</label></div><select id="buildingSurface" style="width:100%;min-height:44px"><option value="flat">PS1 · sauber & leicht</option><option value="relief">Relief · mehr Oberflächendetail</option></select><div class="field"><label for="buildingColor">Fehlende Wandtexturen</label></div><select id="buildingColor" style="width:100%;min-height:44px"><option value="auto">Farbe aus Frontfoto</option><option value="neutral">Neutralgrau</option></select><p class="hint">Saubere Flächen ohne Relief-Verformungen, mit wenigen Dreiecken. Treppen bleiben verfügbar.</p></div><div id="wheelSettings" hidden><div class="field"><label for="carTopOrientation">Dachfoto – Richtung der Fahrzeugfront</label></div><select id="carTopOrientation" style="width:100%;min-height:44px"><option value="auto">Automatisch · Querformat vorne links</option><option value="bottom">Front unten</option><option value="up">Front oben</option><option value="left">Front links</option><option value="right">Front rechts</option></select><p class="hint">Dachfoto wird für Geometrie und Textur gemeinsam ausgerichtet. Breite wird geglättet, damit Spiegel und einzelne Maskenfehler keine Einbuchtungen in der Karosserie verursachen.</p><div class="controls"><div class="field"><label for="carGlassMode">Windschutz- und Heckscheibe</label></div><select id="carGlassMode" style="width:100%;min-height:44px"><option value="photo">Foto · durchgehende Scheibenfläche</option><option value="solid">Dunkles Glas · ohne Fotomuster</option></select><div class="field"><label for="carGlassCoverage">Scheibengröße</label><output id="carGlassCoverageOut">65 %</output></div><input id="carGlassCoverage" type="range" min="0" max="100" step="5" value="65"><details><summary>Fotoausschnitt der Scheiben einstellen</summary><div class="field"><label for="frontGlassOffset">Front: obere Bildposition</label><output id="frontGlassOffsetOut">12 %</output></div><input id="frontGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="rearGlassOffset">Heck: obere Bildposition</label><output id="rearGlassOffsetOut">12 %</output></div><input id="rearGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="glassCropHeight">Höhe Fotoausschnitt</label><output id="glassCropHeightOut">30 %</output></div><input id="glassCropHeight" type="range" min="10" max="45" value="30"></details><p class="hint">Durchgehende Scheiben ohne wechselnde Lackstreifen. Bei Dachfoto wird dessen Textur genutzt. Ohne passendes Foto dunkles Glas wählen.</p></div><div class="field"><label for="carSmooth">Karosserie-Glättung</label><output id="carSmoothOut">65 %</output></div><input id="carSmooth" type="range" min="0" max="100" value="65" step="5"><p class="hint">Höhere Werte glätten die Längskontur. Die Form bleibt fotoabhängig.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px"><label>Karosserieform<select id="carShape" style="width:100%;min-height:44px"><option value="auto">Automatisch · Foto-Profil</option><option value="sedan">Limousine / Coupé</option><option value="van">Van / Lieferwagen</option></select></label><label>Fehlende Dachtextur<select id="carPaintMode" style="width:100%;min-height:44px"><option value="auto">Autofarbe aus Foto</option><option value="manual">Eigene Farbe</option></select></label><label>Eigene Autofarbe<input id="carPaint" type="color" value="#24262a" style="display:block;width:100%;height:44px"></label></div><p class="hint">V29: durchgehende Karosserie aus Seitenprofilen. Ohne Dachfoto werden Motorhaube und Dach mit der erkannten Lackfarbe ergänzt. Front- und Heckscheiben werden angenähert.</p><label><input id="separateWheels" type="checkbox"> Vier separate Low-Poly-Räder (optional)</label><div class="field"><label for="wheelRadius">Radradius</label><output id="wheelRadiusOut">0,32 m</output></div><input id="wheelRadius" type="range" min=".15" max=".7" step=".01" value=".32"><div class="field"><label for="wheelbase">Radstand (% Fahrzeuglänge)</label><output id="wheelbaseOut">60 %</output></div><input id="wheelbase" type="range" min="35" max="80" step="1" value="60"><p class="hint">Räder werden als separate Knoten mit eigenem Ursprung exportiert. Radpositionen an das Foto anpassen. Radkästen und verdeckte Bereiche werden angenähert.</p></div></div></section><div class="layout">
+ <section class="panel" style="margin-bottom:14px"><div class="panel-head"><strong>00 · ASSET-TYP & 3D-METHODE</strong></div><div class="panel-body"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"><label>Asset-Typ<select id="assetMode" style="display:block;width:100%;min-height:44px"><option value="building">Gebäude · Original</option><option value="car">Auto / Fahrzeug</option><option value="prop">3D-Objekt / Requisite</option></select></label><label>3D-Auflösung<select id="hullQuality" style="display:block;width:100%;min-height:44px"><option value="16">PS1 · sehr leicht</option><option value="24" selected>PS1 · Standard</option><option value="36">PS1 · Detail</option><option value="48">High · fein</option></select></label><label>Texturfilter<select id="hullFilter" style="display:block;width:100%;min-height:44px"><option value="pixel">PS1 · Pixel</option><option value="linear">Weich</option></select></label></div><p id="modeHelp" class="hint">Originale Gebäudehülle mit Fassaden, Treppen und Fake Wall. Wähle Auto oder Objekt für räumliche Silhouetten-Rekonstruktion.</p><div id="buildingOptions" class="controls"><div class="field"><label for="buildingSurface">Gebäude-Oberfläche</label></div><select id="buildingSurface" style="width:100%;min-height:44px"><option value="flat">PS1 · sauber & leicht</option><option value="relief">Relief · mehr Oberflächendetail</option></select><div class="field"><label for="buildingColor">Fehlende Wandtexturen</label></div><select id="buildingColor" style="width:100%;min-height:44px"><option value="auto">Farbe aus Frontfoto</option><option value="neutral">Neutralgrau</option></select><p class="hint">Saubere Flächen ohne Relief-Verformungen, mit wenigen Dreiecken. Treppen bleiben verfügbar.</p></div><div id="wheelSettings" hidden><div class="field"><label for="carTopOrientation">Dachfoto – Richtung der Fahrzeugfront</label></div><select id="carTopOrientation" style="width:100%;min-height:44px"><option value="auto">Automatisch · Querformat vorne links</option><option value="bottom">Front unten</option><option value="up">Front oben</option><option value="left">Front links</option><option value="right">Front rechts</option></select><p class="hint">Dachfoto wird für Geometrie und Textur gemeinsam ausgerichtet. Breite wird geglättet, damit Spiegel und einzelne Maskenfehler keine Einbuchtungen in der Karosserie verursachen.</p><div class="controls"><div class="field"><label for="carGlassMode">Windschutz- und Heckscheibe</label></div><select id="carGlassMode" style="width:100%;min-height:44px"><option value="photo">Foto · durchgehende Scheibenfläche</option><option value="solid">Dunkles Glas · ohne Fotomuster</option></select><div class="field"><label for="carGlassCoverage">Scheibengröße</label><output id="carGlassCoverageOut">65 %</output></div><input id="carGlassCoverage" type="range" min="0" max="100" step="5" value="65"><details><summary>Fotoausschnitt der Scheiben einstellen</summary><div class="field"><label for="frontGlassOffset">Front: obere Bildposition</label><output id="frontGlassOffsetOut">12 %</output></div><input id="frontGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="rearGlassOffset">Heck: obere Bildposition</label><output id="rearGlassOffsetOut">12 %</output></div><input id="rearGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="glassCropHeight">Höhe Fotoausschnitt</label><output id="glassCropHeightOut">30 %</output></div><input id="glassCropHeight" type="range" min="10" max="45" value="30"></details><p class="hint">Durchgehende Scheiben ohne wechselnde Lackstreifen. Bei Dachfoto wird dessen Textur genutzt. Ohne passendes Foto dunkles Glas wählen.</p></div><div class="field"><label for="carSmooth">Karosserie-Glättung</label><output id="carSmoothOut">65 %</output></div><input id="carSmooth" type="range" min="0" max="100" value="65" step="5"><p class="hint">Höhere Werte glätten die Längskontur. Die Form bleibt fotoabhängig.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px"><label>Karosserieform<select id="carShape" style="width:100%;min-height:44px"><option value="auto">Automatisch · Foto-Profil</option><option value="sedan">Limousine / Coupé</option><option value="van">Van / Lieferwagen</option></select></label><label>Fehlende Dachtextur<select id="carPaintMode" style="width:100%;min-height:44px"><option value="auto">Autofarbe aus Foto</option><option value="manual">Eigene Farbe</option></select></label><label>Eigene Autofarbe<input id="carPaint" type="color" value="#24262a" style="display:block;width:100%;height:44px"></label></div><p class="hint">V31: durchgehende Karosserie aus Seitenprofilen. Ohne Dachfoto werden Motorhaube und Dach mit der erkannten Lackfarbe ergänzt. Front- und Heckscheiben werden angenähert.</p><label><input id="separateWheels" type="checkbox"> Vier separate Low-Poly-Räder (optional)</label><div class="field"><label for="wheelRadius">Radradius</label><output id="wheelRadiusOut">0,32 m</output></div><input id="wheelRadius" type="range" min=".15" max=".7" step=".01" value=".32"><div class="field"><label for="wheelbase">Radstand (% Fahrzeuglänge)</label><output id="wheelbaseOut">60 %</output></div><input id="wheelbase" type="range" min="35" max="80" step="1" value="60"><p class="hint">Räder werden als separate Knoten mit eigenem Ursprung exportiert. Radpositionen an das Foto anpassen. Radkästen und verdeckte Bereiche werden angenähert.</p></div></div></section><div class="layout">
   <section class="panel">
    <div class="panel-head"><strong>01 · SECHS ANSICHTEN & FORMEN</strong><span id="faceCount" class="hint">0 / 6 Texturen</span></div>
    <div class="panel-body">
@@ -199,8 +199,13 @@ input[type=range]{accent-color:#f3d34a}
 <div class="action-row"><button type="button" class="primary" id="editToggle" aria-pressed="false" disabled>✦ MODELL BEARBEITEN</button><button type="button" id="editUndo" disabled>↶ Undo</button><button type="button" id="editRedo" disabled>↷ Redo</button></div>
 <p class="hint" id="editHint">Erst ein Modell generieren. Dann Bearbeitungsmodus aktivieren und im 3D-Viewer eine Fläche antippen. Ziehen dreht die Ansicht weiterhin.</p>
 <div id="editControls" hidden>
-<div class="field"><label for="editRegion">Formbereich</label><output id="editSelection">Keine Auswahl</output></div><select id="editRegion" style="width:100%;min-height:44px"><option value="front">Front</option><option value="back">Heck</option><option value="left">Links</option><option value="right">Rechts</option><option value="top">Dach / oben</option><option value="bottom">Boden</option><option value="hood">Motorhaube</option><option value="trunk">Kofferraum</option><option value="windshield">Windschutzscheibe</option><option value="rearwindow">Heckscheibe</option></select>
-<div id="editShapeFields">
+<div class="field"><label for="editRegion">Formbereich</label><output id="editSelection">Keine Auswahl</output></div><select id="editRegion" style="width:100%;min-height:44px"><option value="front">Front</option><option value="back">Heck</option><option value="left">Links</option><option value="right">Rechts</option><option value="top">Dach / oben</option><option value="bottom">Boden</option><option value="hood">Motorhaube</option><option value="trunk">Kofferraum</option><option value="windshield">Windschutzscheibe</option><option value="rearwindow">Heckscheibe</option><option value="front-left-corner">Front links · Ecke</option><option value="front-right-corner">Front rechts · Ecke</option><option value="rear-left-corner">Heck links · Ecke</option><option value="rear-right-corner">Heck rechts · Ecke</option><option value="front-left-wheelarch">Radlauf vorne links</option><option value="front-right-wheelarch">Radlauf vorne rechts</option><option value="rear-left-wheelarch">Radlauf hinten links</option><option value="rear-right-wheelarch">Radlauf hinten rechts</option><option value="local">Lokaler Pinselpunkt</option></select>
+<div id="editShapeFields"><div class="controls"><div class="field"><label for="editRound">Ecke abrunden</label><output id="editRoundOut">0 %</output></div><input id="editRound" type="range" min="0" max="100" step="1" value="0">
+<div class="field"><label for="editBevel">Fase (Form)</label><output id="editBevelOut">0 %</output></div><input id="editBevel" type="range" min="0" max="100" value="0">
+<div class="field"><label for="editSoft">Lokale Mesh-Glättung</label><output id="editSoftOut">0 %</output></div><input id="editSoft" type="range" min="0" max="100" value="0">
+<label style="display:block;margin:10px 0"><input id="editSymmetry" type="checkbox" checked> Links / rechts symmetrisch bearbeiten</label>
+<label style="display:block;margin:10px 0"><input id="editBrush" type="checkbox"> Pinselpunkt per Klick wählen</label>
+<p class="hint">Ecke antippen oder im Menü wählen. Abrunden zieht die äußere Ecke zu einem Bogen, Fase formt eine schräge Kante. Glättung nutzt benachbarte Mesh-Punkte. Pinselpunkt: beliebige Stelle anklicken, dann Regler nutzen. Keine zusätzlichen Polygone.</p></div>
 <div class="field"><label for="editFlat">Abflachen</label><output id="editFlatOut">0 %</output></div><input id="editFlat" type="range" min="0" max="90" value="0" step="1">
 <div class="field"><label for="editPush">Nach außen / innen</label><output id="editPushOut">0 %</output></div><input id="editPush" type="range" min="-25" max="25" value="0">
 <div class="field"><label for="editSize">Bereich verbreitern / verkleinern</label><output id="editSizeOut">0 %</output></div><input id="editSize" type="range" min="-35" max="35" value="0">
@@ -1906,7 +1911,7 @@ $('glbBtn').addEventListener('click',()=>{
  new GLTFExporter().parse(exportGroup,result=>{
   try{
    const blob=new Blob([result],{type:'model/gltf-binary'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-   a.href=url;a.download='psx-'+assetMode()+'-v29.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+   a.href=url;a.download='psx-'+assetMode()+'-v31.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
    $('exportStatus').textContent='GLB exportiert. Die verwendeten Seiten-Texturen sind im Modell eingebettet.';
   }catch(error){$('exportStatus').textContent='GLB-Export fehlgeschlagen: '+error.message;}
   releaseExport();$('glbBtn').disabled=!generated;
@@ -1915,7 +1920,7 @@ $('glbBtn').addEventListener('click',()=>{
 $('jsonBtn').addEventListener('click',()=>{
  if(!generated)return;
  const payload={
-  generator:'PSX Universal Asset Studio',version:29,editor:editorExportState(),assetMode:assetMode(),hullResolution:Number($('hullQuality').value),separateWheels:$('separateWheels').checked,wheelRadius:Number($('wheelRadius').value),wheelbase:Number($('wheelbase').value),quality:currentQuality,qualitySettings:{analysisResolution:ANALYSIS,maxContourPoints:MAX_CONTOUR_POINTS,textureResolution:TEXTURE_SIZE},
+  generator:'PSX Universal Asset Studio',version:31,editor:editorExportState(),assetMode:assetMode(),hullResolution:Number($('hullQuality').value),separateWheels:$('separateWheels').checked,wheelRadius:Number($('wheelRadius').value),wheelbase:Number($('wheelbase').value),quality:currentQuality,qualitySettings:{analysisResolution:ANALYSIS,maxContourPoints:MAX_CONTOUR_POINTS,textureResolution:TEXTURE_SIZE},
   dimensions:{width:Number($('width').value),height:Number($('height').value),depth:Number($('depth').value)},
   fakeWall:fakeWallEnabled(),
   geometryMethod:assetMode()==='building'?'contour-extruded facade shell':assetMode()==='car'?'profile loft with tapered cross sections and projected textures':'multi-view silhouette intersection, triangulated isosurface',carShape:$('carShape').value,buildingSurface:$('buildingSurface').value,buildingColor:$('buildingColor').value,carSmoothing:Number($('carSmooth').value),topOrientation:$('carTopOrientation').value,glassMode:$('carGlassMode').value,glassCoverage:Number($('carGlassCoverage').value),frontGlassOffset:Number($('frontGlassOffset').value),rearGlassOffset:Number($('rearGlassOffset').value),glassCropHeight:Number($('glassCropHeight').value),carPaintMode:$('carPaintMode').value,carPaint:$('carPaint').value,
@@ -1924,7 +1929,7 @@ $('jsonBtn').addEventListener('click',()=>{
   faces:Object.fromEntries(faceNames.filter(n=>faceData[n]).map(n=>[n,{fileName:faceData[n].fileName,dataUrl:faceData[n].dataUrl,maskValid:faceData[n].maskValid,foregroundRatio:faceData[n].ratio}]))
  };
  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='psx-'+assetMode()+'-v29.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ a.href=url;a.download='psx-'+assetMode()+'-v31.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
  $('exportStatus').textContent='JSON mit Asset-Typ, Maßen und Seiten-Texturen exportiert.';
 });
 
@@ -2239,7 +2244,7 @@ function createCarLoft(){
   norm.setXYZ(i,a[0]/len,a[1]/len,a[2]/len);
  }
  norm.needsUpdate=true;
- const group=new THREE.Group();group.name='PSX_Car_Profile_Loft_V29';const body=new THREE.Mesh(g,materials);body.name='Car_Body';group.add(body);
+ const group=new THREE.Group();group.name='PSX_Car_Profile_Loft_V31';const body=new THREE.Mesh(g,materials);body.name='Car_Body';group.add(body);
  if(wheels){
   for(const side of [-1,1])for(const end of [-1,1]){
    const pivot=new THREE.Group();pivot.name='Wheel_'+(side<0?'L':'R')+'_'+(end>0?'Front':'Rear');pivot.position.set(side*(w/2-tireWidth*.5),radius,end*half);
@@ -2313,7 +2318,7 @@ function createVisualHull(){
    else{const a=cut(ins[0],outs[0]),b=cut(ins[0],outs[1]),c=cut(ins[1],outs[1]),e=cut(ins[1],outs[0]);tri(a,b,c,out);tri(a,c,e,out);}
   }
  }
- const group=new THREE.Group();group.name='PSX_'+assetMode()+'_V29';
+ const group=new THREE.Group();group.name='PSX_'+assetMode()+'_V31';
  let count=0;const g=new THREE.BufferGeometry(),positions=[],uvs=[],materials=[];
  for(const name of faceNames){
   const b=buckets[name];if(!b.p.length)continue;
@@ -2344,11 +2349,11 @@ function createVisualHull(){
 $('hullQuality').disabled=true;$('hullFilter').disabled=true;
 
 
-/* V29 non-destructive regional mesh and UV editor. Geometry is baked into GLB. */
-const editLabels={front:'Front',back:'Heck',left:'Links',right:'Rechts',top:'Dach / oben',roof:'Dach',bottom:'Boden',wall:'Wand',hood:'Motorhaube',trunk:'Kofferraum',windshield:'Windschutzscheibe',rearwindow:'Heckscheibe',glassFront:'Windschutzscheibe',glassBack:'Heckscheibe',paint:'Lackfläche'};
-const shapeFields={editFlat:'flat',editPush:'push',editSize:'size',editRadius:'radius'};
+/* V31 non-destructive regional mesh and UV editor. Geometry is baked into GLB. */
+const editLabels={front:'Front',back:'Heck',left:'Links',right:'Rechts',top:'Dach / oben',roof:'Dach',bottom:'Boden',wall:'Wand',hood:'Motorhaube',trunk:'Kofferraum',windshield:'Windschutzscheibe',rearwindow:'Heckscheibe',glassFront:'Windschutzscheibe',glassBack:'Heckscheibe',paint:'Lackfläche','front-left-corner':'Front links · Ecke','front-right-corner':'Front rechts · Ecke','rear-left-corner':'Heck links · Ecke','rear-right-corner':'Heck rechts · Ecke','front-left-wheelarch':'Radlauf vorne links','front-right-wheelarch':'Radlauf vorne rechts','rear-left-wheelarch':'Radlauf hinten links','rear-right-wheelarch':'Radlauf hinten rechts',local:'Lokaler Pinselpunkt'};
+const shapeFields={editFlat:'flat',editPush:'push',editSize:'size',editRadius:'radius',editRound:'round',editBevel:'bevel',editSoft:'soft'};
 const textureFields={editU:'u',editV:'v',editZoom:'zoom',editRot:'rot',editFlipU:'flipU',editFlipV:'flipV'};
-const defaultShape=()=>({flat:0,push:0,size:0,radius:30});
+const defaultShape=()=>({flat:0,push:0,size:0,radius:30,round:0,bevel:0,soft:0});
 const defaultUV=()=>({u:0,v:0,zoom:100,rot:0,flipU:false,flipV:false});
 let ed={group:null,mesh:null,entries:new Map(),active:false,region:'front',material:0,history:[],cursor:-1,highlight:null};
 const eClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -2388,13 +2393,16 @@ function editorEntry(mesh){
   for(const i of vs){a=Math.min(a,baseUV[i*2]);b=Math.min(b,baseUV[i*2+1]);c=Math.max(c,baseUV[i*2]);d=Math.max(d,baseUV[i*2+1]);}
   uvBounds.set(mi,[a,b,c,d]);
  }
- const entry={mesh,base,baseUV,baseNormal,min,max,groups,vertices,uvBounds,shapes:{},textures:{}};
+ const entry={mesh,base,baseUV,baseNormal,min,max,groups,vertices,uvBounds,shapes:{},textures:{},adj:null};
  ed.entries.set(mesh,entry);return entry;
 }
 function editorNorm(entry,p){return p.map((v,k)=>(v-entry.min[k])/Math.max(1e-5,entry.max[k]-entry.min[k]));}
 // Continuous position-based region masks keep duplicate seam vertices coincident.
-function editorRegionWeight(region,q,radius){
+function editorRegionWeight(region,q,radius,anchor){
  const [x,y,z]=q,r=radius/100;
+ if(region==='local')return anchor?1-eSmooth(r*.12,r,Math.hypot((x-anchor[0])*.65,(y-anchor[1])*.6,z-anchor[2])):0;
+ if(region.endsWith('-corner')){const side=region.includes('-left-')?1-x:x,end=region.startsWith('front')?z:1-z;return eSmooth(1-r,1,side)*eSmooth(1-r,1,end);}
+ if(region.endsWith('-wheelarch')){const side=region.includes('-left-')?1-x:x,end=region.startsWith('front')?z:1-z;return eSmooth(.60,1,side)*(1-eSmooth(r*.25,r,Math.abs(end-.80)))*(1-eSmooth(.38,.72,y));}
  switch(region){
  case 'front':return eSmooth(1-r,1,z);
  case 'back':return 1-eSmooth(0,r,z);
@@ -2408,30 +2416,73 @@ function editorRegionWeight(region,q,radius){
  default:return eSmooth(1-r,1,y);
  }
 }
-function editorAxis(region){return ['front','back'].includes(region)?2:['left','right'].includes(region)?0:1;}
-function editorPlane(entry,region,radius,axis){
+function editorAxis(region){return ['front','back'].includes(region)||region.endsWith('-corner')?2:['left','right'].includes(region)||region.endsWith('-wheelarch')?0:1;}
+function editorSign(region){return ['left','back','bottom'].includes(region)||region.startsWith('rear')&&region.endsWith('-corner')||region.includes('-left-')&&region.endsWith('-wheelarch')?-1:1;}
+function editorMirror(region){if(region==='left')return 'right';if(region==='right')return 'left';if(region.includes('-left-'))return region.replace('-left-','-right-');if(region.includes('-right-'))return region.replace('-right-','-left-');return null;}
+function editorPlane(entry,region,radius,axis,anchor){
  let sum=0,w=0;for(let i=0;i<entry.base.length;i+=3){
-  const p=[entry.base[i],entry.base[i+1],entry.base[i+2]],q=editorNorm(entry,p),k=editorRegionWeight(region,q,radius);
+  const p=[entry.base[i],entry.base[i+1],entry.base[i+2]],q=editorNorm(entry,p),k=editorRegionWeight(region,q,radius,anchor);
   if(k>.25){sum+=p[axis]*k;w+=k;}
  }
  return w?sum/w:(entry.min[axis]+entry.max[axis])/2;
 }
+
+function editorAdjacency(entry){
+ if(entry.adj)return entry.adj;
+ const ids=[],map=new Map(),groups=[],neighbors=[],base=entry.base;
+ for(let i=0;i<base.length;i+=3){
+  const key=[base[i],base[i+1],base[i+2]].map(v=>Math.round(v*100000)).join(',');
+  let id=map.get(key);if(id===undefined){id=groups.length;map.set(key,id);groups.push([]);neighbors.push(new Set());}
+  groups[id].push(i/3);ids.push(id);
+ }
+ const idx=entry.mesh.geometry.index?.array,n=idx?idx.length:ids.length;
+ for(let i=0;i+2<n;i+=3){const t=[0,1,2].map(j=>ids[idx?idx[i+j]:i+j]);for(let k=0;k<3;k++){const a=t[k],b=t[(k+1)%3];if(a!==b){neighbors[a].add(b);neighbors[b].add(a);}}}
+ return entry.adj={groups,neighbors};
+}
+function editorSmoothNeighbors(entry,a,info){
+ const active=info.filter(({region,v})=>v.soft||v.round&&!region.endsWith('-corner'));if(!active.length)return;
+ const {groups,neighbors}=editorAdjacency(entry);
+ const weights=groups.map(group=>{
+  const i=group[0]*3,q=editorNorm(entry,[entry.base[i],entry.base[i+1],entry.base[i+2]]);
+  let w=0;for(const {region,v} of active)w=Math.max(w,editorRegionWeight(region,q,v.radius,v.anchor)*Math.max((v.soft||0)/100,(region.endsWith('-corner')?0:(v.round||0)/100)*.75));
+  return Math.min(.60,w*.60);
+ });
+ // Two local Laplacian passes, then a smaller reverse pass to reduce shrinkage.
+ let points=groups.map(group=>Array.from(a.slice(group[0]*3,group[0]*3+3)));
+ for(const factor of [1,1,-.48]){
+  points=points.map((p,i)=>{
+   const w=weights[i]*factor,ns=neighbors[i];if(!w||!ns.size)return p;
+   const avg=[0,0,0];for(const j of ns)for(let k=0;k<3;k++)avg[k]+=points[j][k]/ns.size;
+   return p.map((v,k)=>v+(avg[k]-v)*w);
+  });
+ }
+ for(let i=0;i<groups.length;i++)for(const id of groups[i])for(let k=0;k<3;k++)a[id*3+k]=points[i][k];
+}
+
 function editorApplyGeometry(entry){
  const g=entry.mesh.geometry,p=g.getAttribute('position'),a=p.array;
- const edits=Object.entries(entry.shapes).filter(([,v])=>v.flat||v.push||v.size);
- const info=edits.map(([region,v])=>({region,v,axis:editorAxis(region),plane:editorPlane(entry,region,v.radius,editorAxis(region))}));
+ const edits=Object.entries(entry.shapes).filter(([,v])=>v.flat||v.push||v.size||v.round||v.bevel||v.soft);
+ const info=edits.map(([region,v])=>({region,v,axis:editorAxis(region),plane:editorPlane(entry,region,v.radius,editorAxis(region),v.anchor)}));
  const span=entry.max.map((v,i)=>v-entry.min[i]),center=entry.min.map((v,i)=>(v+entry.max[i])/2);
  for(let i=0;i<a.length;i+=3){
   const original=[entry.base[i],entry.base[i+1],entry.base[i+2]],q=editorNorm(entry,original),point=original.slice();
   for(const {region,v,axis,plane} of info){
-   const weight=editorRegionWeight(region,q,v.radius);if(weight<=0)continue;
-   const sign=['left','back','bottom'].includes(region)?-1:1;
+   const weight=editorRegionWeight(region,q,v.radius,v.anchor);if(weight<=0)continue;
+   const sign=editorSign(region);
    point[axis]+=(plane-original[axis])*v.flat/100*weight+sign*span[axis]*v.push/100*weight;
    const resizeAxis=axis===0?2:0;
    point[resizeAxis]+=(original[resizeAxis]-center[resizeAxis])*v.size/100*weight;
+   if(region.endsWith('-corner')&&(v.round||v.bevel)){
+    const left=region.includes('-left-'),front=region.startsWith('front'),sx=left?-1:1,sz=front?1:-1;
+    const dx=(left?q[0]:1-q[0])*span[0],dz=(front?1-q[2]:q[2])*span[2];
+    const radius=Math.max(.001,Math.min(span[0],span[2])*(v.radius/100)*.95);
+    const cx=Math.max(0,1-dx/radius),cz=Math.max(0,1-dz/radius);
+    if(cx>0&&cz>0){const norm=Math.hypot(cx,cz),linear=cx+cz;const round=norm>1?1-1/norm:0,bevel=linear>1?1-1/linear:0;const factor=Math.min(.85,round*(v.round||0)/100+bevel*(v.bevel||0)/100);point[0]-=sx*cx*radius*factor;point[2]-=sz*cz*radius*factor;}
+   }else if(v.bevel){point[axis]+=(plane-original[axis])*.30*v.bevel/100*weight;}
   }
   for(let k=0;k<3;k++)a[i+k]=point[k];
  }
+ editorSmoothNeighbors(entry,a,info);
  p.needsUpdate=true;
  if(!info.length&&entry.baseNormal&&g.getAttribute('normal')){
   g.getAttribute('normal').array.set(entry.baseNormal);g.getAttribute('normal').needsUpdate=true;
@@ -2470,6 +2521,11 @@ function editorMaterialRegion(name){
 }
 function editorRegionAt(entry,point,normal,name){
  const q=editorNorm(entry,[point.x,point.y,point.z]),region=editorMaterialRegion(name);
+ if(assetMode()==='car'&&entry.mesh.name==='Car_Body'){
+  const [x,y,z]=q,side=x<.5?'left':'right',end=z>.5?'front':'rear',outer=Math.abs(x-.5)>.27;
+  if(outer&&(z>.83||z<.17)&&y<.85)return end+'-'+side+'-corner';
+  if(outer&&y<.53&&(z>.62||z<.38))return end+'-'+side+'-wheelarch';
+ }
  if(assetMode()==='car'&&(region==='top'||region==='windshield'||region==='rearwindow'||normal.y>.65)){
   if(region==='windshield'||region==='rearwindow')return region;
   if(q[2]>.73)return 'hood';if(q[2]<.24)return 'trunk';
@@ -2482,7 +2538,7 @@ function editorRegionAt(entry,point,normal,name){
 function editorSelect(mesh,region,mi){
  ed.mesh=mesh;ed.region=region;ed.material=mi;
  const entry=editorEntry(mesh);
- const select=$('editRegion');for(const opt of select.options)opt.hidden=assetMode()!=='car'&&['hood','trunk','windshield','rearwindow'].includes(opt.value);
+ const select=$('editRegion');for(const opt of select.options)opt.hidden=assetMode()!=='car'&&(['hood','trunk','windshield','rearwindow'].includes(opt.value)||opt.value.endsWith('-corner')||opt.value.endsWith('-wheelarch'));
  select.value=region;
  const material=$('editMaterial');material.replaceChildren();
  const mats=editorMaterialList(mesh);
@@ -2495,7 +2551,7 @@ function editorSelect(mesh,region,mi){
 }
 function editorSyncFields(){
  if(!ed.mesh)return;
- const e=editorEntry(ed.mesh),shape=e.shapes[ed.region]||defaultShape(),uv=e.textures[ed.material]||defaultUV();
+ const e=editorEntry(ed.mesh),shape={...defaultShape(),...e.shapes[ed.region]},uv=e.textures[ed.material]||defaultUV();
  $('editSelection').textContent=editLabels[ed.region]||ed.region;$('editRegion').value=ed.region;$('editMaterial').value=String(ed.material);
  $('editShapeFields').hidden=ed.mesh!==editorMain()||ed.mesh.userData.role==='fake-wall';
  const hasTexture=!!(e.baseUV&&editorMaterialList(ed.mesh)[ed.material]?.map);
@@ -2510,12 +2566,13 @@ function editorSyncFields(){
 function editorHighlight(){
  editorRemoveHighlight();if(!ed.active||!ed.mesh?.visible)return;
  const entry=editorEntry(ed.mesh),g=ed.mesh.geometry,p=g.getAttribute('position'),idx=g.index?.array,vertices=[];
- const shape=entry.shapes[ed.region]||defaultShape();
+ const shape={...defaultShape(),...entry.shapes[ed.region]};
  const n=idx?idx.length:p.count;
  for(let i=0;i<n;i+=3){
   const ids=[0,1,2].map(j=>idx?idx[i+j]:i+j);
   const mid=[0,1,2].map(k=>ids.reduce((sum,id)=>sum+entry.base[id*3+k],0)/3);
-  if(editorRegionWeight(ed.region,editorNorm(entry,mid),shape.radius)<.35)continue;
+  const q=editorNorm(entry,mid),mirror=$('editSymmetry').checked?editorMirror(ed.region):null;
+  if(Math.max(editorRegionWeight(ed.region,q,shape.radius,shape.anchor),mirror?editorRegionWeight(mirror,q,shape.radius):0)<.18)continue;
   for(const j of ids)vertices.push(p.getX(j),p.getY(j),p.getZ(j));
  }
  if(!vertices.length)return;
@@ -2561,20 +2618,24 @@ $('modelCanvas').addEventListener('pointerup',e=>{
  pickRay.setFromCamera(pickPointer,camera);const hit=pickRay.intersectObjects(editorMeshes(),false)[0];if(!hit)return;
  const mesh=hit.object,mi=hit.face?.materialIndex||0,entry=editorEntry(mesh);
  const local=mesh.worldToLocal(hit.point.clone()),normal=hit.face?.normal||new THREE.Vector3(0,1,0),name=editorMaterialList(mesh)[mi]?.name;
- editorSelect(mesh,editorRegionAt(entry,local,normal,name),mi);
-});
+ if($('editBrush').checked&&mesh===editorMain()){
+  const old=entry.shapes.local||defaultShape();entry.shapes.local={...defaultShape(),...old,anchor:editorNorm(entry,[local.x,local.y,local.z]).map(v=>eClamp(v,0,1))};editorApplyGeometry(entry);editorSelect(mesh,'local',mi);editorCommit();
+ }else editorSelect(mesh,editorRegionAt(entry,local,normal,name),mi);
+},true);
 $('editRegion').addEventListener('change',()=>{
  if(!ed.mesh)return;ed.region=$('editRegion').value;
+ if(ed.region==='local'&&!editorEntry(ed.mesh).shapes.local?.anchor){$('editBrush').checked=true;$('editHint').textContent='Pinselpunkt: tippe jetzt auf die zu bearbeitende Stelle.';}
  const mats=editorMaterialList(ed.mesh),match=mats.findIndex(m=>editorMaterialRegion(m.name)===ed.region||(['hood','trunk'].includes(ed.region)&&editorMaterialRegion(m.name)==='top'));
  if(match>=0&&editorEntry(ed.mesh).vertices.has(match))ed.material=match;
  editorSyncFields();editorHighlight();
 });
+$('editSymmetry').addEventListener('change',editorHighlight);
 $('editMaterial').addEventListener('change',()=>{ed.material=Number($('editMaterial').value);editorSyncFields();});
 let editorFrame=0;
 function editorQueueHighlight(){if(editorFrame)return;editorFrame=requestAnimationFrame(()=>{editorFrame=0;editorHighlight();});}
 for(const [id,key] of Object.entries(shapeFields)){
  $(id).addEventListener('input',()=>{
-  if(!ed.mesh||!ed.active)return;const e=editorEntry(ed.mesh),v=e.shapes[ed.region]||(e.shapes[ed.region]=defaultShape());v[key]=Number($(id).value);$(id+'Out').textContent=v[key]+' %';editorApplyGeometry(e);editorQueueHighlight();
+  if(!ed.mesh||!ed.active)return;const e=editorEntry(ed.mesh),v=e.shapes[ed.region]||(e.shapes[ed.region]=defaultShape());v[key]=Number($(id).value);const mirror=$('editSymmetry').checked?editorMirror(ed.region):null;if(mirror)e.shapes[mirror]={...v};$(id+'Out').textContent=v[key]+' %';editorApplyGeometry(e);editorQueueHighlight();
  });
  $(id).addEventListener('change',()=>{if(ed.active&&ed.mesh)editorCommit();});
 }
@@ -2586,7 +2647,7 @@ for(const [id,key] of Object.entries(textureFields)){
  if(!checkbox)$(id).addEventListener('change',()=>{if(ed.active&&ed.mesh)editorCommit();});
 }
 $('editUndo').addEventListener('click',()=>editorRestore(ed.cursor-1));$('editRedo').addEventListener('click',()=>editorRestore(ed.cursor+1));
-$('editResetShape').addEventListener('click',()=>{if(!ed.mesh)return;const e=editorEntry(ed.mesh);delete e.shapes[ed.region];editorApplyGeometry(e);editorCommit();editorHighlight();});
+$('editResetShape').addEventListener('click',()=>{if(!ed.mesh)return;const e=editorEntry(ed.mesh);delete e.shapes[ed.region];const mirror=$('editSymmetry').checked?editorMirror(ed.region):null;if(mirror)delete e.shapes[mirror];editorApplyGeometry(e);editorCommit();editorHighlight();});
 $('editResetUV').addEventListener('click',()=>{if(!ed.mesh)return;const e=editorEntry(ed.mesh);delete e.textures[ed.material];editorApplyUV(e);editorCommit();});
 $('editResetAll').addEventListener('click',()=>{for(const e of ed.entries.values()){e.shapes={};e.textures={};editorApplyGeometry(e);editorApplyUV(e);}editorCommit();editorHighlight();});
 
