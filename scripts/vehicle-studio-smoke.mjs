@@ -56,11 +56,47 @@ try {
   assert.match(await page.innerText('#wheelResult'), /Räder erkannt/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const demo = inspectGlb(await download('glbBtn'), 3);
+  assert.equal(demo.nodes.filter(node => node.name === 'Rim_Photo').length, 4);
+  const body = demo.meshes[demo.nodes.find(node => node.name === 'Car_Body').mesh];
+  assert.ok(body.primitives.every(primitive => Number.isInteger(primitive.indices)));
+  const vertices = demo.accessors[body.primitives[0].attributes.POSITION].count;
+  assert.ok(vertices < body.primitives.reduce((sum, p) => sum + demo.accessors[p.indices].count, 0) / 2);
   const project = await download('jsonBtn');
   await loadProject(project);
   const restored = inspectGlb(await download('glbBtn'), 3);
   assert.deepEqual(restored.nodes, demo.nodes);
   assert.deepEqual(restored.accessors, demo.accessors);
+  // Editing one axle on mobile must preserve the other one, also after reloading.
+  async function setRearPosition() {
+    await page.locator('#rearPosition').evaluate(el => {
+      el.value = '16.5';
+      el.dispatchEvent(new Event('input'));
+    });
+  }
+  await page.click('#alignWheels');
+  assert.ok(await page.locator('#axleDialog').evaluate(el => el.scrollWidth <= el.clientWidth));
+  const previous = await page.inputValue('#rearPosition');
+  const front = await page.inputValue('#frontPosition');
+  await setRearPosition();
+  await page.click('#axleCancel');
+  assert.ok(await page.isChecked('#wheelAuto'));
+  await page.click('#alignWheels');
+  assert.equal(await page.inputValue('#rearPosition'), previous);
+  await setRearPosition();
+  await page.click('#axleApply');
+  assert.equal(await page.isChecked('#wheelAuto'), false);
+  const adjusted = await download('jsonBtn');
+  const { axlePositions, settings } = JSON.parse(adjusted);
+  assert.ok(Math.abs(axlePositions[0] / settings.depth + .5 - .165) < 1e-6);
+  assert.ok(Math.abs(axlePositions[1] / settings.depth + .5 - front / 100) < 1e-6);
+  await loadProject(adjusted);
+  const manual = inspectGlb(await download('quickGlb'), 3);
+  assert.ok(Math.abs(manual.nodes.find(n => n.name === 'Wheel_L_Rear').matrix[14] - axlePositions[0]) < 1e-5);
+  await page.click('#alignWheels');
+  assert.equal(await page.inputValue('#rearPosition'), '16.5');
+  await page.click('#axleAuto');
+  assert.ok(await page.isChecked('#wheelAuto'));
+  assert.match(await page.innerText('#wheelResult'), /Räder erkannt/);
   await page.locator('#remove-front').evaluate(el => el.click());
   for (const quality of ['16', '24', '36', '48']) {
     await page.selectOption('#hullQuality', quality);
@@ -79,12 +115,15 @@ try {
   await loadProject(Buffer.from(JSON.stringify(legacy)));
   assert.equal(await page.inputValue('#height'), '1.7');
   assert.equal(await page.isChecked('#carEndDetails'), false);
-  inspectGlb(await download('glbBtn'), 2);
+  assert.equal(await page.isChecked('#wheelPhoto'), false);
+  const old = inspectGlb(await download('glbBtn'), 2);
+  assert.ok(!old.nodes.some(node => node.name === 'Rim_Photo'));
   await loadProject(project);
-  for (const [kind, low, high] of [['coupe', 1.15, 1.4], ['van', 2, 2.4]]) {
+  for (const [kind, low, high] of [['coupe', 1.15, 1.4], ['compact', 1.5, 1.8], ['van', 2, 2.4]]) {
     await page.locator('#resetBtn').evaluate(el => el.click());
     await page.click(`[data-demo="${kind}"]`);
     await page.waitForFunction(() => !document.querySelector('#glbBtn').disabled);
+    assert.match(await page.innerText('#wheelResult'), /Räder erkannt/);
     const height = Number(await page.inputValue('#height'));
     assert.ok(height >= low && height <= high);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -143,7 +182,7 @@ try {
   await page.selectOption('#assetMode', 'prop');
   assert.ok(await page.isDisabled('#analyzeBtn'));
   assert.deepEqual(errors, []);
-  console.log('Vehicle studio passed — mobile, demo, GLB, JSON, four quality levels and opaque background.');
+  console.log('Vehicle studio passed — mobile, four demos, indexed GLB, wheel alignment, JSON, four quality levels and shadows.');
 } finally {
   await browser.close();
 }
