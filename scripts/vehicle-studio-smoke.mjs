@@ -55,10 +55,10 @@ try {
   await page.waitForFunction(() => !document.querySelector('#glbBtn').disabled);
   assert.match(await page.innerText('#wheelResult'), /Räder erkannt/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  const demo = inspectGlb(await download('glbBtn'), 2);
+  const demo = inspectGlb(await download('glbBtn'), 3);
   const project = await download('jsonBtn');
   await loadProject(project);
-  const restored = inspectGlb(await download('glbBtn'), 2);
+  const restored = inspectGlb(await download('glbBtn'), 3);
   assert.deepEqual(restored.nodes, demo.nodes);
   assert.deepEqual(restored.accessors, demo.accessors);
   await page.locator('#remove-front').evaluate(el => el.click());
@@ -69,7 +69,31 @@ try {
     assert.match(await page.innerText('#wheelResult'), /Räder erkannt/);
   }
   await loadProject(await download('jsonBtn'));
-  inspectGlb(await download('glbBtn'), 1);
+  inspectGlb(await download('glbBtn'), 3);
+  // Restore a V37 project without changing its manually set dimensions.
+  const legacy = JSON.parse(project);
+  legacy.version = 37;
+  legacy.settings.height = '1.7';
+  delete legacy.settings.carProportions;
+  delete legacy.settings.carEndDetails;
+  await loadProject(Buffer.from(JSON.stringify(legacy)));
+  assert.equal(await page.inputValue('#height'), '1.7');
+  assert.equal(await page.isChecked('#carEndDetails'), false);
+  inspectGlb(await download('glbBtn'), 2);
+  await loadProject(project);
+  for (const [kind, low, high] of [['coupe', 1.15, 1.4], ['van', 2, 2.4]]) {
+    await page.locator('#resetBtn').evaluate(el => el.click());
+    await page.click(`[data-demo="${kind}"]`);
+    await page.waitForFunction(() => !document.querySelector('#glbBtn').disabled);
+    const height = Number(await page.inputValue('#height'));
+    assert.ok(height >= low && height <= high);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const exported = JSON.parse(await download('jsonBtn'));
+    const glb = inspectGlb(await download('glbBtn'), 3);
+    const rearWheel = glb.nodes.find(node => node.name === 'Wheel_L_Rear');
+    assert.ok(Math.abs(exported.wheelRadius - rearWheel.matrix[13]) < 0.0001);
+    assert.ok(Math.abs(exported.axlePositions[0] - rearWheel.matrix[14]) < 0.0001);
+  }
   // A solid white background previously produced a rectangular box.
   const opaque = await page.evaluate(async data => {
     const img = new Image();
@@ -85,9 +109,37 @@ try {
     return canvas.toDataURL().split(',')[1];
   }, JSON.parse(project).faces.left.dataUrl);
   await page.locator('#resetBtn').evaluate(el => el.click());
-  await page.setInputFiles('#file-left', { name: 'left.png', mimeType: 'image/png', buffer: Buffer.from(opaque, 'base64') });
-  await page.click('#generateCar');
+  await page.setInputFiles('#quickFile', { name: 'left.png', mimeType: 'image/png', buffer: Buffer.from(opaque, 'base64') });
+  await page.waitForFunction(() => !document.querySelector('#glbBtn').disabled);
   assert.match(await page.innerText('#wheelResult'), /Räder erkannt/);
+  assert.ok(await page.isVisible('#remove-left'));
+  // A connected ground shadow can hide both contacts. Put it behind the
+  // mirrored side view and exercise the right-side quick import as well.
+  const shaded = await page.evaluate(async data => {
+    const img = new Image();
+    img.src = data;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#eeeeee';
+    ctx.fillRect(0, 0, img.width, img.height);
+    ctx.translate(img.width, 0);
+    ctx.scale(-1, 1);
+    ctx.fillStyle = '#bababa';
+    ctx.beginPath();
+    ctx.ellipse(img.width / 2, img.height * .64, img.width * .42, img.height * .018, 0, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.drawImage(img, 0, 0);
+    return canvas.toDataURL('image/jpeg', .92).split(',')[1];
+  }, JSON.parse(project).faces.left.dataUrl);
+  await page.locator('#resetBtn').evaluate(el => el.click());
+  await page.selectOption('#sideDirection', 'right');
+  await page.setInputFiles('#quickFile', { name: 'right.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(shaded, 'base64') });
+  await page.waitForFunction(() => !document.querySelector('#glbBtn').disabled);
+  assert.match(await page.innerText('#wheelResult'), /Räder erkannt/);
+  assert.ok(await page.isVisible('#remove-right'));
   await page.selectOption('#assetMode', 'prop');
   assert.ok(await page.isDisabled('#analyzeBtn'));
   assert.deepEqual(errors, []);

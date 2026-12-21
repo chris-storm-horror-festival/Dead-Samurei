@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101510">
-<title>PSX 1 Assets Generator · Universal Asset Studio V37</title>
+<title>PSX 1 Assets Generator · Universal Asset Studio V38</title>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
 </script>
@@ -102,7 +102,23 @@ input[type=range]{accent-color:#f3d34a}
 </style>
 <style>[hidden]{display:none!important}.face-actions button{overflow-wrap:anywhere}#assetMode,#hullQuality,#hullFilter{padding:8px}#wheelSettings{margin-top:12px}@media(min-width:901px){.layout>section:nth-child(2){position:sticky;top:76px}}@media(max-width:540px){#assetMode,#hullQuality,#hullFilter{font-size:20px}}</style><style>#editPanel .field{margin-top:9px}#editPanel select{padding:7px}#editPanel input[type=range]{min-height:24px}#editPanel .controls{margin-top:12px}#editToggle[aria-pressed=true]{background:#45bd72;border-color:#45bd72}#editPanel button{min-height:44px}#editPanel[hidden]{display:none!important}</style><style>@media(max-width:700px){.layout,.panel,.panel-body,#editPanel{min-width:0}#editPanel select{max-width:100%;font-size:16px}#editPanel .action-row{flex-wrap:wrap}#editPanel .action-row button{min-width:0;white-space:normal}#modelCanvas{touch-action:none}}#editPanel input[type=range]{width:100%;min-height:32px}</style><style>.photo-tools{margin:8px 0;padding:8px;border:1px solid #53634f;border-radius:6px;background:#172019}.photo-tools[hidden]{display:none!important}.photo-tools-heading{display:flex;justify-content:space-between;gap:4px;font-size:10px;font-weight:700;margin-bottom:6px}.photo-tools-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.photo-tools-buttons button{min-width:0;min-height:44px;padding:4px;font-size:11px;white-space:normal}.photo-tools-buttons button:last-child{grid-column:1/-1}</style><style>#sculptPanel{margin-top:8px;padding:10px;border:1px solid #536a98;border-radius:6px}#sculptPanel[hidden]{display:none!important}#sculptPanel input[type=range]{width:100%;min-height:32px}#sculptToggle[aria-pressed=true]{background:#45bd72;border-color:#45bd72}</style><style>
 #carQuick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#carQuick button,#wheelSettings summary{min-height:44px}
+#quickSide{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#quickSide select{padding:6px 10px}
+#carQuick button,#wheelSettings summary,#quickSide select{min-height:44px}
+#demoPicker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:1 1 340px;max-width:530px}
+#demoPicker button{min-width:0;flex-direction:column;font:18px/1 'VT323',monospace;text-transform:none;padding:7px;gap:4px}
+#demoPicker img{display:block;width:100%;height:48px;object-fit:contain;object-position:center bottom}
+#demoCaption{color:#aebbd2}
+@media(max-width:980px){#demoCaption{flex-basis:100%}}
+#carOptions{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
+#carOptions label{display:flex;align-items:center;gap:6px;min-height:34px}
+body.car #carReport{display:block;color:#b5c8de;padding:8px 12px;border-top:1px solid #35496b}
+#carReport{display:none}
+body.car #carReport:empty{display:none}
+body.car #carPhotoHint{display:block}
+#carPhotoHint,body.car #dimensionHint{display:none}
+#quickBuild,#generateCar{min-width:170px}
+@media(max-width:540px){#carQuick>*,#quickSide>*{width:100%}#quickSide{gap:6px;margin-bottom:6px}#carQuick label{justify-content:space-between}#carOptions{gap:4px 12px}}
 #carQuick label,#carQuick button{display:flex;align-items:center;gap:8px}
 #wheelSettings summary{cursor:pointer;color:#f3d34a;padding:10px 0}
 #wheelSettings input[type=checkbox]{width:20px;height:20px;accent-color:#f3d34a}
@@ -128,13 +144,13 @@ body.car .face-actions button:disabled{display:none}
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">PSX</div><div><small>PSX 1 ASSETS · BY KRISTIJAN.S</small><strong>UNIVERSAL ASSET STUDIO · V37</strong></div></div>
+ <div class="brand"><div class="logo">PSX</div><div><small>PSX 1 ASSETS · BY KRISTIJAN.S</small><strong>UNIVERSAL ASSET STUDIO · V38</strong></div></div>
  <div style="display:flex;gap:14px;align-items:center"><a href="https://chris-storm-horror-festival.github.io/PRE-RENDER-LEVEL-GENERATOR/" style="font-size:9px">← ASSETS HUB</a></div>
 </header>
 <main>
  <section class="intro">
   <div><h1>Konturen erkennen → leichtes 3D-Flächenmodell</h1><p>Die Front bleibt eine flache Fotofläche. Der Generator erkennt die Außenkontur, Dachgiebel, schräge Kanten und Ecken und extrudiert nur diese Kontur zu einer dünnen Gebäudehülle. Seiten- und Dachfotos werden als eigene Flächen ergänzt. Treppen im Frontfoto werden erkannt, als echte 3D-Stufen vor die Fassade gesetzt und mit der Textur aus dem Bild belegt. Stufen in der Silhouette bleiben erhalten. Ohne Voxelwürfel – mit deutlich weniger Geometrie und Speicherbedarf.</p></div>
-  <div class="pill">V37 · GEBÄUDE / FAHRZEUGE / OBJEKTE</div>
+  <div class="pill">V38 · GEBÄUDE / FAHRZEUGE / OBJEKTE</div>
  </section>
  <section class="panel" style="margin-bottom:14px"><div class="panel-head"><strong>00 · ASSET-TYP & 3D-METHODE</strong></div><div class="panel-body"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"><label>Asset-Typ<select id="assetMode" style="display:block;width:100%;min-height:44px"><option value="building">Gebäude · Original</option><option value="car">Auto / Fahrzeug</option><option value="prop">3D-Objekt / Requisite</option></select></label><label>3D-Auflösung<select id="hullQuality" style="display:block;width:100%;min-height:44px"><option value="16">PS1 · sehr leicht</option><option value="24" selected>PS1 · Standard</option><option value="36">PS1 · Detail</option><option value="48">High · fein</option></select></label><label>Texturfilter<select id="hullFilter" style="display:block;width:100%;min-height:44px"><option value="pixel">PS1 · Pixel</option><option value="linear">Weich</option></select></label></div><p id="modeHelp" class="hint">Originale Gebäudehülle mit Fassaden, Treppen und Fake Wall. Wähle Auto oder Objekt für räumliche Silhouetten-Rekonstruktion.</p><div id="buildingOptions" class="controls"><div class="field"><label for="buildingSurface">Gebäude-Oberfläche</label></div><select id="buildingSurface" style="width:100%;min-height:44px"><option value="flat">PS1 · sauber & leicht</option><option value="relief">Relief · mehr Oberflächendetail</option><option value="editable">Editor · fein unterteiltes Mesh</option></select><div class="field"><label for="buildingColor">Fehlende Wandtexturen</label></div><select id="buildingColor" style="width:100%;min-height:44px"><option value="auto">Farbe aus Frontfoto</option><option value="neutral">Neutralgrau</option></select><div class="field"><label for="buildingDetail">Editor-Unterteilung</label></div><select id="buildingDetail" style="width:100%;min-height:44px"><option value="1">1 · leicht (4× Dreiecke)</option><option value="2">2 · fein (16× Dreiecke)</option><option value="3">3 · sehr fein (64× Dreiecke)</option></select>
 <div class="field"><label for="buildingFilter">Gebäude-Texturfilter</label></div><select id="buildingFilter" style="width:100%;min-height:44px"><option value="linear">Weich · Standard</option><option value="pixel">PS1 · Pixel</option></select>
@@ -142,8 +158,25 @@ body.car .face-actions button:disabled{display:none}
 <div class="field"><label for="buildingRoofOrientation">Dachfoto – Gebäudefront</label></div><select id="buildingRoofOrientation" style="width:100%;min-height:44px"><option value="bottom">Unten</option><option value="up">Oben</option><option value="left">Links</option><option value="right">Rechts</option></select>
 <p class="hint">PS1: minimale Polygonzahl. Relief: geschlossene Kanten mit leichtem Fotorelief. Editor: mehr Geometriepunkte für lokale Rundungen und Formänderungen. Treppen bleiben verfügbar.</p></div><div id="wheelSettings" hidden>
  <div id="carQuick">
-  <button id="demoCar" type="button" class="primary">Beispielauto erstellen</button>
+  <div id="quickSide">
+   <select id="sideDirection" aria-label="Richtung der Front im Seitenfoto">
+    <option value="left">Front im Bild nach rechts →</option>
+    <option value="right">Front im Bild nach links ←</option>
+   </select>
+   <button id="quickBuild" type="button" class="primary">Seitenfoto wählen &amp; bauen</button>
+   <input id="quickFile" type="file" accept="image/*,.heic,.heif" hidden>
+  </div>
+  <span id="demoCaption">Beispiel starten</span>
+  <div id="demoPicker">
+   <button id="demoCar" type="button" data-demo="sedan"><img alt="">Limousine</button>
+   <button type="button" data-demo="coupe"><img alt="">Coupé</button>
+   <button type="button" data-demo="van"><img alt="">Lieferwagen</button>
+  </div>
   <button id="generateCar" type="button" class="primary" hidden>Auto erstellen</button>
+ </div>
+ <div id="carOptions">
+  <label><input id="carProportions" type="checkbox" checked>Proportionen aus Fotos</label>
+  <label><input id="carEndDetails" type="checkbox" checked>Fehlende Front und Heck ergänzen</label>
   <label><input id="separateWheels" type="checkbox" checked>Vier 3D-Räder</label>
   <label><input id="wheelAuto" type="checkbox" checked>Räder erkennen</label>
  </div>
@@ -156,7 +189,7 @@ body.car .face-actions button:disabled{display:none}
  <input id="wheelbase" type="range" min="35" max="80" step="1" value="60">
  <p class="hint">Wenn zwei Reifenkontakte erkennbar sind, schätzt das Studio die Achspositionen und den Radius. Sonst gelten die Regler. Änderungen an den Reglern schalten die Erkennung aus. Die vier Räder erhalten eigene Drehpunkte im GLB.</p>
  </div>
- <div class="field"><label for="carEndRound">Front / Heck Grundrundung</label><output id="carEndRoundOut">35 %</output></div><input id="carEndRound" type="range" min="0" max="100" step="5" value="35"><p class="hint">Rundet die Stoßfänger schon beim Generieren ab. 0 % erhält die bisherige Geometrie.</p><div class="field"><label for="carTopOrientation">Dachfoto – Richtung der Fahrzeugfront</label></div><select id="carTopOrientation" style="width:100%;min-height:44px"><option value="auto">Automatisch · Querformat vorne links</option><option value="bottom">Front unten</option><option value="up">Front oben</option><option value="left">Front links</option><option value="right">Front rechts</option></select><p class="hint">Dachfoto wird für Geometrie und Textur gemeinsam ausgerichtet. Breite wird geglättet, damit Spiegel und einzelne Maskenfehler keine Einbuchtungen in der Karosserie verursachen.</p><div class="controls"><div class="field"><label for="carGlassMode">Windschutz- und Heckscheibe</label></div><select id="carGlassMode" style="width:100%;min-height:44px"><option value="photo">Foto · durchgehende Scheibenfläche</option><option value="solid">Dunkles Glas · ohne Fotomuster</option></select><div class="field"><label for="carGlassCoverage">Scheibengröße</label><output id="carGlassCoverageOut">65 %</output></div><input id="carGlassCoverage" type="range" min="0" max="100" step="5" value="65"><details><summary>Fotoausschnitt der Scheiben einstellen</summary><div class="field"><label for="frontGlassOffset">Front: obere Bildposition</label><output id="frontGlassOffsetOut">12 %</output></div><input id="frontGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="rearGlassOffset">Heck: obere Bildposition</label><output id="rearGlassOffsetOut">12 %</output></div><input id="rearGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="glassCropHeight">Höhe Fotoausschnitt</label><output id="glassCropHeightOut">30 %</output></div><input id="glassCropHeight" type="range" min="10" max="45" value="30"></details><p class="hint">Durchgehende Scheiben ohne wechselnde Lackstreifen. Bei Dachfoto wird dessen Textur genutzt. Ohne passendes Foto dunkles Glas wählen.</p></div><div class="field"><label for="carSmooth">Karosserie-Glättung</label><output id="carSmoothOut">65 %</output></div><input id="carSmooth" type="range" min="0" max="100" value="65" step="5"><p class="hint">Höhere Werte glätten die Längskontur. Die Form bleibt fotoabhängig.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px"><label>Karosserieform<select id="carShape" style="width:100%;min-height:44px"><option value="auto">Automatisch · Foto-Profil</option><option value="sedan">Limousine / Coupé</option><option value="van">Van / Lieferwagen</option></select></label><label>Fehlende Dachtextur<select id="carPaintMode" style="width:100%;min-height:44px"><option value="auto">Autofarbe aus Foto</option><option value="manual">Eigene Farbe</option></select></label><label>Eigene Autofarbe<input id="carPaint" type="color" value="#24262a" style="display:block;width:100%;height:44px"></label></div><p class="hint">V37: durchgehende Karosserie aus Seitenprofilen. Ohne Dachfoto werden Motorhaube und Dach mit der erkannten Lackfarbe ergänzt. Front- und Heckscheiben werden angenähert.</p></details></div></div></section><div class="layout">
+ <div class="field"><label for="carEndRound">Front / Heck Grundrundung</label><output id="carEndRoundOut">35 %</output></div><input id="carEndRound" type="range" min="0" max="100" step="5" value="35"><p class="hint">Rundet die Stoßfänger schon beim Generieren ab. 0 % erhält die bisherige Geometrie.</p><div class="field"><label for="carTopOrientation">Dachfoto – Richtung der Fahrzeugfront</label></div><select id="carTopOrientation" style="width:100%;min-height:44px"><option value="auto">Automatisch · Querformat vorne links</option><option value="bottom">Front unten</option><option value="up">Front oben</option><option value="left">Front links</option><option value="right">Front rechts</option></select><p class="hint">Dachfoto wird für Geometrie und Textur gemeinsam ausgerichtet. Breite wird geglättet, damit Spiegel und einzelne Maskenfehler keine Einbuchtungen in der Karosserie verursachen.</p><div class="controls"><div class="field"><label for="carGlassMode">Windschutz- und Heckscheibe</label></div><select id="carGlassMode" style="width:100%;min-height:44px"><option value="photo">Foto · durchgehende Scheibenfläche</option><option value="solid">Dunkles Glas · ohne Fotomuster</option></select><div class="field"><label for="carGlassCoverage">Scheibengröße</label><output id="carGlassCoverageOut">65 %</output></div><input id="carGlassCoverage" type="range" min="0" max="100" step="5" value="65"><details><summary>Fotoausschnitt der Scheiben einstellen</summary><div class="field"><label for="frontGlassOffset">Front: obere Bildposition</label><output id="frontGlassOffsetOut">12 %</output></div><input id="frontGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="rearGlassOffset">Heck: obere Bildposition</label><output id="rearGlassOffsetOut">12 %</output></div><input id="rearGlassOffset" type="range" min="0" max="55" value="12"><div class="field"><label for="glassCropHeight">Höhe Fotoausschnitt</label><output id="glassCropHeightOut">30 %</output></div><input id="glassCropHeight" type="range" min="10" max="45" value="30"></details><p class="hint">Durchgehende Scheiben ohne wechselnde Lackstreifen. Bei Dachfoto wird dessen Textur genutzt. Ohne passendes Foto dunkles Glas wählen.</p></div><div class="field"><label for="carSmooth">Karosserie-Glättung</label><output id="carSmoothOut">65 %</output></div><input id="carSmooth" type="range" min="0" max="100" value="65" step="5"><p class="hint">Höhere Werte glätten die Längskontur. Die Form bleibt fotoabhängig.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px"><label>Karosserieform<select id="carShape" style="width:100%;min-height:44px"><option value="auto">Automatisch · Foto-Profil</option><option value="sedan">Limousine / Coupé</option><option value="van">Van / Lieferwagen</option></select></label><label>Fehlende Dachtextur<select id="carPaintMode" style="width:100%;min-height:44px"><option value="auto">Autofarbe aus Foto</option><option value="manual">Eigene Farbe</option></select></label><label>Eigene Autofarbe<input id="carPaint" type="color" value="#24262a" style="display:block;width:100%;height:44px"></label></div><p class="hint">V38: durchgehende Karosserie aus Seitenprofilen. Ohne Dachfoto werden Motorhaube und Dach mit der erkannten Lackfarbe ergänzt. Front- und Heckscheiben werden angenähert.</p></details></div></div></section><div class="layout">
   <section class="panel">
    <div class="panel-head"><strong>01 · SECHS ANSICHTEN & FORMEN</strong><span id="faceCount" class="hint">0 / 6 Texturen</span></div>
    <div class="panel-body">
@@ -241,6 +274,7 @@ body.car .face-actions button:disabled{display:none}
    <div class="panel-head"><strong>02 · ERZEUGTES LOW-POLY-MODELL</strong><span id="modelState" class="hint">Noch nicht generiert</span></div>
    <button type="button" id="fakeWallBtn" class="fake-wall-toggle" data-on="0" aria-pressed="false">FAKE WALL<span>AUS · Gebäude sichtbar. Klick: Textur bleibt, Hülle wird unsichtbar.</span></button>
    <canvas id="modelCanvas"></canvas>
+   <div id="carReport" role="status" class="hint"></div>
 <div class="panel-body" id="editPanel" style="border-top:1px solid #536a98">
 <div class="action-row"><button type="button" class="primary" id="editToggle" aria-pressed="false" disabled>✦ MODELL BEARBEITEN</button><button type="button" id="editUndo" disabled>↶ Undo</button><button type="button" id="editRedo" disabled>↷ Redo</button></div>
 <div class="action-row"><button type="button" class="primary" id="sculptToggle" aria-pressed="false" disabled>✦ SCULPTING</button><button type="button" id="sculptReset" disabled>PINSELSTRICHE RESET</button></div>
@@ -292,10 +326,11 @@ body.car .face-actions button:disabled{display:none}
      <div class="field"><label for="width">Breite (X)</label><output id="widthVal">8,0 m</output></div><input id="width" type="range" min="0.1" max="30" step=".05" value="8">
      <div class="field"><label for="height">Höhe (Y)</label><output id="heightVal">6,0 m</output></div><input id="height" type="range" min="0.1" max="24" step=".05" value="6">
      <div class="field"><label for="depth">Länge / Tiefe (Z)</label><output id="depthVal">1,8 m</output></div><input id="depth" type="range" min="0.05" max="30" step="0.05" value="1.8">
-     <div class="hint">Bis 0,05 m für flache Kulissen und Spezialfälle. Die Stufen werden mit der Tiefe kürzer, damit die Hülle nicht dicker als das Gebäude wird.</div>
+     <div class="hint" id="carPhotoHint">Die Länge ist der Maßstab. Die Automatik schätzt die Höhe aus dem Seitenbild und die Breite aus Front oder Heck. Änderungen an Breite oder Höhe schalten die Automatik aus.</div>
+     <div class="hint" id="dimensionHint">Bis 0,05 m für flache Kulissen und Spezialfälle. Die Stufen werden mit der Tiefe kürzer, damit die Hülle nicht dicker als das Gebäude wird.</div>
      <div class="action-row"><button id="rebuildBtn" disabled>FORM MIT NEUEN MASSEN BAUEN</button><button id="homeBtn">ANSICHT ZURÜCKSETZEN</button></div>
     </div>
-    <div class="action-row"><button id="glbBtn" class="primary" disabled>↓ GLB EXPORTIEREN</button><button id="jsonBtn" disabled>PROJEKT SPEICHERN (JSON)</button></div><div class="action-row"><button type="button" id="projectOpen">↑ PROJEKT ÖFFNEN</button><input id="projectInput" type="file" accept=".json,application/json" hidden><button type="button" id="fitModel">MODELL EINPASSEN</button></div><p class="hint" id="projectHint">Speichert Bilder, Einstellungen und 3D-Bearbeitungen. Ein gespeichertes V37-Projekt lässt sich später wieder öffnen.</p>
+    <div class="action-row"><button id="glbBtn" class="primary" disabled>↓ GLB EXPORTIEREN</button><button id="jsonBtn" disabled>PROJEKT SPEICHERN (JSON)</button></div><div class="action-row"><button type="button" id="projectOpen">↑ PROJEKT ÖFFNEN</button><input id="projectInput" type="file" accept=".json,application/json" hidden><button type="button" id="fitModel">MODELL EINPASSEN</button></div><p class="hint" id="projectHint">Speichert Bilder, Einstellungen und 3D-Bearbeitungen. Ein gespeichertes V38-Projekt lässt sich später wieder öffnen.</p>
     <div id="exportStatus" class="hint" style="margin-top:8px">GLB mit eingebetteten Texturen für Godot, Blender und andere Engines.</div></div></section></div></main>
 <script type="module">
 import * as THREE from 'three';
@@ -406,12 +441,19 @@ $('textureResolution').addEventListener('change',event=>{
  applyTextureResolution(event.target.value,true).catch(error=>console.error(error));
 });
 function say(message,kind){$('status').textContent=message;$('status').className='status'+(kind?' '+kind:'');}
-function fmt(v){const n=Number(v);return n.toFixed(n<1?2:1).replace('.',',')+' m';}
+function fmt(v){
+ const n=Number(v),precise=assetMode()==='car'&&Math.abs(n*10-Math.round(n*10))>.001;
+ return n.toFixed(n<1||precise?2:1).replace('.',',')+' m';
+}
 function countFaces(){
  for(const name of faceNames)$('remove-'+name).disabled=!faceData[name];
  const populated=faceNames.some(n=>faceData[n]);
- $('demoCar').disabled=$('demoCar').hidden=populated;
- $('generateCar').hidden=!populated;
+ $('quickSide').hidden=!!(faceData.left||faceData.right);
+ $('demoCaption').hidden=$('demoPicker').hidden=populated;
+ for(const button of demoButtons)button.disabled=populated||$('quickBuild').disabled;
+ if(assetMode()==='car'&&!populated)$('modelState').textContent='Seitenfoto oder Beispiel wählen';
+ if(!generated)$('carReport').textContent='';
+ $('generateCar').hidden=!$('quickSide').hidden;
  $('generateCar').disabled=!(faceData.left||faceData.right);
  $('generateCar').textContent=generated?'Auto neu erstellen':'Auto erstellen';
  $('wheelAuto').disabled=!$('separateWheels').checked;
@@ -586,7 +628,50 @@ async function mirrorFaceTo(sourceName,targetName,notify=true){
 }
 $('mirrorFrontToBack').addEventListener('click',()=>mirrorFaceTo('front','back'));
 $('mirrorLeftToRight').addEventListener('click',()=>mirrorFaceTo('left','right'));
-async function exampleCar(view){
+// Orthographic side views for the same upload path as a user-supplied PNG.
+function exampleSide(kind,preview=false){
+ const van=kind==='van',height=van?488:298,cy=height-86;
+ const wheel=x=>`<g transform="translate(${x},${cy})">
+  <circle r="66" fill="#121522"/><circle r="50" fill="#212633"/>
+  <circle r="40" fill="#bec3cd"/><circle r="30" fill="#343c48"/>
+  <circle r="16" fill="#a5aab1"/></g>`;
+ const [light,mid,shadow]=van?['#7ecbe4','#297995','#164163']:['#ffe36f','#ffb125','#b45b18'];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="940" height="${height}">
+ <defs>
+ <linearGradient id="body" x2="0" y2="1"><stop stop-color="${light}"/><stop offset=".50" stop-color="${mid}"/><stop offset="1" stop-color="${shadow}"/></linearGradient>
+ <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#142036"/><stop offset="1" stop-color="#50718b"/></linearGradient>
+ </defs>
+ ${van?`
+ <path fill="url(#body)" d="M20 390V42Q20 24 42 24H660L683 35 790 203 872 221 912 251 920 407 901 431H26Z"/>
+ <path fill="url(#glass)" stroke="#152430" stroke-width="9" d="M554 208V60H653L751 207Z"/>
+ <path stroke="#246884" stroke-width="5" fill="none" d="M58 62H491V208H58ZM265 40V402H506V40M534 40V394H648M786 228V316"/>
+ <path fill="#172438" d="M23 320H909V340H23ZM563 241H614V254H563ZM453 243H489V255H453ZM20 389H90V423H20ZM868 386H920V416H868Z"/>
+ <path fill="#cc322d" d="M20 240H46V319H20Z"/><path fill="#ffc047" d="M20 280H46V300H20ZM856 260H913V306H856Z"/>
+ <path fill="#fffae0" d="M882 260H912V296H882Z"/>
+ <path fill="#121c28" d="M731 203H785V225H747ZM548 80H558V205H548Z"/>
+ ${wheel(180)}${wheel(764)}`:`
+ <path fill="url(#body)" d="M20 220V107L104 99 322 27 443 19 516 27 692 110 846 132 908 164 920 233 904 252H42Z"/>
+ <path fill="url(#glass)" stroke="#251e26" stroke-width="9" d="M184 111L325 43 376 39V110ZM402 38H507L641 110H402Z"/>
+ <path fill="none" stroke="#975022" stroke-width="4" d="M334 122L363 228H640L648 128"/>
+ <path fill="#232632" d="M20 189H913V202H20ZM380 146H436V155H380ZM37 231H912V247H37Z"/>
+ <path fill="#b3332e" d="M20 120H68V161H20Z"/>
+ <path fill="#ffefbf" d="M845 146H875L906 164V174H845Z"/>
+ <path fill="#151a20" d="M73 221a74 74 0 1 1 146 0M651 221a74 74 0 1 1 146 0"/>
+ ${wheel(146)}${wheel(724)}`}
+ </svg>`;
+ return preview?svg:examplePng(svg,940,height,'left');
+}
+async function examplePng(svg,width,height,view){
+ const image=new Image();
+ image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ await image.decode();
+ const canvas=document.createElement('canvas');
+ canvas.width=width;canvas.height=height;
+ canvas.getContext('2d').drawImage(image,0,0);
+ return new File([await new Promise(resolve=>canvas.toBlob(resolve))],view+'.png',{type:'image/png'});
+}
+
+function exampleCar(view,preview=false){
  const side=view==='left',width=side?940:410;
  const tire=x=>`<circle cx="${x}" cy="258" r="67" fill="#141620"/><circle cx="${x}" cy="258" r="51" fill="#343a45"/><circle cx="${x}" cy="258" r="42" fill="#bcc3c8"/><circle cx="${x}" cy="258" r="26" fill="#515b67"/><circle cx="${x}" cy="258" r="15" fill="#bec3bd"/>`;
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="345">
@@ -615,10 +700,7 @@ async function exampleCar(view){
  <path stroke="#858381" stroke-width="4" d="M137 179H273M137 192H273"/>
  `}
  </svg>`;
- const image=new Image();image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await image.decode();
- const canvas=document.createElement('canvas');canvas.width=width;canvas.height=345;
- canvas.getContext('2d').drawImage(image,0,0);
- return new File([await new Promise(resolve=>canvas.toBlob(resolve))],view+'.png',{type:'image/png'});
+ return preview?svg:examplePng(svg,width,345,view);
 }
 
 async function loadFace(name,file){
@@ -631,8 +713,10 @@ async function loadFace(name,file){
   data.manualBackground=null;data.mask=null;data.maskValid=false;data.ratio=0;
   faceData[name]=data;
   detectMask(name);
-  setFacePreview(name);countFaces();
-  generated=false;editorClear();$('modelState').textContent='Bilder aktualisiert – neu generieren';
+  setFacePreview(name);
+  if(assetMode()==='car')invalidateAsset();
+  else{generated=false;editorClear();countFaces();}
+  $('modelState').textContent='Bilder aktualisiert – neu generieren';
   $('glbBtn').disabled=true;$('jsonBtn').disabled=true;$('rebuildBtn').disabled=true;
   say(name.toUpperCase()+': '+(data.hasAlpha?'transparentes PNG erkannt, Form kommt direkt aus der Alpha-Maske.':'Bild geladen')+' · '+TEXTURE_SIZE+' × '+TEXTURE_SIZE+' '+(data.hasAlpha?'PNG':data.format==='image/webp'?'WebP':'JPG')+'.','good');
  }catch(error){console.error('Bild-Upload fehlgeschlagen:',error);say(name.toUpperCase()+': '+(error?.message||'Bild konnte nicht verarbeitet werden.'),'error');}
@@ -824,6 +908,38 @@ function carPhotoMask(data,pixels,userTol){
  }
  return maskFromColor(edge,colors,tol);
 }
+// Try an alternative contact line only if a broad ground shadow connects
+// the tyres. Reject it unless it produces two plausible, separated axles.
+function removeGroundShadow(name,data){
+ const b=data.maskBounds,span=b.maxY-b.minY;
+ let contacts=0;
+ for(let x=b.minX;x<=b.maxX;x++){
+  for(let y=b.maxY;y>=b.maxY-span*.065;y--){
+   if(data.mask[y*ANALYSIS+x]){contacts++;break;}
+  }
+ }
+ if(contacts<(b.maxX-b.minX)*.42)return;
+ const mask=data.mask.slice(),pixels=data.analysisPixels;
+ let floor=b.maxY-Math.ceil(span*.14);
+ for(let x=b.minX;x<=b.maxX;x++){
+  for(let y=b.maxY;y> b.maxY-span*.14;y--){
+   const k=y*ANALYSIS+x;
+   if(!mask[k])continue;
+   const r=pixels[4*k],g=pixels[4*k+1],blue=pixels[4*k+2];
+   const soft=data.hasAlpha?pixels[4*k+3]<180:
+    Math.min(r,g,blue)>105&&Math.max(r,g,blue)-Math.min(r,g,blue)<24;
+   if(!soft){floor=Math.max(floor,y);break;}
+   mask[k]=0;
+  }
+ }
+ const saved=data.mask;
+ data.mask=mask;
+ data.maskBounds={...b,maxY:floor};
+ if(!detectAxles(name)){
+  data.mask=saved;data.maskBounds=b;
+ }else data.ratio=mask.reduce((sum,pixel)=>sum+pixel,0)/mask.length;
+}
+
 function detectMask(name){
  const data=faceData[name];if(!data)return;reliefSamplerCache.delete(data);
  const info=borderColor(data),userTol=Number($('tolerance').value)||48;
@@ -853,6 +969,7 @@ function detectMask(name){
  data.maskValid=data.ratio>.012&&data.ratio<.97&&maxX-minX>2&&maxY-minY>2;
  data.maskBounds=data.maskValid?{minX,minY,maxX,maxY}:{minX:0,minY:0,maxX:ANALYSIS-1,maxY:ANALYSIS-1};
  data.mask=data.maskValid?largest:new Uint8Array(largest.length).fill(1);
+ if(assetMode()==='car'&&data.maskValid&&['left','right'].includes(name))removeGroundShadow(name,data);
 }
 function pixelLooksTransparent(pixels){
  let clear=0,n=pixels.length/4;
@@ -2108,7 +2225,10 @@ $('edgeRefinement').addEventListener('input',event=>{
   }catch(error){console.error(error);say('Kantenanpassung fehlgeschlagen: '+error.message,'error');}
  },70);
 });
-['width','height','depth'].forEach(id=>$(id).addEventListener('input',()=>{$(id+'Val').textContent=fmt($(id).value);}));
+['width','height','depth'].forEach(id=>$(id).addEventListener('input',()=>{
+ $(id+'Val').textContent=fmt($(id).value);
+ if(assetMode()==='car'&&id!=='depth')$('carProportions').checked=false;
+}));
 $('homeBtn').addEventListener('click',()=>frameAsset());
 $('resetBtn').addEventListener('click',()=>{
  for(const name of faceNames){faceData[name]=null;setFacePreview(name);}
@@ -2142,7 +2262,7 @@ $('glbBtn').addEventListener('click',()=>{
  new GLTFExporter().parse(exportGroup,result=>{
   try{
    const blob=new Blob([result],{type:'model/gltf-binary'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-   a.href=url;a.download='psx-'+exportMode+'-v37.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+   a.href=url;a.download='psx-'+exportMode+'-v38.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
    $('exportStatus').textContent='GLB exportiert. Geometrie, manuelle Änderungen und Texturen sind eingebettet.';
   }catch(error){$('exportStatus').textContent='GLB-Export fehlgeschlagen: '+error.message;}
   releaseExport();$('glbBtn').disabled=!generated;
@@ -2151,8 +2271,8 @@ $('glbBtn').addEventListener('click',()=>{
 $('jsonBtn').addEventListener('click',()=>{
  if(!generated)return;sculptStop(true);
  const payload={
-  generator:'PSX Universal Asset Studio',version:37,settings:projectSettings(),editor:editorExportState(),assetMode:assetMode(),hullResolution:Number($('hullQuality').value),separateWheels:$('separateWheels').checked,wheelRadius:Number($('wheelRadius').value),wheelbase:Number($('wheelbase').value),quality:currentQuality,qualitySettings:{analysisResolution:ANALYSIS,maxContourPoints:MAX_CONTOUR_POINTS,textureResolution:TEXTURE_SIZE},
-  dimensions:{width:Number($('width').value),height:Number($('height').value),depth:Number($('depth').value)},
+  generator:'PSX Universal Asset Studio',version:38,settings:projectSettings(),editor:editorExportState(),assetMode:assetMode(),hullResolution:Number($('hullQuality').value),separateWheels:$('separateWheels').checked,wheelRadius:modelGroup.userData.wheelFit?.radius??Number($('wheelRadius').value),wheelbase:modelGroup.userData.wheelFit?.wheelbase??Number($('wheelbase').value),axlePositions:modelGroup.userData.wheelFit?.axles,quality:currentQuality,qualitySettings:{analysisResolution:ANALYSIS,maxContourPoints:MAX_CONTOUR_POINTS,textureResolution:TEXTURE_SIZE},
+  dimensions:Object.fromEntries(Object.entries(modelGroup.userData.buildDimensions).map(([id,value])=>[id,Number(value)])),
   fakeWall:fakeWallEnabled(),
   geometryMethod:assetMode()==='building'?'contour-extruded facade shell':assetMode()==='car'?'profile loft with tapered cross sections and projected textures':'multi-view silhouette intersection, triangulated isosurface',carShape:$('carShape').value,buildingSurface:$('buildingSurface').value,buildingColor:$('buildingColor').value,carSmoothing:Number($('carSmooth').value),carEndRound:Number($('carEndRound').value),topOrientation:$('carTopOrientation').value,glassMode:$('carGlassMode').value,glassCoverage:Number($('carGlassCoverage').value),frontGlassOffset:Number($('frontGlassOffset').value),rearGlassOffset:Number($('rearGlassOffset').value),glassCropHeight:Number($('glassCropHeight').value),carPaintMode:$('carPaintMode').value,carPaint:$('carPaint').value,
   stairs:{enabled:stairsEnabled(),photoSteps:stairReport.photoSteps,contourStairEdges:stairReport.contourEdges,flights:stairReport.flights},
@@ -2160,7 +2280,7 @@ $('jsonBtn').addEventListener('click',()=>{
   faces:Object.fromEntries(faceNames.filter(n=>faceData[n]).map(n=>[n,{fileName:faceData[n].fileName,photoSize:faceData[n].photoSize,dataUrl:faceData[n].dataUrl,photoBaseUrl:faceData[n].photoBaseUrl||null,photoMatrix:faceData[n].photoMatrix||null,manualBackground:faceData[n].manualBackground||null,hasAlpha:faceData[n].hasAlpha,maskValid:faceData[n].maskValid,foregroundRatio:faceData[n].ratio}]))
  };
  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='psx-'+assetMode()+'-project-v37.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ a.href=url;a.download='psx-'+assetMode()+'-project-v38.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
  $('exportStatus').textContent='Projekt gespeichert: Bilder, Einstellungen und 3D-Bearbeitung.';
 });
 
@@ -2202,14 +2322,14 @@ function updateAssetMode(){
  for(const name of faceNames)if(faceData[name]){detectMask(name);setFacePreview(name);}
  if(mode==='car'){
   document.querySelector('.intro h1').textContent='Fahrzeug aus Fotos erstellen';
-  document.querySelector('.intro p').textContent='Starte mit einem Seitenbild oder probiere das Beispielauto aus. Front, Heck und Dach kannst du ergänzen.';
-  $('modeHelp').textContent='Am besten funktionieren gerade aufgenommene Seitenansichten mit transparentem oder einfarbigem Hintergrund. Fehlende Seiten werden gespiegelt, fehlende Stirnflächen in Lackfarbe ergänzt.';
+  document.querySelector('.intro p').textContent='Wähle die Blickrichtung des Autos im Bild und lade ein Seitenfoto. Das Studio baut daraus direkt ein Modell.';
+  $('modeHelp').textContent='Am besten funktionieren gerade aufgenommene Seitenansichten mit transparentem oder einfarbigem Hintergrund. Fehlende Seiten werden gespiegelt. Für Front und Heck haben deine Fotos Vorrang vor den erzeugten PSX-Details.';
  }
  invalidateAsset();frameAsset();say('Modus geändert. Bilder können weiterverwendet werden.','good');
 }
 $('assetMode').addEventListener('change',updateAssetMode);
 for(const id of ['buildingSurface','buildingColor','buildingDetail','buildingFilter','buildingRoofColor','buildingRoofOrientation'])$(id).addEventListener('change',()=>{if(assetMode()==='building'&&generated)invalidateAsset();});
-for(const id of ['hullQuality','hullFilter','separateWheels','wheelAuto','wheelRadius','wheelbase','carShape','carPaintMode','carPaint','carSmooth','carGlassMode','carGlassCoverage','frontGlassOffset','rearGlassOffset','glassCropHeight','carTopOrientation','carEndRound']){
+for(const id of ['hullQuality','hullFilter','separateWheels','wheelAuto','carProportions','carEndDetails','wheelRadius','wheelbase','carShape','carPaintMode','carPaint','carSmooth','carGlassMode','carGlassCoverage','frontGlassOffset','rearGlassOffset','glassCropHeight','carTopOrientation','carEndRound']){
  $(id).addEventListener('change',()=>{if(assetMode()!=='building'&&generated)invalidateAsset();});
 }
 for(const id of ['carGlassCoverage','frontGlassOffset','rearGlassOffset','glassCropHeight'])$(id).addEventListener('input',()=>{$(id+'Out').textContent=$(id).value+' %';});
@@ -2321,7 +2441,7 @@ function detectAxles(name){
  estimates.sort((a,b)=>a-b);
  return {positions:runs.map(run=>run.center),radius:estimates[Math.floor(estimates.length/2)]};
 }
-function fitCarWheels(sides,w,h,d){
+function fitCarWheels(sides,w,h,d,profileHeight){
  const auto=$('wheelAuto').checked;
  const matches=auto?sides.map(detectAxles).filter(Boolean):[];
  const half=Number($('wheelbase').value)/200;
@@ -2329,7 +2449,9 @@ function fitCarWheels(sides,w,h,d){
  const axles=positions.map(u=>(u-.5)*d);
  const radii=matches.map(m=>m.radius).filter(r=>r>=.045&&r<=.118);
  const requested=radii.length?d*radii.reduce((s,r)=>s+r,0)/radii.length:+$('wheelRadius').value;
- const limit=Math.min(h*.32,w*.32,d*.135,(d/2-Math.max(...axles.map(Math.abs)))*.83);
+ // The arch and a narrow strip of bodywork have to fit under the bonnet.
+ const panelHeight=Math.min(...positions.map(profileHeight));
+ const limit=Math.min(h*.32,w*.32,d*.135,panelHeight*.39,(d/2-Math.max(...axles.map(Math.abs)))*.83);
  const radius=Math.min(requested,limit),tireWidth=Math.min(w*.16,radius*.68);
  const mode=!auto?'Manuell':!matches.length?'Keine eindeutigen Radkontakte, manuelle Werte':radii.length?'Räder erkannt':'Achsen erkannt, manueller Radius';
  const message=mode+' · Radstand '+fmt(axles[1]-axles[0])+' · Radius '+radius.toFixed(2).replace('.',',')+' m'+(requested>limit?' (begrenzt)':'')+'.';
@@ -2375,13 +2497,88 @@ function addCarWheels(group,w,{axles,radius,tireWidth},detail){
  }
 }
 
+// Orthographic silhouettes determine ratios only. Keep the chosen length as
+// the scale reference, and never guess a width from a single side view.
+function sizeFromPhotos(sides,ends,length){
+ const aspect=name=>{
+  const b=faceData[name].maskBounds;
+  return (b.maxX-b.minX+1)/(b.maxY-b.minY+1);
+ };
+ const mean=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
+ const heights=sides.map(name=>1/aspect(name)).filter(r=>r>=.18&&r<=.72);
+ if(!heights.length)return;
+ $('height').value=length*mean(heights);
+ const widths=ends.map(aspect).filter(r=>r>=.65&&r<=2.3);
+ if(widths.length)$('width').value=Number($('height').value)*mean(widths);
+ for(const id of ['width','height'])$(id+'Val').textContent=fmt($(id).value);
+}
+
+// Pixel-art detail for unphotographed end caps. Draw into the existing faces,
+// so the trim costs no extra triangles and is part of the exported GLB.
+function carEndTexture(front,paint,tall){
+ const canvas=document.createElement('canvas');
+ canvas.width=128;canvas.height=tall?112:48;
+ const ctx=canvas.getContext('2d');
+ function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+ function pair(x,y,w,h,color){
+  rect(x,y,w,h,color);rect(128-x-w,y,w,h,color);
+ }
+ const shade=s=>paint.clone().multiplyScalar(s).getStyle();
+ const ink='#141923',steel='#4d5560',highlight='#adb1b3';
+ rect(0,0,128,canvas.height,shade(1));
+ if(tall){
+  rect(0,0,128,3,shade(1.3));
+  rect(12,12,104,45,ink);
+  rect(14,14,100,41,'#233342');
+  rect(14,39,100,16,'#354953');
+  for(let i=0;i<20;i++)rect(29+i,53-2*i,9,2,'#435865');
+  if(!front){
+   rect(62,0,4,65,shade(.8));
+   rect(64,0,1,65,ink);
+  }
+  ctx.translate(0,64);
+ }
+ rect(0,0,128,2,shade(1.21));
+ rect(0,29,128,19,shade(.58));
+ rect(0,30,128,10,ink);
+ rect(0,31,128,1,steel);
+ if(front){
+  rect(3,8,122,17,ink);
+  for(let y=10;y<=22;y+=4)rect(39,y,50,1,steel);
+  pair(5,10,29,12,'#b1aa8d');
+  pair(6,11,27,9,'#f9edbc');
+  pair(7,12,25,2,'#ffffea');
+  pair(5,10,6,12,'#ee9327');
+  pair(11,10,1,12,steel);
+  pair(21,11,1,10,'#bdb899');
+  pair(10,33,12,4,highlight);
+ }else{
+  rect(0,8,128,16,shade(.65));
+  pair(4,8,29,16,ink);
+  pair(5,9,27,14,'#8e1019');
+  pair(6,10,25,6,'#ef3734');
+  pair(6,10,8,6,'#ffa234');
+  pair(24,18,7,4,'#ece5ce');
+  pair(7,34,11,3,'#cf252c');
+ }
+ const plate=front?29:11;
+ rect(47,plate,34,13,ink);
+ rect(49,plate+2,30,9,'#c7c3ab');
+ for(const x of [53,56,60,66,69,72])rect(x,plate+5,2,3,steel);
+ const texture=new THREE.CanvasTexture(canvas);
+ texture.colorSpace=THREE.SRGBColorSpace;
+ return texture;
+}
+
 function createCarLoft(){
- const w=+$('width').value,h=+$('height').value,d=+$('depth').value;
+ const d=+$('depth').value;
  const valid=faceNames.filter(n=>faceData[n]?.maskValid),sides=['left','right'].filter(n=>valid.includes(n)),axial=['front','back'].filter(n=>valid.includes(n));
  if(!sides.length)throw Error('Keine Seitenkontur gefunden. Hintergrund auswählen oder ein freigestelltes Seitenbild verwenden.');
+ if($('carProportions').checked)sizeFromPhotos(sides,axial,d);
+ const w=+$('width').value,h=+$('height').value;
  const detail=+$('hullQuality').value,steps=Math.max(28,Math.round(detail*1.65)),style=$('carShape').value;
  const wheels=$('separateWheels').checked;
- const wheelFit=wheels?fitCarWheels(sides,w,h,d):null;
+
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const profiles=[];
  for(let i=0;i<=steps;i++){
@@ -2398,8 +2595,9 @@ function createCarLoft(){
  // Smooth the silhouette height instead of cutting it into horizontal voxel plateaus.
  const smoothing=Number($('carSmooth').value)/100;
  const smooth=(i,component)=>{let sum=0,weight=0;const radius=Math.max(1,Math.round(steps*(.018+.065*smoothing)));for(let j=-radius;j<=radius;j++){const weightJ=Math.exp(-.5*Math.pow(j/Math.max(1,radius*.55),2));sum+=profiles[clamp(i+j,0,steps)][component]*weightJ;weight+=weightJ;}return sum/weight;};
+ const wheelFit=wheels?fitCarWheels(sides,w,h,d,u=>h*smooth(Math.round(u*steps),1)):null;
  const paint=$('carPaintMode').value==='manual'?new THREE.Color($('carPaint').value):inferredCarPaint(sides);
- const glass=new THREE.Color('#242b32');const glassPhoto=$('carGlassMode').value==='photo';
+ const glass=new THREE.Color('#203042');const glassPhoto=$('carGlassMode').value==='photo';
  function sourceFor(name){
   if(name==='glassFront'||name==='glassBack'){
    const face=name==='glassFront'?'front':'back';
@@ -2499,6 +2697,14 @@ function createCarLoft(){
   return Math.abs(a-b)>=2?{lo:Math.min(a,b),hi:Math.max(a,b),front}:null;
  }
  const rearWindow=windowSpan(false),frontWindow=windowSpan(true);
+ const endCaps=new Map();
+ if($('carEndDetails').checked){
+  for(const [name,index] of [['front',steps],['back',0]]){
+   if(valid.includes(name))continue;
+   const halfWidth=Math.max(...rings[index].map(p=>Math.abs(p[0])));
+   endCaps.set(name,{halfWidth,base:bottoms[index]*h,height:(tops[index]-bottoms[index])*h,tall:tops[index]>.75});
+  }
+ }
  const buckets=new Map();
  // Keep projected texture coordinates inside the foreground at its edges.
  const sampleCache=new Map(),nearestMaps=new Map();
@@ -2542,6 +2748,9 @@ function createCarLoft(){
     }
     [u,v]=foregroundUV(source,clamp(u,.005,.995),clamp(v,.005,.995));
     bucket.uv.push(...textureUvForFace(source,u,1-v));
+   }else if(endCaps.has(name)){
+    const cap=endCaps.get(name);
+    bucket.uv.push(.5+p[0]/(2*cap.halfWidth),(p[1]-cap.base)/cap.height);
    }else bucket.uv.push(p[0]/w+.5,p[2]/d+.5);
   }
  }
@@ -2573,7 +2782,8 @@ function createCarLoft(){
  for(const [name,b] of buckets){
   const source=sourceFor(name);
   if(source&&!textureCache.has(source))textureCache.set(source,textureFor(source));
-  const map=textureCache.get(source)||null;
+  const cap=endCaps.get(name);
+  const map=cap?carEndTexture(name==='front',paint,cap.tall):textureCache.get(source)||null;
   if(map){map.premultiplyAlpha=false;map.magFilter=$('hullFilter').value==='pixel'?THREE.NearestFilter:THREE.LinearFilter;map.minFilter=$('hullFilter').value==='pixel'?THREE.NearestMipmapNearestFilter:THREE.LinearMipmapLinearFilter;map.needsUpdate=true;}
   const isGlass=name.startsWith('glass');const color=map?(isGlass?0xc7cbd0:0xffffff):isGlass?glass:name==='bottom'?0x202126:paint;
   const mat=new THREE.MeshStandardMaterial({map,color,roughness:isGlass?.72:.90,metalness:0,side:THREE.FrontSide});
@@ -2596,9 +2806,14 @@ function createCarLoft(){
   norm.setXYZ(i,a[0]/len,a[1]/len,a[2]/len);
  }
  norm.needsUpdate=true;
- const group=new THREE.Group();group.name='PSX_Car_Profile_Loft_V37';const body=new THREE.Mesh(g,materials);body.name='Car_Body';group.add(body);
- if(wheels)addCarWheels(group,w,wheelFit,detail);
+ const group=new THREE.Group();group.name='PSX_Car_Profile_Loft_V38';const body=new THREE.Mesh(g,materials);body.name='Car_Body';group.add(body);
+ if(wheels){
+  addCarWheels(group,w,wheelFit,detail);
+  group.userData.wheelFit={radius:wheelFit.radius,axles:wheelFit.axles,wheelbase:100*(wheelFit.axles[1]-wheelFit.axles[0])/d};
+ }
  $('wheelResult').textContent=wheels?wheelFit.message:'Räder aus dem Seitenbild übernommen.';
+ const additions=[...endCaps.keys()].map(n=>n==='front'?'Front':'Heck');
+ $('carReport').textContent='L × B × H  '+[d,w,h].map(fmt).join(' × ')+(additions.length?' · PSX-Details für '+additions.join(' und '):'')+' · '+$('wheelResult').textContent;
  const box=new THREE.Box3().setFromObject(group);for(const child of group.children)child.position.y-=box.min.y;
  disposeCurrentModel();modelGroup=group;group.userData.buildDimensions=Object.fromEntries(['width','height','depth'].map(id=>[id,$(id).value]));scene.add(group);stairReport={photoSteps:0,contourEdges:0,flights:[]};frameAsset();
  $('statVoxels').textContent=Math.round(facePolygonsFallback())+' Tris';
@@ -2665,7 +2880,7 @@ function createVisualHull(){
    else{const a=cut(ins[0],outs[0]),b=cut(ins[0],outs[1]),c=cut(ins[1],outs[1]),e=cut(ins[1],outs[0]);tri(a,b,c,out);tri(a,c,e,out);}
   }
  }
- const group=new THREE.Group();group.name='PSX_'+assetMode()+'_V37';
+ const group=new THREE.Group();group.name='PSX_'+assetMode()+'_V38';
  let count=0;const g=new THREE.BufferGeometry(),positions=[],uvs=[],materials=[];
  for(const name of faceNames){
   const b=buckets[name];if(!b.p.length)continue;
@@ -3171,12 +3386,13 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])sc.addEvent
 },true);
 sc.addEventListener('pointerleave',()=>{if(!sculptStroke)sculptHideRing();});
 
-const projectIds=['assetMode','qualityPreset','textureResolution','tolerance','width','height','depth','stairsToggle','edgeRefinement','buildingSurface','buildingColor','buildingDetail','buildingFilter','buildingRoofColor','buildingRoofOrientation','hullQuality','hullFilter','separateWheels','wheelAuto','wheelRadius','wheelbase','carShape','carPaintMode','carPaint','carSmooth','carGlassMode','carGlassCoverage','frontGlassOffset','rearGlassOffset','glassCropHeight','carTopOrientation','carEndRound'];
+const projectIds=['assetMode','qualityPreset','textureResolution','tolerance','width','height','depth','stairsToggle','edgeRefinement','buildingSurface','buildingColor','buildingDetail','buildingFilter','buildingRoofColor','buildingRoofOrientation','hullQuality','hullFilter','separateWheels','wheelAuto','carProportions','carEndDetails','wheelRadius','wheelbase','carShape','carPaintMode','carPaint','carSmooth','carGlassMode','carGlassCoverage','frontGlassOffset','rearGlassOffset','glassCropHeight','carTopOrientation','carEndRound'];
 function projectSettings(){const settings=Object.fromEntries(projectIds.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));if(modelGroup?.userData.buildDimensions)Object.assign(settings,modelGroup.userData.buildDimensions);return settings;}
 function validateProject(p){
- if(!p||p.generator!=='PSX Universal Asset Studio'||![33,34,35,36,37].includes(p.version)||!p.settings||!p.faces)throw Error('Bitte ein mit V33 bis V37 gespeichertes Studio-Projekt wählen.');
+ if(!p||p.generator!=='PSX Universal Asset Studio'||![33,34,35,36,37,38].includes(p.version)||!p.settings||!p.faces)throw Error('Bitte ein mit V33 bis V38 gespeichertes Studio-Projekt wählen.');
  const settings={};
  for(const id of projectIds){
+  if((id==='carProportions'||id==='carEndDetails')&&p.version<38){settings[id]=false;continue;}
   if(id==='wheelAuto'&&p.version<37){settings[id]=false;continue;}
   const el=$(id),legacy={buildingDetail:'1',buildingFilter:'linear',buildingRoofColor:'#454943',buildingRoofOrientation:'bottom'},v=p.settings[id]??(p.version===33?legacy[id]:undefined);if(v===undefined)throw Error('Projekteinstellung fehlt: '+id);
   if(el.type==='checkbox'){if(typeof v!=='boolean')throw Error('Ungültige Einstellung '+id);settings[id]=v;}
@@ -3282,25 +3498,48 @@ function fitVisibleModel(){
 }
 $('fitModel').addEventListener('click',fitVisibleModel);
 
+$('quickBuild').addEventListener('click',()=>$('quickFile').click());
+$('quickFile').addEventListener('change',async event=>{
+ const file=event.target.files[0],name=$('sideDirection').value;
+ event.target.value='';
+ if(!file||assetMode()!=='car'||faceData.left||faceData.right)return;
+ $('quickBuild').disabled=true;countFaces();
+ try{
+  await loadFace(name,file);
+  if(assetMode()==='car'&&faceData[name]?.sourceFile===file)$('generateCar').click();
+  else $('status').scrollIntoView({block:'center'});
+ }finally{
+  $('quickBuild').disabled=false;
+  countFaces();
+ }
+});
 $('generateCar').addEventListener('click',async()=>{
  await recognizeAndBuild();
  if(generated)$('modelCanvas').scrollIntoView({block:'center'});
  else $('status').scrollIntoView({block:'center'});
 });
 $('separateWheels').addEventListener('change',countFaces);
-$('demoCar').addEventListener('click',async()=>{
+const demoButtons=document.querySelectorAll('[data-demo]');
+for(const button of demoButtons){
+ const kind=button.dataset.demo;
+ const svg=kind==='sedan'?exampleCar('left',true):exampleSide(kind,true);
+ button.querySelector('img').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ button.addEventListener('click',()=>buildExample(kind));
+}
+async function buildExample(kind){
  if(faceNames.some(n=>faceData[n]))return;
- $('demoCar').disabled=true;
+ $('quickBuild').disabled=true;countFaces();
  try{
-  const files=await Promise.all(['left','front'].map(name=>exampleCar(name)));
+  const files=kind==='sedan'?await Promise.all(['left','front'].map(name=>exampleCar(name))):[await exampleSide(kind)];
+  if(assetMode()!=='car'||faceNames.some(n=>faceData[n]))return;
   for(const file of files)await loadFace(file.name.split('.')[0],file);
-  if(assetMode()==='car'&&faceData.left&&faceData.front){
+  if(assetMode()==='car'&&faceData.left&&(kind!=='sedan'||faceData.front)){
    await recognizeAndBuild();
    if(generated)$('modelCanvas').scrollIntoView({block:'center'});
   }
  }catch(error){say('Beispiel konnte nicht geladen werden: '+error.message,'error');}
- finally{countFaces();}
-});
+ finally{$('quickBuild').disabled=false;countFaces();}
+}
 if(new URLSearchParams(location.search).get('mode')==='car'){
  $('assetMode').value='car';updateAssetMode();
 }
